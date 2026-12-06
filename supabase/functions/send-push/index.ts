@@ -1,5 +1,5 @@
 // send-push: delivers each new NICU alarm as a Web Push notification to every
-// subscribed phone (except the sender's). Called by the alarms_push DB trigger.
+// subscribed phone except the one that raised it. Called by the alarms_push DB trigger.
 // The request body is not trusted: the function re-reads the alarm and sends it
 // at most once, only if it is less than 2 minutes old.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
@@ -33,7 +33,8 @@ async function ensureKeys() {
     ({ data } = await db.from("push_keys").select("public_key, private_key").eq("id", 1).maybeSingle());
   }
   if (!data) throw new Error("Could not create push keys");
-  webpush.setVapidDetails("mailto:nicu-alerts@example.invalid", data.public_key, data.private_key);
+  // Apple rejects VAPID tokens whose subject is not a real https:/mailto: contact (403 BadJwtToken)
+  webpush.setVapidDetails("https://nicu-smouha.vercel.app", data.public_key, data.private_key);
   return data;
 }
 
@@ -54,12 +55,12 @@ Deno.serve(async (req) => {
     const { data: alarm } = await db.from("alarms")
       .update({ pushed_at: new Date().toISOString() })
       .eq("id", body.alarm_id).is("pushed_at", null).gte("created_at", since)
-      .select("id, message, created_by, patient_id")
+      .select("id, message, created_by, patient_id, origin_endpoint")
       .maybeSingle();
     if (!alarm) return json({ ok: true, skipped: true });
 
     let q = db.from("push_subscriptions").select("id, endpoint, p256dh, auth");
-    if (alarm.created_by) q = q.neq("user_id", alarm.created_by);
+    if (alarm.origin_endpoint) q = q.neq("endpoint", alarm.origin_endpoint);
     const { data: subs, error } = await q;
     if (error) throw error;
 
@@ -70,7 +71,7 @@ Deno.serve(async (req) => {
       tag: "nicu-" + alarm.id,
     });
 
-    let sent = 0, removed = 0;
+    let sent = 0, removed = 0, failed = 0;
     await Promise.all((subs ?? []).map(async (s) => {
       try {
         await webpush.sendNotification(
@@ -85,11 +86,12 @@ Deno.serve(async (req) => {
           await db.from("push_subscriptions").delete().eq("id", s.id);
           removed++;
         } else {
-          console.error("push failed", code, (e as Error).message);
+          failed++;
+          console.error("push failed", code, (e as { body?: string }).body ?? (e as Error).message, s.endpoint.slice(0, 40));
         }
       }
     }));
-    return json({ ok: true, sent, removed });
+    return json({ ok: true, sent, removed, failed });
   } catch (e) {
     console.error(e);
     return json({ error: (e as Error).message }, 500);

@@ -1497,6 +1497,7 @@
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     let swRegistration = null;
     let pushActive = false;
+    let myPushEndpoint = null;   // this phone's push address, so it isn't pushed its own alarms
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').then(reg => { swRegistration = reg; }).catch(() => {});
@@ -1554,6 +1555,7 @@
         }, { onConflict: 'endpoint' });
         if (error) throw new Error(error.message);
         pushActive = true;
+        myPushEndpoint = j.endpoint;
         refreshPushStatus();
         return true;
       } catch (e) {
@@ -1572,6 +1574,7 @@
         if (sb) await sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint);
         await sub.unsubscribe();
         pushActive = false;
+        myPushEndpoint = null;
       } catch (e) {}
     }
 
@@ -1640,7 +1643,7 @@
       playAlarmTone();
       renderAll();
       if (!sb) return;
-      await dbWrite(sb.from('alarms').insert({ message, patient_id: patientId }), 'Alarm not sent to the team');
+      await dbWrite(sb.from('alarms').insert({ message, patient_id: patientId, origin_endpoint: myPushEndpoint }), 'Alarm not sent to the team');
     }
 
     function showAlarmBanner(msg) {

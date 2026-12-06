@@ -60,3 +60,6 @@ create trigger alarms_push after insert on public.alarms
 grant select, insert, update on public.push_keys to service_role;
 grant select, update on public.alarms to service_role;
 grant select, delete on public.push_subscriptions to service_role;
+
+-- The phone that raised the alarm doesn't need a push; other phones of the same account still get one.
+alter table public.alarms add column origin_endpoint text;
