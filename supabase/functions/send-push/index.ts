@@ -42,16 +42,21 @@ async function ensureKeys() {
 type Alarm = { id: string; message: string; origin_endpoint: string | null; push_count: number };
 type Sub = { id: string; endpoint: string; p256dh: string; auth: string };
 
-async function pushAlarm(alarm: Alarm, subs: Sub[]) {
-  const repeat = alarm.push_count > 1;
-  const payload = JSON.stringify({
-    title: repeat ? `🚨 NICU ALARM — not acknowledged (${alarm.push_count}/5)` : "🚨 NICU ALARM",
-    body: alarm.message + "\nOpen the app and tap Acknowledge.",
-    alarmId: alarm.id,
-    tag: `nicu-${alarm.id}-${alarm.push_count}`,
-  });
+// One notification per phone per run, even if several alarms are open (avoids a flood of pushes).
+async function pushBatch(alarms: Alarm[], subs: Sub[]) {
   let sent = 0, removed = 0, failed = 0;
-  await Promise.all(subs.filter((s) => s.endpoint !== alarm.origin_endpoint).map(async (s) => {
+  await Promise.all(subs.map(async (s) => {
+    const mine = alarms.filter((a) => a.origin_endpoint !== s.endpoint);
+    if (mine.length === 0) return;
+    const top = mine[0];
+    const n = Math.max(...mine.map((a) => a.push_count));
+    const payload = JSON.stringify({
+      title: n > 1 ? `🚨 NICU ALARM — not acknowledged (${n}/5)` : "🚨 NICU ALARM",
+      body: top.message + (mine.length > 1 ? `\n+${mine.length - 1} more open alarm(s)` : "") +
+        "\nOpen the app and tap Acknowledge.",
+      alarmId: top.id,
+      tag: `nicu-${top.id}-${n}`,
+    });
     try {
       await webpush.sendNotification(
         { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
@@ -70,7 +75,7 @@ async function pushAlarm(alarm: Alarm, subs: Sub[]) {
       }
     }
   }));
-  return { sent, removed, failed };
+  return { alarms: alarms.length, sent, removed, failed };
 }
 
 Deno.serve(async (req) => {
@@ -94,9 +99,7 @@ Deno.serve(async (req) => {
     const { data: subs, error } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth");
     if (error) throw error;
 
-    const results = [];
-    for (const a of alarms as Alarm[]) results.push({ id: a.id, n: a.push_count, ...(await pushAlarm(a, subs ?? [])) });
-    return json({ ok: true, results });
+    return json({ ok: true, ...(await pushBatch(alarms as Alarm[], subs ?? [])) });
   } catch (e) {
     console.error(e);
     return json({ error: (e as Error).message }, 500);
