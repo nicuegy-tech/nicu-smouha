@@ -1,7 +1,8 @@
-// send-push: delivers each new NICU alarm as a Web Push notification to every
-// subscribed phone except the one that raised it. Called by the alarms_push DB trigger.
-// The request body is not trusted: the function re-reads the alarm and sends it
-// at most once, only if it is less than 2 minutes old.
+// send-push: delivers NICU alarms as Web Push notifications to every subscribed
+// phone except the one that raised it, and repeats them (every ~60 s, max 5)
+// until someone acknowledges. Called by the alarms_push DB trigger (first push)
+// and by the nicu-alarm-repeat cron job (repeats).
+// The request body is not trusted: what to send is decided by claim_alarm_pushes().
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
@@ -38,6 +39,40 @@ async function ensureKeys() {
   return data;
 }
 
+type Alarm = { id: string; message: string; origin_endpoint: string | null; push_count: number };
+type Sub = { id: string; endpoint: string; p256dh: string; auth: string };
+
+async function pushAlarm(alarm: Alarm, subs: Sub[]) {
+  const repeat = alarm.push_count > 1;
+  const payload = JSON.stringify({
+    title: repeat ? `🚨 NICU ALARM — not acknowledged (${alarm.push_count}/5)` : "🚨 NICU ALARM",
+    body: alarm.message + "\nOpen the app and tap Acknowledge.",
+    alarmId: alarm.id,
+    tag: `nicu-${alarm.id}-${alarm.push_count}`,
+  });
+  let sent = 0, removed = 0, failed = 0;
+  await Promise.all(subs.filter((s) => s.endpoint !== alarm.origin_endpoint).map(async (s) => {
+    try {
+      await webpush.sendNotification(
+        { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+        payload,
+        { TTL: 300, urgency: "high" },
+      );
+      sent++;
+    } catch (e) {
+      const code = (e as { statusCode?: number }).statusCode;
+      if (code === 404 || code === 410) {
+        await db.from("push_subscriptions").delete().eq("id", s.id);
+        removed++;
+      } else {
+        failed++;
+        console.error("push failed", code, (e as { body?: string }).body ?? (e as Error).message, s.endpoint.slice(0, 40));
+      }
+    }
+  }));
+  return { sent, removed, failed };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return json({ ok: true });
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
@@ -48,50 +83,20 @@ Deno.serve(async (req) => {
   try {
     await ensureKeys();
     if (body.action === "init") return json({ ok: true });
-    if (!body.alarm_id) return json({ error: "alarm_id required" }, 400);
+    if (body.action !== "repeat" && !body.alarm_id) return json({ error: "alarm_id required" }, 400);
 
-    // Claim the alarm (only once, only if fresh)
-    const since = new Date(Date.now() - 2 * 60 * 1000).toISOString();
-    const { data: alarm } = await db.from("alarms")
-      .update({ pushed_at: new Date().toISOString() })
-      .eq("id", body.alarm_id).is("pushed_at", null).gte("created_at", since)
-      .select("id, message, created_by, patient_id, origin_endpoint")
-      .maybeSingle();
-    if (!alarm) return json({ ok: true, skipped: true });
+    const { data: alarms, error: claimErr } = await db.rpc("claim_alarm_pushes", {
+      p_alarm_id: body.action === "repeat" ? null : body.alarm_id,
+    });
+    if (claimErr) throw claimErr;
+    if (!alarms || alarms.length === 0) return json({ ok: true, skipped: true });
 
-    let q = db.from("push_subscriptions").select("id, endpoint, p256dh, auth");
-    if (alarm.origin_endpoint) q = q.neq("endpoint", alarm.origin_endpoint);
-    const { data: subs, error } = await q;
+    const { data: subs, error } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth");
     if (error) throw error;
 
-    const payload = JSON.stringify({
-      title: "🚨 NICU Team Alert",
-      body: alarm.message,
-      alarmId: alarm.id,
-      tag: "nicu-" + alarm.id,
-    });
-
-    let sent = 0, removed = 0, failed = 0;
-    await Promise.all((subs ?? []).map(async (s) => {
-      try {
-        await webpush.sendNotification(
-          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          payload,
-          { TTL: 3600, urgency: "high" },
-        );
-        sent++;
-      } catch (e) {
-        const code = (e as { statusCode?: number }).statusCode;
-        if (code === 404 || code === 410) {
-          await db.from("push_subscriptions").delete().eq("id", s.id);
-          removed++;
-        } else {
-          failed++;
-          console.error("push failed", code, (e as { body?: string }).body ?? (e as Error).message, s.endpoint.slice(0, 40));
-        }
-      }
-    }));
-    return json({ ok: true, sent, removed, failed });
+    const results = [];
+    for (const a of alarms as Alarm[]) results.push({ id: a.id, n: a.push_count, ...(await pushAlarm(a, subs ?? [])) });
+    return json({ ok: true, results });
   } catch (e) {
     console.error(e);
     return json({ error: (e as Error).message }, 500);

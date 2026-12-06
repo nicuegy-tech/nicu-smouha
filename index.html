@@ -43,6 +43,8 @@
     }
 
     /* Urgent Alarm Banner */
+    #alarmBanner.ringing { animation: alarmFlash 0.8s steps(2, start) infinite; }
+    @keyframes alarmFlash { 50% { filter: brightness(1.35); } }
     #alarmBanner {
       display: none;
       background: linear-gradient(90deg, #b91c1c, #dc2626);
@@ -1244,7 +1246,10 @@
     function alarmFromRow(r) {
       return {
         id: r.id, patientId: r.patient_id, message: r.message, by: r.by_name || '—',
-        createdBy: r.created_by, date: isoDateOf(r.created_at), time: timeOf(r.created_at, true)
+        createdBy: r.created_by, date: isoDateOf(r.created_at), time: timeOf(r.created_at, true),
+        createdAt: new Date(r.created_at).getTime(), originEndpoint: r.origin_endpoint || null,
+        acknowledgedAt: r.acknowledged_at, acknowledgedName: r.acknowledged_name || '',
+        ackTime: r.acknowledged_at ? timeOf(r.acknowledged_at) : ''
       };
     }
 
@@ -1291,6 +1296,7 @@
       lastTpnBudgetKey = '';
       updateSyncBadge(`Live • ${myDisplayName()}`, '🟢');
       renderAll();
+      checkOpenAlarms();
     }
 
     function scheduleReload(delay = 250) {
@@ -1345,10 +1351,21 @@
       });
       realtimeChannel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'alarms' }, payload => {
         const a = payload.new;
-        if (a && currentUser && a.created_by !== currentUser.id) {
-          showAlarmBanner(a.message);
-          playAlarmTone();
-          if (!pushActive) sendSystemNotification('🚨 NICU Team Alert', a.message);  // push already shows one
+        const fromThisPhone = a && myPushEndpoint && a.origin_endpoint === myPushEndpoint;
+        const fromMe = a && currentUser && a.created_by === currentUser.id && !a.origin_endpoint;
+        if (a && currentUser && !fromThisPhone && !fromMe) {
+          startRingingAlarm(a.message);
+          if (!pushActive) sendSystemNotification('🚨 NICU ALARM', a.message);  // push already shows one
+        }
+        scheduleReload();
+      });
+      // Someone acknowledged -> stop ringing on every phone
+      realtimeChannel.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'alarms' }, payload => {
+        const a = payload.new;
+        if (a && a.acknowledged_at && alarmLoopTimer) {
+          stopRingingAlarm();
+          showAlarmBanner(`✔ Acknowledged by ${a.acknowledged_name || 'a team member'}`);
+          setTimeout(() => { if (!alarmLoopTimer) document.getElementById('alarmBanner').style.display = 'none'; }, 4000);
         }
         scheduleReload();
       });
@@ -1617,24 +1634,68 @@
     }
 
     // --- WEB AUDIO OFFLINE ALARM ---
+    // One shared audio context (iPhone allows only a few); unlocked by the first tap on the page.
+    let audioCtx = null;
+    function getAudioCtx() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    ['touchstart', 'pointerdown', 'keydown'].forEach(ev =>
+      document.addEventListener(ev, () => getAudioCtx(), { once: true, passive: true }));
+
+    // Loud two-tone siren (~1.6 s)
     function playAlarmTone() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = [880, 1108.73, 880, 1318.51];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.16);
-          gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.15);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.16);
-          osc.stop(ctx.currentTime + idx * 0.16 + 0.15);
-        });
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + 0.02;
+        for (let i = 0; i < 4; i++) {
+          [[988, 0], [740, 0.2]].forEach(([freq, off]) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t = t0 + i * 0.4 + off;
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.5, t + 0.01);
+            gain.gain.setValueAtTime(0.5, t + 0.17);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.2);
+          });
+        }
       } catch (e) {}
+    }
+
+    // --- RINGING ALARM: repeats sound + vibration until someone taps Acknowledge ---
+    let alarmLoopTimer = null;
+    function startRingingAlarm(msg) {
+      showAlarmBanner(msg);
+      document.getElementById('alarmBanner').classList.add('ringing');
+      if (alarmLoopTimer) return;
+      const ring = () => {
+        playAlarmTone();
+        try { if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) {}
+      };
+      ring();
+      alarmLoopTimer = setInterval(ring, 3000);
+    }
+    function stopRingingAlarm() {
+      if (alarmLoopTimer) { clearInterval(alarmLoopTimer); alarmLoopTimer = null; }
+      document.getElementById('alarmBanner').classList.remove('ringing');
+      try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {}
+    }
+    // Ring on this phone if the team has open (unacknowledged) alarms raised from another phone
+    function checkOpenAlarms() {
+      if (!currentUser) return;
+      const cutoff = Date.now() - 15 * 60 * 1000;
+      const open = state.alarms.filter(a => !a.acknowledgedAt && a.createdAt >= cutoff &&
+        !(myPushEndpoint && a.originEndpoint === myPushEndpoint) && (a.createdBy !== currentUser.id || a.originEndpoint));
+      if (open.length) startRingingAlarm(open.length > 1 ? `${open[0].message}  (+${open.length - 1} more)` : open[0].message);
+      else if (alarmLoopTimer) { stopRingingAlarm(); acknowledgeBanner(true); }
     }
 
     // Saves an alarm on the server; every other signed-in phone gets it live (banner + tone + notification)
@@ -1651,8 +1712,17 @@
       document.getElementById('alarmBanner').style.display = 'block';
     }
 
-    function acknowledgeBanner() {
+    // Acknowledge: stops the ringing here and, for real alarms, marks them acknowledged for the whole team
+    async function acknowledgeBanner(localOnly = false) {
+      const wasRinging = !!alarmLoopTimer;
+      stopRingingAlarm();
       document.getElementById('alarmBanner').style.display = 'none';
+      if (localOnly || !sb || !currentProfile || !currentProfile.approved) return;
+      if (wasRinging) {
+        const { error } = await sb.rpc('ack_alarms');
+        if (error) showToastMessage('Could not acknowledge: ' + error.message);
+        scheduleReload(0);
+      }
     }
 
     // --- NAVIGATION ---
@@ -2762,7 +2832,8 @@
         <div class="order-row">
           <div>
             <div style="font-weight:700;font-size:0.88rem;color:#991b1b;">🚨 ${esc(a.message)}</div>
-            <div style="font-size:0.75rem;color:var(--muted);">${esc(a.date)} at ${esc(a.time)} • Role: ${esc(a.by)}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">${esc(a.date)} at ${esc(a.time)} • By: ${esc(a.by)}
+              • ${a.acknowledgedAt ? `<span style="color:var(--success);font-weight:700;">✔ Acknowledged by ${esc(a.acknowledgedName)} at ${esc(a.ackTime)}</span>` : '<span style="color:var(--danger);font-weight:700;">⏳ Not acknowledged</span>'}</div>
           </div>
         </div>
       `).join('');
