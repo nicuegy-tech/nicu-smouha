@@ -1384,7 +1384,7 @@
         if (password.length < 10) { msg.textContent = 'Use a password of at least 10 characters.'; return; }
         const { data, error } = await sb.auth.signUp({
           email, password,
-          options: { data: { full_name: fullName, requested_role: document.getElementById('authRole').value } }
+          options: { emailRedirectTo: location.origin + location.pathname, data: { full_name: fullName, requested_role: document.getElementById('authRole').value } }
         });
         if (error) { msg.textContent = error.message; return; }
         msg.style.color = 'var(--success)';
