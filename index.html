@@ -11,12 +11,15 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* Design system tokens & responsive layout styles */
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
+      --primary: #0d6e66;
+      --primary-dark: #0a4743;
+      --primary-light: #d5f0ec;
       --accent: #0284c7;
       --danger: #dc2626;
       --danger-light: #fee2e2;
@@ -24,18 +27,18 @@
       --warning-light: #fef3c7;
       --success: #16a34a;
       --success-light: #dcfce7;
-      --bg: #f1f5f9;
+      --bg: #f3f6f6;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 14px;
+      --border: #dfe7e6;
+      --radius: 12px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
@@ -50,9 +53,9 @@
       background: linear-gradient(90deg, #b91c1c, #dc2626);
       color: #fff;
       padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
+      position: fixed;
+      top: var(--hdr-h); left: 0; right: 0;
+      z-index: 1420;
       box-shadow: 0 4px 14px rgba(185, 28, 28, 0.4);
       animation: pulseBg 1.2s infinite alternate;
     }
@@ -82,15 +85,23 @@
     }
 
     /* Header */
+    :root { --hdr-h: 62px; --sb-w: 236px; }
     header {
-      background: var(--primary);
+      background: var(--primary-dark);
       color: #fff;
-      padding: 14px 16px;
+      padding: 0 14px;
+      height: var(--hdr-h);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1430;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
     .header-wrap {
-      max-width: 1100px;
+      width: 100%;
       margin: 0 auto;
+      flex-wrap: nowrap !important;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -154,8 +165,140 @@
       font-size: 0.72rem;
     }
 
+    /* Header icon buttons & user account menu */
+    .icon-btn {
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      min-width: 40px; height: 40px; border-radius: 11px; font-size: 1.05rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 9px;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.26); }
+    .icon-btn:focus-visible, .avatar-btn:focus-visible, .sb-item:focus-visible { outline: 3px solid #99f6e4; outline-offset: 2px; }
+    .menu-btn { display: none; }
+    .user-menu-wrap { position: relative; }
+    .avatar-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7);
+      background: #fff; color: var(--primary-dark); font-weight: 800; font-size: 0.9rem; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .user-menu {
+      display: none; position: absolute; right: 0; top: 48px; width: 270px; background: #fff; color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 16px 36px rgba(15,23,42,0.22); padding: 8px; z-index: 1700;
+    }
+    .user-menu.open { display: block; }
+    .um-head { display: flex; gap: 10px; align-items: center; padding: 8px 8px 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    .avatar-lg { width: 46px; height: 46px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .um-name { font-weight: 800; font-size: 0.92rem; }
+    .um-role { font-size: 0.74rem; font-weight: 700; color: var(--primary-dark); }
+    .um-email { font-size: 0.74rem; color: var(--muted); word-break: break-all; }
+    .user-menu button.um-item {
+      width: 100%; text-align: left; background: none; border: none; padding: 10px; border-radius: 9px;
+      font-size: 0.86rem; font-weight: 700; color: var(--text); cursor: pointer; min-height: 44px;
+    }
+    .user-menu button.um-item:hover { background: var(--bg); }
+    .user-menu button.um-item.danger { color: var(--danger); }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; top: var(--hdr-h); left: 0; bottom: 0; width: var(--sb-w);
+      background: #fff; border-right: 1px solid var(--border); padding: 12px 10px 16px;
+      overflow-y: auto; z-index: 1300; display: flex; flex-direction: column; gap: 2px;
+    }
+    .sb-section { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 12px 10px 4px; }
+    .sb-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 10px;
+      border: none; background: none; border-radius: 10px; cursor: pointer; text-align: left;
+      font-size: 0.88rem; font-weight: 700; color: var(--text);
+    }
+    .sb-item:hover { background: var(--bg); }
+    .sb-item.active { background: #f0fdfa; color: var(--primary-dark); box-shadow: inset 3px 0 0 var(--primary); }
+    .sb-ico { width: 22px; text-align: center; font-size: 1.05rem; }
+    .sb-label { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+    .sb-sub { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+    .sb-count { background: var(--danger); color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 0.7rem; font-weight: 800; }
+    .sb-count:empty { display: none; }
+    .sb-foot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+    .sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 1450; }
+
     /* Container & Patient Selector Bar */
-    .container { max-width: 1100px; margin: 14px auto; padding: 0 14px; }
+    .container { max-width: 1100px; margin: 14px auto; padding: var(--banner-h, 0px) 14px 0; }
+    @media (min-width: 961px) {
+      .container { margin-left: calc(var(--sb-w) + 18px); margin-right: 18px; max-width: none; }
+      #alarmBanner { left: var(--sb-w); }
+    }
+    @media (max-width: 960px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { top: 0; z-index: 1500; width: min(82vw, 290px); transform: translateX(-102%); transition: transform 0.2s ease; box-shadow: 8px 0 30px rgba(15,23,42,0.25); }
+      .sidebar.open { transform: translateX(0); }
+      .sb-backdrop.open { display: block; }
+      .brand h1 { font-size: 0.98rem; }
+      .brand-sub { font-size: 0.7rem; }
+      .brand-icon { display: none !important; }
+      .brand-sub { white-space: nowrap; }
+      #todayDateBadge, #todayDateBadge + span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+    /* Home & Dashboard */
+    .page-hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px; }
+    .page-hdr h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+    .page-hdr .sub { font-size: 0.82rem; color: var(--muted); }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
+    .stat-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .stat-val { font-size: 1.6rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .stat-note { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .stat.warn { border-color: #fcd34d; background: var(--warning-light); }
+    .stat.crit { border-color: #fecaca; background: var(--danger-light); }
+    button.stat { text-align: left; cursor: pointer; font: inherit; color: inherit; width: 100%; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 1100px) { .two-col { grid-template-columns: 1fr; } }
+    .todo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .todo-row:last-child { border-bottom: none; }
+    .todo-main { font-weight: 700; font-size: 0.88rem; }
+    .todo-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .pt-card { text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; box-shadow: var(--shadow); font: inherit; color: inherit; }
+    .pt-card:hover { border-color: var(--primary); }
+    .pt-card .nm { font-weight: 800; font-size: 0.95rem; }
+    .pt-card .mrn { font-size: 0.76rem; color: var(--primary-dark); font-weight: 700; }
+    .pt-card .meta { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .pt-card .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+    .empty-note { color: var(--muted); font-size: 0.86rem; padding: 6px 0; }
+    .chart-wrap { position: relative; }
+    .hbar-row { display: grid; grid-template-columns: minmax(90px, 34%) 1fr 34px; align-items: center; gap: 8px; padding: 5px 0; font-size: 0.82rem; }
+    .hbar-track { height: 14px; }
+    .hbar { height: 14px; background: var(--primary); border-radius: 0 4px 4px 0; min-width: 3px; }
+    .hbar-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); }
+    #chartTip { position: fixed; pointer-events: none; z-index: 1800; background: #0f172a; color: #fff; font-size: 0.76rem; font-weight: 600; padding: 6px 9px; border-radius: 8px; display: none; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+    .dtable { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .dtable th { text-align: left; font-size: 0.72rem; color: var(--muted); font-weight: 800; padding: 6px 6px; border-bottom: 1px solid var(--border); }
+    .dtable td { padding: 7px 6px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    .dtable td.num, .dtable th.num { text-align: right; }
+    .flag { font-weight: 800; font-size: 0.74rem; }
+    .flag.warn { color: #b45309; } .flag.crit { color: #b91c1c; } .flag.ok { color: #15803d; }
+    /* Ward board: one tile per bed */
+    .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .bed { position: relative; text-align: left; background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 12px; padding: 12px 12px 10px; cursor: pointer; font: inherit; color: inherit; box-shadow: var(--shadow); min-height: 118px; display: flex; flex-direction: column; gap: 3px; }
+    .bed:hover { border-color: var(--primary); }
+    .bed.warn { border-left-color: var(--warning); }
+    .bed.crit { border-left-color: var(--danger); background: #fffafa; }
+    .bed-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .bed-no { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+    .bed-wt { font-size: 0.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .bed-nm { font-weight: 800; font-size: 0.98rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .todo-main { overflow-wrap: anywhere; }
+    .bed-meta { font-size: 0.74rem; color: var(--muted); }
+    .bed-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+    .tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .tag.warn { background: var(--warning-light); border-color: #fcd34d; color: #92400e; }
+    .tag.crit { background: var(--danger-light); border-color: #fecaca; color: #991b1b; }
+    .tag.info { background: var(--primary-light); border-color: #a7dcd5; color: var(--primary-dark); }
+    .bed.add { border: 2px dashed var(--border); border-left-width: 2px; align-items: center; justify-content: center; color: var(--primary-dark); font-weight: 800; box-shadow: none; background: transparent; }
+    .bed.add:hover { border-color: var(--primary); background: #fff; }
+    .now-strip { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 4px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .now-strip.crit { border-color: #fecaca; background: #fff7f7; }
+    .now-title { font-size: 0.8rem; font-weight: 800; padding: 10px 0 4px; display: flex; justify-content: space-between; align-items: center; }
 
     .active-patient-bar {
       background: var(--card);
@@ -423,7 +566,7 @@
       padding: 12px 14px;
       background: #fff;
       color: #0f172a;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       margin-bottom: 10px;
     }
     .med-label-hdr {
@@ -513,9 +656,10 @@
   <header>
     <div class="header-wrap">
       <div class="brand">
+        <button class="icon-btn menu-btn" type="button" onclick="toggleSidebar()" aria-label="Open menu" aria-controls="sidebar">☰</button>
         <div class="brand-icon">🏥</div>
         <div>
-          <h1>Smouha university hospital</h1>
+          <h1>Smouha NICU</h1>
           <div class="brand-sub">
             <span id="todayDateBadge">📅 --</span>
             <span>•</span>
@@ -524,22 +668,51 @@
         </div>
       </div>
 
-      <div class="header-controls">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <div class="role-switch" title="Signed-in account">
-            <span class="role-btn active" id="currentUserBadge">👤 —</span>
+      <div class="header-controls" style="flex-wrap:nowrap;">
+        <button class="icon-btn" type="button" onclick="openModal('alarmsModal')" aria-label="Alarms log" title="Alarms">🔔<span class="badge-count" id="alarmCountBadge" style="display:none;">0</span></button>
+        <div class="user-menu-wrap">
+          <button class="avatar-btn" id="avatarBtn" type="button" onclick="toggleUserMenu(event)" aria-label="Account menu" aria-haspopup="true" aria-expanded="false" title="Account"><span id="avatarInitials">👤</span></button>
+          <div class="user-menu" id="userMenu" role="menu">
+            <div class="um-head">
+              <div class="avatar-lg" id="avatarInitialsLg">👤</div>
+              <div>
+                <div class="um-name" id="umName">—</div>
+                <div class="um-role" id="umRole"></div>
+                <div class="um-email" id="umEmail"></div>
+              </div>
+            </div>
+            <button class="um-item" type="button" role="menuitem" onclick="closeUserMenu();openModal('teamSyncModal')">⚙️ Account &amp; Alerts</button>
+            <button class="um-item" type="button" role="menuitem" onclick="closeUserMenu();enableBrowserNotifications()">🔔 Enable phone alerts</button>
+            <button class="um-item" type="button" role="menuitem" onclick="closeUserMenu();openModal('dailyFilesModal')">📁 Daily files</button>
+            <button class="um-item danger" type="button" role="menuitem" onclick="closeUserMenu();signOut()">🚪 Sign out</button>
           </div>
         </div>
-        <button class="hdr-btn" type="button" onclick="openModal('teamSyncModal')">⚙️ Account & Alerts</button>
-        <button class="hdr-btn" type="button" onclick="openModal('dailyFilesModal')">📁 Daily Files</button>
-        <button class="hdr-btn" type="button" onclick="openModal('alarmsModal')">🔔 Alarms <span class="badge-count" id="alarmCountBadge">0</span></button>
       </div>
     </div>
   </header>
 
+  <!-- SIDEBAR -->
+  <div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar(false)"></div>
+  <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sb-section">Overview</div>
+    <button class="sb-item active" type="button" id="nav-home" onclick="switchTab('home')"><span class="sb-ico">🏠</span><span class="sb-label">Home<span class="sb-sub" id="navSubHome">Needs you now</span></span><span class="sb-count" id="sbTodoCount"></span></button>
+    <button class="sb-item" type="button" id="nav-dashboard" onclick="switchTab('dashboard')"><span class="sb-ico">📊</span><span class="sb-label">Dashboard<span class="sb-sub">Unit statistics</span></span></button>
+    <div class="sb-section">Clinical</div>
+    <button class="sb-item" type="button" id="nav-patients" onclick="switchTab('patients')"><span class="sb-ico">👶</span><span class="sb-label">Patients<span class="sb-sub" id="navSubPatients">0 Active</span></span></button>
+    <button class="sb-item" type="button" id="nav-meds" onclick="switchTab('meds')"><span class="sb-ico">💊</span><span class="sb-label">Medications<span class="sb-sub" id="navSubMeds">0 Orders</span></span></button>
+    <button class="sb-item" type="button" id="nav-feeding" onclick="switchTab('feeding')"><span class="sb-ico">🍼</span><span class="sb-label">Feeding<span class="sb-sub" id="navSubFeed">Enteral &amp; NPO</span></span></button>
+    <button class="sb-item" type="button" id="nav-tpn" onclick="switchTab('tpn')"><span class="sb-ico">💧</span><span class="sb-label">TPN &amp; Fluids<span class="sb-sub" id="navSubTpn">GIR &amp; Central Line</span></span></button>
+    <div class="sb-section">Records</div>
+    <button class="sb-item" type="button" onclick="toggleSidebar(false);openModal('alarmsModal')"><span class="sb-ico">🔔</span><span class="sb-label">Alarms log</span><span class="sb-count" id="sbAlarmCount"></span></button>
+    <button class="sb-item" type="button" onclick="toggleSidebar(false);openModal('dailyFilesModal')"><span class="sb-ico">📁</span><span class="sb-label">Daily files</span></button>
+    <button class="sb-item" type="button" onclick="toggleSidebar(false);openModal('teamSyncModal')"><span class="sb-ico">⚙️</span><span class="sb-label">Account &amp; Alerts</span></button>
+    <div class="sb-foot"><span id="currentUserBadge">👤 —</span></div>
+  </nav>
+  <div id="chartTip" role="tooltip"></div>
+
   <div class="container">
     <!-- Active Patient Context Strip -->
-    <div class="active-patient-bar" id="activePatientBar">
+    <div class="active-patient-bar" id="activePatientBar" style="display:none;">
       <div class="ap-info" style="cursor:pointer;" onclick="if(getActivePatient()) openEditPatientModal(getActivePatient().id)" title="Click to edit active patient data">
         <div class="ap-avatar">👶</div>
         <div>
@@ -550,32 +723,14 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;" id="apQuickActions"></div>
     </div>
 
-    <!-- 4 Core Icon Navigation -->
-    <div class="nav-grid">
-      <div class="nav-card active" id="nav-patients" onclick="switchTab('patients')">
-        <span class="nav-icon">👶📋</span>
-        <div class="nav-label">Patients & File #</div>
-        <div class="nav-sub" id="navSubPatients">0 Active</div>
-      </div>
-      <div class="nav-card" id="nav-meds" onclick="switchTab('meds')">
-        <span class="nav-icon">💊💉</span>
-        <div class="nav-label">Medications & Doses</div>
-        <div class="nav-sub" id="navSubMeds">0 Orders</div>
-      </div>
-      <div class="nav-card" id="nav-feeding" onclick="switchTab('feeding')">
-        <span class="nav-icon">🍼⏱️</span>
-        <div class="nav-label">Feeding</div>
-        <div class="nav-sub" id="navSubFeed">Enteral & NPO</div>
-      </div>
-      <div class="nav-card" id="nav-tpn" onclick="switchTab('tpn')">
-        <span class="nav-icon">💧🧪</span>
-        <div class="nav-label">TPN & Fluids</div>
-        <div class="nav-sub" id="navSubTpn">GIR & Central Line</div>
-      </div>
-    </div>
+    <!-- HOME -->
+    <div class="tab-pane active" id="pane-home"><div id="homeContent"></div></div>
+
+    <!-- DASHBOARD -->
+    <div class="tab-pane" id="pane-dashboard"><div id="dashContent"></div></div>
 
     <!-- TAB 1: PATIENTS & FILE NUMBER -->
-    <div class="tab-pane active" id="pane-patients">
+    <div class="tab-pane" id="pane-patients">
       <div class="card">
         <div class="card-title">
           <span>➕ Add New Neonate</span>
@@ -1127,6 +1282,7 @@
         const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
         if (p.selectedPatientId) state.selectedPatientId = p.selectedPatientId;
         if (p.patientFilter) state.patientFilter = p.patientFilter;
+        if (p.tab) state.tab = p.tab;
       } catch (e) {}
       try { localStorage.removeItem('nicu_workflow_multimobile_cfg_v1'); } catch (e) {}
     }
@@ -1192,7 +1348,8 @@
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify({
           selectedPatientId: state.selectedPatientId,
-          patientFilter: state.patientFilter
+          patientFilter: state.patientFilter,
+          tab: state.tab
         }));
       } catch (e) {}
     }
@@ -1219,7 +1376,9 @@
         id: r.id, name: r.name, doseKg: Number(r.dose_kg), unit: r.unit, totalDose: r.total_dose,
         route: r.route, freq: r.freq, notes: r.notes || '', status: r.status,
         acceptedByDoctor: r.accepted_by_doctor, acceptedByDoctorName: r.accepted_by_name || '',
-        acceptedAt: r.accepted_at, by: r.ordered_by_name || '—', time: timeOf(r.updated_at || r.created_at)
+        acceptedAt: r.accepted_at, by: r.ordered_by_name || '—', time: timeOf(r.updated_at || r.created_at),
+        createdAt: r.created_at ? new Date(r.created_at).getTime() : null,
+        changedAt: new Date(r.updated_at || r.created_at || Date.now()).getTime()
       };
     }
     function medToRow(ptId, m) {
@@ -1464,6 +1623,7 @@
       document.getElementById('currentUserBadge').textContent = `${roleIcon} ${myDisplayName()}`;
       document.getElementById('acctInfo').textContent = `${myDisplayName()} (${state.role}) • ${currentUser.email}`;
       document.getElementById('adminPanel').style.display = prof.role === 'admin' ? 'block' : 'none';
+      fillUserMenu(roleIcon);
       if (!appBooted) {
         appBooted = true;
         connectRealtime();
@@ -1725,12 +1885,360 @@
       }
     }
 
+
+    // Keep the alarm banner from covering the page: push content down by its height
+    (function () {
+      const b = document.getElementById('alarmBanner');
+      const sync = () => document.documentElement.style.setProperty('--banner-h', (b.style.display === 'none' || !b.offsetHeight ? 0 : b.offsetHeight) + 'px');
+      new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['style', 'class'] });
+      window.addEventListener('resize', sync);
+      sync();
+    })();
+
+    // --- SIDEBAR & USER MENU ---
+    function toggleSidebar(open) {
+      const el = document.getElementById('sidebar');
+      const want = open === undefined ? !el.classList.contains('open') : !!open;
+      el.classList.toggle('open', want);
+      document.getElementById('sbBackdrop').classList.toggle('open', want);
+    }
+    function toggleUserMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const m = document.getElementById('userMenu');
+      const open = !m.classList.contains('open');
+      m.classList.toggle('open', open);
+      document.getElementById('avatarBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function closeUserMenu() {
+      document.getElementById('userMenu').classList.remove('open');
+      document.getElementById('avatarBtn').setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', ev => {
+      const wrap = document.querySelector('.user-menu-wrap');
+      if (wrap && !wrap.contains(ev.target)) closeUserMenu();
+    });
+    document.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') { closeUserMenu(); toggleSidebar(false); }
+    });
+    function initialsOf(name) {
+      const parts = String(name || '').replace(/^dr\.?\s+/i, '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '👤';
+      return ((parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+    }
+    function fillUserMenu(roleIcon) {
+      const name = myDisplayName();
+      const ini = initialsOf(name);
+      document.getElementById('avatarInitials').textContent = ini;
+      document.getElementById('avatarInitialsLg').textContent = ini;
+      document.getElementById('umName').textContent = name;
+      document.getElementById('umRole').textContent = `${roleIcon} ${state.role}`;
+      document.getElementById('umEmail').textContent = currentUser ? currentUser.email : '';
+    }
+
+    // --- SHARED HELPERS FOR HOME & DASHBOARD ---
+    function openAlarms() {
+      const since = Date.now() - 12 * 3600 * 1000;
+      return state.alarms.filter(a => !a.acknowledgedAt && a.createdAt >= since);
+    }
+    function activePatients() { return state.patients.filter(p => p.status === 'active'); }
+    function pendingMeds() {
+      const out = [];
+      activePatients().forEach(p => p.meds.forEach(m => {
+        if (m.status === 'active' && !m.acceptedByDoctor) out.push({ p, m });
+      }));
+      return out.sort((a, b) => a.m.changedAt - b.m.changedAt);
+    }
+    function minsAgo(ms) {
+      const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+      if (m < 60) return m + ' min';
+      const h = Math.floor(m / 60);
+      return h < 24 ? `${h} h ${m % 60} min` : `${Math.floor(h / 24)} d ${h % 24} h`;
+    }
+    function fmtMins(m) {
+      if (m == null || isNaN(m)) return '—';
+      if (m < 60) return Math.round(m) + ' min';
+      return (m / 60).toFixed(1) + ' h';
+    }
+    function median(arr) {
+      if (!arr.length) return null;
+      const a = arr.slice().sort((x, y) => x - y);
+      const k = Math.floor(a.length / 2);
+      return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2;
+    }
+    function daysBetween(isoA, isoB) {
+      const a = new Date(isoA + 'T00:00:00'), b = new Date(isoB + 'T00:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+    function isoAddDays(iso, n) {
+      const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function nutritionOf(p) {
+      const f = p.feedings[0], t = p.tpns[0];
+      const npo = !f || (f.type && f.type.startsWith('NPO'));
+      const tpnToday = !!(t && t.date === todayISO());
+      return { npo, feed: f, tpn: t, tpnToday };
+    }
+    function tpnFlags(t) {
+      const flags = [];
+      if (!t) return flags;
+      const gir = Number(t.gir), osm = Number(t.osmolarity), dex = Number(t.finalDexPct);
+      if (t.line === 'Peripheral Line' && (osm > 900 || dex > 12.5)) flags.push({ lvl: 'crit', txt: 'Peripheral limit exceeded' });
+      if (gir > 12) flags.push({ lvl: 'warn', txt: 'GIR high' });
+      else if (gir > 0 && gir < 4) flags.push({ lvl: 'warn', txt: 'GIR low' });
+      return flags;
+    }
+    function goPatient(id, tab) {
+      state.selectedPatientId = id;
+      lastTpnBudgetKey = '';
+      saveState();
+      renderAll();
+      switchTab(tab || 'meds');
+    }
+    async function ackFromHome() {
+      stopRingingAlarm();
+      document.getElementById('alarmBanner').style.display = 'none';
+      if (!sb) return;
+      const { error } = await sb.rpc('ack_alarms');
+      if (error) showToastMessage('Could not acknowledge: ' + error.message);
+      scheduleReload(0);
+    }
+
+    // --- HOME: ward board ---
+    function renderHome() {
+      const box = document.getElementById('homeContent');
+      if (!box) return;
+      const act = activePatients();
+      const pend = pendingMeds();
+      const alarmsOpen = openAlarms();
+      const hr = new Date().getHours();
+      const greet = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
+      const who = currentProfile ? myDisplayName() : '';
+      const todo = alarmsOpen.length + pend.length;
+      document.getElementById('sbTodoCount').textContent = todo || '';
+      document.getElementById('navSubHome').textContent = todo ? `${todo} need you now` : 'All clear';
+
+      const pendBy = {};
+      pend.forEach(({ p }) => { pendBy[p.id] = (pendBy[p.id] || 0) + 1; });
+      const alarmBy = {};
+      alarmsOpen.forEach(a => { if (a.patientId) alarmBy[a.patientId] = (alarmBy[a.patientId] || 0) + 1; });
+      const npoCount = act.filter(p => nutritionOf(p).npo).length;
+      const tpnCount = act.filter(p => nutritionOf(p).tpnToday).length;
+
+      let nowHtml;
+      if (todo) {
+        const rows = [];
+        alarmsOpen.slice(0, 5).forEach(a => rows.push(`
+          <div class="todo-row">
+            <div><div class="todo-main">🚨 ${esc(a.message)}</div><div class="todo-meta">${esc(a.by)} • ${minsAgo(a.createdAt)} ago • not acknowledged</div></div>
+          </div>`));
+        pend.slice(0, 6).forEach(({ p, m }) => rows.push(`
+          <div class="todo-row">
+            <div><div class="todo-main">💊 ${esc(m.name)} ${esc(m.totalDose || '')} — ${esc(p.name)}</div><div class="todo-meta">Ordered by ${esc(m.by)} • waiting ${minsAgo(m.changedAt)} for doctor acceptance</div></div>
+            <button class="btn btn-sm ${isDoctor() ? 'btn-success' : 'btn-secondary'}" type="button" onclick="goPatient('${esc(p.id)}','meds')">${isDoctor() ? 'Review' : 'Open'}</button>
+          </div>`));
+        const more = todo - Math.min(alarmsOpen.length, 5) - Math.min(pend.length, 6);
+        nowHtml = `<div class="now-strip ${alarmsOpen.length ? 'crit' : ''}">
+          <div class="now-title"><span>Needs you now (${todo})${more > 0 ? ` <span class="todo-meta">• +${more} more</span>` : ''}</span>${alarmsOpen.length ? `<button class="btn btn-sm btn-danger" type="button" onclick="ackFromHome()">✔ Acknowledge alarms</button>` : ''}</div>
+          ${rows.join('')}</div>`;
+      } else {
+        nowHtml = `<div class="now-strip"><div class="todo-row"><div><div class="todo-main">✅ All clear</div><div class="todo-meta">No open alarms and no orders waiting for acceptance.</div></div></div></div>`;
+      }
+
+      const beds = act.map((p, i) => {
+        const nu = nutritionOf(p);
+        const pc = pendBy[p.id] || 0, ac = alarmBy[p.id] || 0;
+        const flags = tpnFlags(nu.tpnToday ? nu.tpn : null);
+        const lvl = ac || flags.some(f => f.lvl === 'crit') ? 'crit' : (pc || flags.length ? 'warn' : '');
+        const activeMeds = p.meds.filter(m => m.status === 'active').length;
+        const tags = [];
+        if (ac) tags.push(`<span class="tag crit">🚨 ${ac} alarm${ac > 1 ? 's' : ''}</span>`);
+        if (pc) tags.push(`<span class="tag warn">⏳ ${pc} to accept</span>`);
+        flags.forEach(f => tags.push(`<span class="tag ${f.lvl}">⚠️ ${esc(f.txt)}</span>`));
+        tags.push(nu.npo ? '<span class="tag">NPO</span>' : `<span class="tag info">🍼 ${Math.round(nu.feed.mlKgDay)} mL/kg</span>`);
+        if (nu.tpnToday) tags.push(`<span class="tag info">💧 TPN GIR ${Number(nu.tpn.gir).toFixed(1)}</span>`);
+        tags.push(`<span class="tag">💊 ${activeMeds}</span>`);
+        return `<button class="bed ${lvl}" type="button" onclick="goPatient('${esc(p.id)}','meds')" aria-label="Open ${esc(p.name)}">
+          <div class="bed-top"><span class="bed-no">Bed ${i + 1} • #${esc(p.fileNumber)}</span><span class="bed-wt">${p.weight} kg</span></div>
+          <div class="bed-nm">${esc(p.name)}</div>
+          <div class="bed-meta">GA ${esc(p.ga)} wks${esc(calcDolLabel(p.dob))} • ${esc(p.diagnosis || '')}</div>
+          <div class="bed-tags">${tags.join('')}</div>
+        </button>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="page-hdr">
+          <div><h2>${greet}${who ? ', ' + esc(who) : ''}</h2><div class="sub">${esc(formatDisplayDate())} • Ward board</div></div>
+        </div>
+        <div class="stat-grid">
+          <button class="stat" type="button" onclick="switchTab('patients')"><div class="stat-lbl">Babies in the unit</div><div class="stat-val">${act.length}</div><div class="stat-note">Active files</div></button>
+          <div class="stat ${pend.length ? 'warn' : ''}"><div class="stat-lbl">${pend.length ? '⏳ ' : ''}Waiting acceptance</div><div class="stat-val">${pend.length}</div><div class="stat-note">${pend.length ? 'Oldest ' + minsAgo(pend[0].m.changedAt) : 'Nothing pending'}</div></div>
+          <button class="stat ${alarmsOpen.length ? 'crit' : ''}" type="button" onclick="openModal('alarmsModal')"><div class="stat-lbl">${alarmsOpen.length ? '🚨 ' : ''}Open alarms</div><div class="stat-val">${alarmsOpen.length}</div><div class="stat-note">Last 12 hours</div></button>
+          <div class="stat"><div class="stat-lbl">On TPN today / NPO</div><div class="stat-val">${tpnCount} <span style="font-size:1rem;color:var(--muted);">/ ${npoCount}</span></div><div class="stat-note">Nutrition</div></div>
+        </div>
+        ${nowHtml}
+        <div class="now-title" style="padding:4px 0 10px;"><span style="font-size:0.95rem;">Beds</span><span class="todo-meta">Tap a baby to open orders</span></div>
+        <div class="board">${beds}
+          <button class="bed add" type="button" onclick="switchTab('patients');setTimeout(()=>{const f=document.getElementById('ptName'); if(f) f.focus();},50)">＋ Admit baby</button>
+        </div>`;
+    }
+
+    // --- DASHBOARD ---
+    function statTile(lbl, val, note, cls = '') {
+      return `<div class="stat ${cls}"><div class="stat-lbl">${lbl}</div><div class="stat-val">${val}</div><div class="stat-note">${note}</div></div>`;
+    }
+    function censusSeries(days) {
+      const today = todayISO();
+      const out = [];
+      for (let i = days - 1; i >= 0; i--) {
+        const d = isoAddDays(today, -i);
+        const n = state.patients.filter(p => p.admDate && p.admDate <= d && (p.status === 'active' || !p.archiveDate || p.archiveDate > d)).length;
+        out.push({ d, n });
+      }
+      return out;
+    }
+    function censusChart(series) {
+      const boxW = (document.getElementById('dashContent').clientWidth || 640) - 30;
+      const W = Math.max(300, Math.min(1100, boxW)), H = 200, padL = 28, padB = 24, padT = 12;
+      const max = Math.max(1, ...series.map(s => s.n));
+      const step = Math.max(1, Math.ceil(max / 4));
+      const top = step * Math.ceil(max / step);
+      const bw = (W - padL) / series.length;
+      const y = v => padT + (H - padT - padB) * (1 - v / top);
+      let grid = '';
+      for (let v = 0; v <= top; v += step) {
+        grid += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e5ebea" stroke-width="1"/><text x="${padL - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#64748b">${v}</text>`;
+      }
+      const bars = series.map((s, i) => {
+        const x = padL + i * bw + bw * 0.2, w = bw * 0.6;
+        const h = Math.max(0, y(0) - y(s.n));
+        const lbl = new Date(s.d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+        const r = Math.min(4, w / 2, h);
+        const path = h > 0 ? `M${x},${y(0)} V${y(s.n) + r} Q${x},${y(s.n)} ${x + r},${y(s.n)} H${x + w - r} Q${x + w},${y(s.n)} ${x + w},${y(s.n) + r} V${y(0)} Z` : '';
+        return `<g data-tip="${esc(lbl)}: ${s.n} ${s.n === 1 ? 'baby' : 'babies'}">
+          <rect x="${padL + i * bw}" y="${padT}" width="${bw}" height="${H - padT - padB}" fill="transparent"/>
+          ${path ? `<path d="${path}" fill="#0d6e66"/>` : ''}
+          ${(bw > 52 || i % 2 === (series.length - 1) % 2) ? `<text x="${i === series.length - 1 ? x + w : x + w / 2}" y="${H - 8}" text-anchor="${i === series.length - 1 ? 'end' : 'middle'}" font-size="10" fill="#64748b">${esc(lbl)}</text>` : ''}
+        </g>`;
+      }).join('');
+      return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;" role="img" aria-label="Babies in the unit per day, last ${series.length} days">${grid}${bars}<line x1="${padL}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#94a3b8" stroke-width="1"/></svg>`;
+    }
+    function hbars(rows) {
+      if (!rows.length) return '<div class="empty-note">No data yet.</div>';
+      const max = Math.max(...rows.map(r => r.v));
+      return rows.map(r => `<div class="hbar-row" data-tip="${esc(r.k)}: ${r.v} ${esc(r.unit || '')}">
+        <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.k)}</div>
+        <div class="hbar-track"><div class="hbar" style="width:${(r.v / max) * 100}%"></div></div>
+        <div class="hbar-val">${r.v}</div></div>`).join('');
+    }
+    function renderDashboard() {
+      const box = document.getElementById('dashContent');
+      if (!box) return;
+      const today = todayISO();
+      const act = activePatients();
+      const adm7 = state.patients.filter(p => p.admDate && daysBetween(p.admDate, today) <= 6 && daysBetween(p.admDate, today) >= 0).length;
+      const out30 = state.patients.filter(p => p.status !== 'active' && p.archiveDate && daysBetween(p.archiveDate, today) <= 29);
+      const dis30 = out30.filter(p => p.status === 'discharged').length, died30 = out30.filter(p => p.status === 'died').length;
+      const los = act.filter(p => p.admDate).map(p => daysBetween(p.admDate, today));
+      const avgLos = los.length ? (los.reduce((a, b) => a + b, 0) / los.length).toFixed(1) : '—';
+
+      const pend = pendingMeds();
+      const acceptMins = [];
+      const drugCount = {};
+      state.patients.forEach(p => p.meds.forEach(m => {
+        if (m.acceptedByDoctor && m.acceptedAt && m.createdAt) {
+          const mins = (new Date(m.acceptedAt).getTime() - m.createdAt) / 60000;
+          if (mins >= 0 && Date.now() - m.createdAt < 30 * 86400000) acceptMins.push(mins);
+        }
+        if (p.status === 'active' && m.status === 'active') drugCount[m.name] = (drugCount[m.name] || 0) + 1;
+      }));
+      const topDrugs = Object.entries(drugCount).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ k, v, unit: v === 1 ? 'baby' : 'babies' }));
+
+      const alToday = state.alarms.filter(a => a.date === today);
+      const ackMins = state.alarms.filter(a => a.acknowledgedAt).map(a => (new Date(a.acknowledgedAt).getTime() - a.createdAt) / 60000).filter(m => m >= 0);
+      const alOpen = openAlarms();
+
+      const nu = act.map(p => ({ p, n: nutritionOf(p) }));
+      const npo = nu.filter(x => x.n.npo).length, ent = nu.length - npo, tpn = nu.filter(x => x.n.tpnToday).length;
+      const tpnRows = nu.filter(x => x.n.tpn).map(({ p, n }) => {
+        const t = n.tpn, flags = tpnFlags(t);
+        const flag = !n.tpnToday ? '<span class="flag warn">⚠️ Not renewed today</span>'
+          : (flags.length ? flags.map(f => `<span class="flag ${f.lvl}">${f.lvl === 'crit' ? '⛔' : '⚠️'} ${esc(f.txt)}</span>`).join(' ') : '<span class="flag ok">✔ Within limits</span>');
+        return `<tr><td><a href="#" onclick="goPatient('${esc(p.id)}','tpn');return false;" style="color:var(--primary-dark);font-weight:700;">${esc(p.name)}</a></td>
+          <td>${t.line === 'Central Line' ? 'Central' : 'Peripheral'}</td>
+          <td class="num">${Number(t.gir || 0).toFixed(1)}</td><td class="num">${Math.round(Number(t.osmolarity || 0))}</td>
+          <td class="num">${Number(t.rateHr || 0).toFixed(1)}</td><td>${flag}</td></tr>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="page-hdr"><div><h2>Dashboard</h2><div class="sub">Unit statistics • updates live</div></div></div>
+        <div class="stat-grid">
+          ${statTile('Babies in the unit', act.length, 'Active now')}
+          ${statTile('Admissions', adm7, 'Last 7 days')}
+          ${statTile('Discharged / died', `${dis30} <span style="font-size:1rem;color:var(--muted);">/ ${died30}</span>`, 'Last 30 days')}
+          ${statTile('Average stay so far', avgLos === '—' ? '—' : avgLos + ' d', 'Active babies')}
+        </div>
+        <div class="card"><div class="card-title" style="margin-bottom:6px;">👶 Babies in the unit per day — last 14 days</div>
+          <div class="chart-wrap">${censusChart(censusSeries(14))}</div></div>
+        <div class="two-col" style="margin-top:14px;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">💊 Medication safety</div>
+            <div class="mini-grid">
+              ${statTile('Waiting now', pend.length, pend.length ? 'Need doctor' : 'All accepted', pend.length ? 'warn' : '')}
+              ${statTile('Oldest wait', pend.length ? minsAgo(pend[0].m.changedAt) : '—', 'Since ordered')}
+              ${statTile('Time to accept', fmtMins(median(acceptMins)), 'Median, 30 days')}
+            </div>
+            <div class="stat-lbl" style="margin:4px 0 4px;">Most used drugs (active orders)</div>
+            ${hbars(topDrugs)}
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">🔔 Alarms</div>
+            <div class="mini-grid">
+              ${statTile('Today', alToday.length, 'Sent')}
+              ${statTile('Open', alOpen.length, 'Not acknowledged', alOpen.length ? 'crit' : '')}
+              ${statTile('Time to acknowledge', fmtMins(median(ackMins)), 'Median')}
+            </div>
+            <div class="stat-lbl" style="margin:4px 0 2px;">Latest</div>
+            ${state.alarms.slice(0, 6).map(a => `<div class="todo-row"><div><div class="todo-main" style="font-weight:600;">${esc(a.message)}</div>
+              <div class="todo-meta">${esc(a.date)} ${esc(a.time)} • ${esc(a.by)} • ${a.acknowledgedAt ? '✔ ' + esc(a.acknowledgedName || 'acknowledged') + ' ' + esc(a.ackTime) : '⏳ open'}</div></div></div>`).join('') || '<div class="empty-note">No alarms yet.</div>'}
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="card-title" style="margin-bottom:10px;">🍼 Nutrition</div>
+          <div class="stat-grid">
+            ${statTile('Enteral feeding', ent, 'Babies')}
+            ${statTile('NPO', npo, 'Babies')}
+            ${statTile('TPN today', tpn, 'Babies')}
+          </div>
+          ${tpnRows ? `<div style="overflow-x:auto;"><table class="dtable"><thead><tr><th>Baby</th><th>Line</th><th class="num">GIR</th><th class="num">mOsm/L</th><th class="num">mL/hr</th><th>Check</th></tr></thead><tbody>${tpnRows}</tbody></table></div>` : '<div class="empty-note">No TPN orders for babies in the unit.</div>'}
+        </div>`;
+    }
+    // chart tooltips
+    document.addEventListener('mousemove', ev => {
+      const tip = document.getElementById('chartTip');
+      if (!tip) return;
+      const t = ev.target.closest && ev.target.closest('[data-tip]');
+      if (!t) { tip.style.display = 'none'; return; }
+      tip.textContent = t.getAttribute('data-tip');
+      tip.style.display = 'block';
+      tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 8, ev.clientX + 12) + 'px';
+      tip.style.top = (ev.clientY - 34) + 'px';
+    });
+
     // --- NAVIGATION ---
     function switchTab(tab) {
-      ['patients', 'meds', 'feeding', 'tpn'].forEach(t => {
+      if (!['home', 'dashboard', 'patients', 'meds', 'feeding', 'tpn'].includes(tab)) tab = 'home';
+      state.tab = tab;
+      ['home', 'dashboard', 'patients', 'meds', 'feeding', 'tpn'].forEach(t => {
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
         document.getElementById('pane-' + t).classList.toggle('active', t === tab);
       });
+      document.getElementById('activePatientBar').style.display = (tab === 'home' || tab === 'dashboard') ? 'none' : '';
+      toggleSidebar(false);
+      saveState();
+      if (tab === 'home') renderHome();
+      if (tab === 'dashboard') renderDashboard();
+      try { window.scrollTo(0, 0); } catch (e) {}
       if (tab === 'tpn') {
         lastTpnBudgetKey = '';
         recalcTpn();
@@ -2841,7 +3349,10 @@
 
     function renderAll() {
       document.getElementById('todayDateBadge').textContent = '📅 ' + formatDisplayDate();
-      document.getElementById('alarmCountBadge').textContent = state.alarms.length;
+      const openCount = openAlarms().length;
+      const ab = document.getElementById('alarmCountBadge');
+      ab.textContent = openCount; ab.style.display = openCount ? '' : 'none';
+      document.getElementById('sbAlarmCount').textContent = openCount || '';
       renderActivePatientHeader();
       renderPatients();
       renderMeds();
@@ -2851,6 +3362,8 @@
       recalcFeeding();
       renderFeedingHistory();
       if (document.getElementById('dailyFilesModal').classList.contains('open')) renderDailyFiles();
+      renderHome();
+      if (state.tab === 'dashboard') renderDashboard();
     }
 
     // Initialize: show login, then load data from Supabase
@@ -2858,6 +3371,7 @@
     document.getElementById('ptAdmDate').value = todayISO();
     document.getElementById('dailyFileDate').value = todayISO();
     loadPrefs();
+    switchTab(state.tab || 'home');
     renderAll();
     showAuthScreen();
     if (sb) {
