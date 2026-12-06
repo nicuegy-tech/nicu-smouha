@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Smouha university hospital" />
+  <title>Smouha university hospital — Clinical Workflow</title>
+  <style>
+    /* Design system tokens & responsive layout styles */
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 90px;
+    }
+
+    /* Urgent Alarm Banner */
+    #alarmBanner {
+      display: none;
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.4);
+      animation: pulseBg 1.2s infinite alternate;
+    }
+    @keyframes pulseBg {
+      from { background: #b91c1c; }
+      to { background: #ef4444; }
+    }
+    .alarm-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .alarm-text { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+    .btn-ack {
+      background: #fff;
+      color: #b91c1c;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .header-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      display: grid; place-items: center; font-size: 1.3rem;
+    }
+    .brand h1 { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.78rem; opacity: 0.95; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .role-switch {
+      display: inline-flex;
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .role-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+    .hdr-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hdr-btn:hover { background: rgba(255,255,255,0.25); }
+    .badge-count {
+      background: var(--danger);
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+    }
+
+    /* Container & Patient Selector Bar */
+    .container { max-width: 1100px; margin: 14px auto; padding: 0 14px; }
+
+    .active-patient-bar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ap-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ap-avatar {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary-light); color: var(--primary-dark);
+      display: grid; place-items: center; font-size: 1.3rem; font-weight: 800;
+    }
+    .ap-name { font-weight: 800; font-size: 1.05rem; }
+    .ap-meta { font-size: 0.82rem; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    }
+    .pill-active { background: var(--success-light); color: var(--success); }
+    .pill-discharged { background: #e0f2fe; color: #0369a1; }
+    .pill-died { background: #fee2e2; color: #b91c1c; }
+    .pill-central { background: #fef3c7; color: #b45309; }
+    .pill-periph { background: #f1f5f9; color: #475569; }
+
+    /* Main 4-Icon Navigation */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .nav-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+    .nav-card.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+    .nav-icon { font-size: 1.65rem; display: block; margin-bottom: 4px; }
+    .nav-label { font-size: 0.83rem; font-weight: 800; color: var(--text); }
+    .nav-sub { font-size: 0.7rem; color: var(--muted); }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .nav-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* Patient Cards */
+    .patient-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .patient-item.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    /* Preset Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .chip:hover { background: var(--primary-light); border-color: var(--primary); }
+
+    /* Medication & Feeding Rows */
+    .order-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+    .order-row.stopped { opacity: 0.58; background: #f8fafc; }
+    .calc-box {
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .metric-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .alert-danger { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
+    .alert-ok { background: var(--success-light); color: #166534; border: 1px solid #bbf7d0; }
+
+    /* Glucose Multi-Row */
+    .glucose-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Print Label Styles */
+    @media print {
+      body * { visibility: hidden !important; }
+      #printLabelArea, #printLabelArea * { visibility: visible !important; }
+      #printLabelArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        padding: 8mm !important;
+      }
+      .med-label-ticket {
+        border: 2px solid #000 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        margin-bottom: 6mm !important;
+      }
+    }
+    .med-label-ticket {
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fff;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin-bottom: 10px;
+    }
+    .med-label-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .med-label-row {
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+    .med-label-med {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 6px 0;
+      padding: 6px 8px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN / SIGN-UP SCREEN (shown until a signed-in, approved account) -->
+  <div id="authScreen" style="position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;">
+    <div class="card" style="max-width:420px;width:100%;margin:0;">
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:2rem;">🏥</div>
+        <h2 style="font-size:1.15rem;">Smouha University Hospital — NICU</h2>
+        <div style="font-size:0.82rem;color:var(--muted);">Sign in with your staff account</div>
+      </div>
+      <div id="authConfigWarning" class="alert-box alert-danger" style="display:none;margin-bottom:10px;">
+        Supabase is not configured yet. Open this file and set <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> at the top of the script.
+      </div>
+      <div id="authPendingBox" class="alert-box" style="display:none;margin-bottom:10px;background:var(--warning-light);border:1px solid #fcd34d;">
+        ⏳ Your account is waiting for admin approval. You will be able to open patient files once an admin approves it.
+        <div style="margin-top:8px;"><button class="btn btn-sm btn-secondary" type="button" onclick="signOut()">Sign out</button>
+        <button class="btn btn-sm btn-primary" type="button" onclick="bootAfterLogin()">↻ Check again</button></div>
+      </div>
+      <div id="authForms">
+        <div id="signupExtra" style="display:none;">
+          <label>Full name *</label>
+          <input type="text" id="authFullName" placeholder="e.g. Nora Radwan" autocomplete="name" />
+          <label style="margin-top:8px;">Requested role</label>
+          <select id="authRole">
+            <option value="doctor">🩺 Doctor</option>
+            <option value="pharmacist" selected>💊 Clinical Pharmacist</option>
+          </select>
+        </div>
+        <label style="margin-top:8px;">Email *</label>
+        <input type="email" id="authEmail" autocomplete="username" />
+        <label style="margin-top:8px;">Password *</label>
+        <input type="password" id="authPassword" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuth()" />
+        <button class="btn btn-primary" type="button" id="authSubmitBtn" style="width:100%;margin-top:12px;" onclick="submitAuth()">🔐 Sign in</button>
+        <div style="text-align:center;margin-top:10px;font-size:0.84rem;">
+          <a href="#" id="authToggleLink" onclick="toggleAuthMode();return false;">New staff member? Create an account</a>
+        </div>
+      </div>
+      <div id="authMsg" style="margin-top:10px;font-size:0.84rem;color:var(--danger);font-weight:600;"></div>
+    </div>
+  </div>
+
+  <!-- Urgent Team Alarm Banner -->
+  <div id="alarmBanner">
+    <div class="alarm-inner">
+      <div class="alarm-text">
+        <span>🚨</span>
+        <span id="alarmBannerMsg">Medication order updated!</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-ack" type="button" onclick="playAlarmTone()">🔊 Replay Tone</button>
+        <button class="btn-ack" type="button" onclick="acknowledgeBanner()">✔ Acknowledge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-wrap">
+      <div class="brand">
+        <div class="brand-icon">🏥</div>
+        <div>
+          <h1>Smouha university hospital</h1>
+          <div class="brand-sub">
+            <span id="todayDateBadge">📅 --</span>
+            <span>•</span>
+            <span id="syncStatusBadge" style="cursor:pointer;text-decoration:underline;" onclick="openModal('teamSyncModal')">🟡 Connecting…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div class="role-switch" title="Signed-in account">
+            <span class="role-btn active" id="currentUserBadge">👤 —</span>
+          </div>
+        </div>
+        <button class="hdr-btn" type="button" onclick="openModal('teamSyncModal')">⚙️ Account & Alerts</button>
+        <button class="hdr-btn" type="button" onclick="openModal('dailyFilesModal')">📁 Daily Files</button>
+        <button class="hdr-btn" type="button" onclick="openModal('alarmsModal')">🔔 Alarms <span class="badge-count" id="alarmCountBadge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Active Patient Context Strip -->
+    <div class="active-patient-bar" id="activePatientBar">
+      <div class="ap-info" style="cursor:pointer;" onclick="if(getActivePatient()) openEditPatientModal(getActivePatient().id)" title="Click to edit active patient data">
+        <div class="ap-avatar">👶</div>
+        <div>
+          <div class="ap-name" id="apName">No Patient Selected</div>
+          <div class="ap-meta" id="apMeta">Select or add a neonate in the Patients tab</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" id="apQuickActions"></div>
+    </div>
+
+    <!-- 4 Core Icon Navigation -->
+    <div class="nav-grid">
+      <div class="nav-card active" id="nav-patients" onclick="switchTab('patients')">
+        <span class="nav-icon">👶📋</span>
+        <div class="nav-label">Patients & File #</div>
+        <div class="nav-sub" id="navSubPatients">0 Active</div>
+      </div>
+      <div class="nav-card" id="nav-meds" onclick="switchTab('meds')">
+        <span class="nav-icon">💊💉</span>
+        <div class="nav-label">Medications & Doses</div>
+        <div class="nav-sub" id="navSubMeds">0 Orders</div>
+      </div>
+      <div class="nav-card" id="nav-feeding" onclick="switchTab('feeding')">
+        <span class="nav-icon">🍼⏱️</span>
+        <div class="nav-label">Feeding</div>
+        <div class="nav-sub" id="navSubFeed">Enteral & NPO</div>
+      </div>
+      <div class="nav-card" id="nav-tpn" onclick="switchTab('tpn')">
+        <span class="nav-icon">💧🧪</span>
+        <div class="nav-label">TPN & Fluids</div>
+        <div class="nav-sub" id="navSubTpn">GIR & Central Line</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: PATIENTS & FILE NUMBER -->
+    <div class="tab-pane active" id="pane-patients">
+      <div class="card">
+        <div class="card-title">
+          <span>➕ Add New Neonate</span>
+        </div>
+        <div class="grid-4">
+          <div>
+            <label>Patient Name *</label>
+            <input type="text" id="ptName" placeholder="e.g. Baby of Sara" />
+          </div>
+          <div>
+            <label>File Number (MRN) *</label>
+            <input type="text" id="ptFile" placeholder="e.g. MRN-2026-104" />
+          </div>
+          <div>
+            <label>Current Weight (kg) *</label>
+            <input type="number" step="0.001" id="ptWeight" placeholder="e.g. 1.450" />
+          </div>
+          <div>
+            <label>Gestational Age (weeks)</label>
+            <input type="text" id="ptGa" placeholder="e.g. 31+2" />
+          </div>
+        </div>
+        <div class="grid-4" style="margin-top:10px;">
+          <div>
+            <label>Date of Birth (DOB) *</label>
+            <input type="date" id="ptDob" />
+          </div>
+          <div>
+            <label>Diagnosis *</label>
+            <input type="text" id="ptDiagnosis" placeholder="e.g. RDS, Prematurity, Late-onset sepsis" />
+          </div>
+          <div>
+            <label>Maternal Data (Age, Gravida/Para, Risk Factors)</label>
+            <input type="text" id="ptMaternal" placeholder="e.g. 28y G2P1, PROM 18h, GDM on insulin" />
+          </div>
+          <div>
+            <label>Admission Date</label>
+            <input type="date" id="ptAdmDate" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-primary" type="button" style="width:100%;" onclick="addPatient()">➕ Add Patient</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>👶 Unit Patient List</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-primary" type="button" id="filterActiveBtn" onclick="setPatientFilter('active')">Active</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="filterArchiveBtn" onclick="setPatientFilter('archived')">Archive (Discharged / Died)</button>
+          </div>
+        </div>
+        <div id="patientListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MEDICATIONS & DOSES -->
+    <div class="tab-pane" id="pane-meds">
+      <div class="card" id="medEntryCard">
+        <div class="card-title">
+          <span id="medFormTitle">💊 Add / Update Medication Order</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;color:var(--muted);">Sends alarm & notification to connected mobiles</span>
+            <button class="btn btn-sm btn-secondary" type="button" id="cancelEditMedBtn" style="display:none;" onclick="cancelEditMed()">✕ Cancel Edit</button>
+          </div>
+        </div>
+
+        <label>Quick Formulary Presets</label>
+        <div class="chips">
+          <button class="chip" type="button" onclick="fillMedPreset('Unasyn', 75, 'mg/kg', 'IV', 'q12h')">Unasyn q12h (2 labels)</button>
+          <button class="chip" type="button" onclick="fillMedPreset('Meropenem', 20, 'mg/kg', 'IV', 'q8h')">Meropenem q8h (3 labels)</button>
+          <button class="chip" type="button" onclick="fillMedPreset('Ampicillin', 50, 'mg/kg', 'IV', 'q12h')">Ampicillin 50 mg/kg IV q12h</button>
+          <button class="chip" type="button" onclick="fillMedPreset('Gentamicin', 4, 'mg/kg', 'IV', 'q24h')">Gentamicin 4 mg/kg IV q24h</button>
+          <button class="chip" type="button" onclick="fillMedPreset('Caffeine Citrate', 5, 'mg/kg', 'IV/PO', 'q24h')">Caffeine Citrate 5 mg/kg q24h</button>
+          <button class="chip" type="button" onclick="fillMedPreset('Vancomycin', 15, 'mg/kg', 'IV', 'q12h')">Vancomycin 15 mg/kg IV q12h</button>
+          <button class="chip" type="button" onclick="fillMedPreset('Furosemide', 1, 'mg/kg', 'IV', 'q12h')">Furosemide 1 mg/kg IV q12h</button>
+        </div>
+
+        <div class="grid-4">
+          <div>
+            <label>Medication Name *</label>
+            <input type="text" id="medName" placeholder="e.g. Unasyn or Meropenem" oninput="updateMedCalcPreview()" />
+          </div>
+          <div>
+            <label>Dose per kg *</label>
+            <input type="number" step="0.01" id="medDoseKg" placeholder="e.g. 50" oninput="updateMedCalcPreview()" />
+          </div>
+          <div>
+            <label>Unit</label>
+            <select id="medUnit" onchange="updateMedCalcPreview()">
+              <option value="mg/kg">mg/kg</option>
+              <option value="mcg/kg">mcg/kg</option>
+              <option value="units/kg">units/kg</option>
+              <option value="mEq/kg">mEq/kg</option>
+            </select>
+          </div>
+          <div>
+            <label>Route & Frequency</label>
+            <div style="display:flex;gap:6px;">
+              <select id="medRoute">
+                <option value="IV">IV</option>
+                <option value="PO">PO</option>
+                <option value="IM">IM</option>
+                <option value="ETT">ETT</option>
+              </select>
+              <select id="medFreq" onchange="updateMedCalcPreview()">
+                <option value="q24h">q24h (1 label)</option>
+                <option value="q12h" selected>q12h (2 labels)</option>
+                <option value="q8h">q8h (3 labels)</option>
+                <option value="q6h">q6h (4 labels)</option>
+                <option value="STAT">STAT (1 label)</option>
+                <option value="Continuous">Cont. (1 label)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;align-items:end;">
+          <div>
+            <label>Dilution / Notes & Daily Med Volume (mL/day)</label>
+            <input type="text" id="medNotes" placeholder="e.g. Infuse over 30 min, 12 mL/day med volume" oninput="recalcTpn()" />
+          </div>
+          <div>
+            <button class="btn btn-primary" type="button" id="saveMedSubmitBtn" style="width:100%;" onclick="addMedication()">🚨 Save Order & Alert All Mobiles</button>
+          </div>
+        </div>
+
+        <div class="calc-box" id="medCalcPreview">
+          <strong>Calculated Single Dose:</strong> Enter dose/kg above to calculate exact patient dose.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📋 Active & Stopped Medication Orders</span>
+          <button class="btn btn-sm btn-secondary" type="button" onclick="openMedLabelModal()">🏷️ Print All Labels</button>
+        </div>
+        <div id="medListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FEEDING -->
+    <div class="tab-pane" id="pane-feeding">
+      <div class="card">
+        <div class="card-title">
+          <span>🍼 Enteral Feeding Order</span>
+          <span style="font-size:0.78rem;color:var(--muted);">Sends alarm & notification to connected mobiles</span>
+        </div>
+
+        <div class="grid-4">
+          <div>
+            <label>Feed Type</label>
+            <select id="feedType" onchange="recalcFeeding()">
+              <option value="EBM (Expressed Breast Milk)">EBM (Breast Milk)</option>
+              <option value="Preterm Formula (24 kcal/oz)">Preterm Formula (24 kcal/oz)</option>
+              <option value="Standard Formula (20 kcal/oz)">Standard Formula (20 kcal/oz)</option>
+              <option value="Fortified EBM (HMF)">Fortified EBM (HMF)</option>
+              <option value="NPO (Nil Per Os)">NPO (Nil Per Os)</option>
+            </select>
+          </div>
+          <div>
+            <label>Volume per Feed (mL)</label>
+            <input type="number" step="0.5" id="feedVol" value="15" oninput="recalcFeeding()" />
+          </div>
+          <div>
+            <label>Frequency</label>
+            <select id="feedFreq" onchange="recalcFeeding()">
+              <option value="12">q2h (12 feeds/day)</option>
+              <option value="8" selected>q3h (8 feeds/day)</option>
+              <option value="6">q4h (6 feeds/day)</option>
+              <option value="24">q1h (24 feeds/day)</option>
+              <option value="1">Continuous (mL/hr × 24h)</option>
+            </select>
+          </div>
+          <div>
+            <label>Route</label>
+            <select id="feedRoute">
+              <option value="OG / NG Tube">OG / NG Tube</option>
+              <option value="Oral / Bottle">Oral / Bottle</option>
+              <option value="Breastfeeding">Direct Breastfeeding</option>
+              <option value="None (NPO)">None (NPO)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;align-items:end;">
+          <div>
+            <label>Tolerance / Gastric Residual Notes</label>
+            <input type="text" id="feedNotes" placeholder="e.g. Tolerating well, soft abdomen, no residuals" />
+          </div>
+          <div>
+            <button class="btn btn-primary" type="button" style="width:100%;" onclick="saveFeedingOrder()">🚨 Save Feeding Order & Alert All Mobiles</button>
+          </div>
+        </div>
+
+        <div class="calc-box" id="feedCalcPreview"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📋 Feeding Log</span></div>
+        <div id="feedHistoryContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: TPN & FLUIDS -->
+    <div class="tab-pane" id="pane-tpn">
+      <div class="card">
+        <div class="card-title">
+          <span>💧 TPN & Dextrose Combination Calculator</span>
+          <span style="font-size:0.78rem;color:var(--muted);">Stepwise Subtraction: Total Fluid − Feed − Meds → TPN Vol → Additives → Glucose</span>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label>Vascular Access Line *</label>
+            <select id="tpnLine" onchange="recalcTpn()">
+              <option value="Central Line">Central Line (UVC / PICC / CVC)</option>
+              <option value="Peripheral Line">Peripheral Line (PIV - Max 12.5% Dextrose)</option>
+            </select>
+          </div>
+          <div>
+            <label>Total Fluid Goal (mL/kg/day)</label>
+            <input type="number" step="1" id="tpnFluidGoal" value="120" oninput="recalcTpn()" />
+          </div>
+          <div>
+            <label>Amino Acids Volume (mL)</label>
+            <input type="number" step="0.1" min="0" id="tpnAaMl" value="15" oninput="recalcTpn()" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label>Daily Meds Volume (mL/day) — Auto-from med notes or manual override</label>
+            <input type="number" step="0.5" id="tpnMedVolOverride" placeholder="Auto from med notes (mL/day)" oninput="recalcTpn()" />
+          </div>
+          <div style="display:flex;align-items:end;">
+            <div id="tpnFluidBudgetSummary" style="width:100%;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:8px 11px;font-size:0.8rem;font-weight:700;color:var(--text);"></div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:10px;">
+          <div>
+            <label>Sodium Type &amp; Volume (mL)</label>
+            <div style="display:flex;gap:6px;">
+              <select id="tpnNaType" onchange="recalcTpn()" style="max-width:95px;">
+                <option value="Na3%" selected>Na 3%</option>
+                <option value="NS">NS</option>
+              </select>
+              <input type="number" step="0.1" min="0" id="tpnNaMl" value="2" placeholder="mL" oninput="recalcTpn()" />
+            </div>
+          </div>
+          <div>
+            <label>Potassium (K) Volume (mL)</label>
+            <input type="number" step="0.1" min="0" id="tpnKMl" value="1.5" oninput="recalcTpn()" />
+          </div>
+          <div>
+            <label>Calcium (Ca) Volume (mL)</label>
+            <input type="number" step="0.1" min="0" id="tpnCaMl" value="3" oninput="recalcTpn()" />
+          </div>
+          <div>
+            <label>Phosphate (Ph) Volume (mL)</label>
+            <input type="number" step="0.1" min="0" id="tpnPhMl" value="1.5" oninput="recalcTpn()" />
+          </div>
+        </div>
+
+        <!-- Multiple Glucose Rows -->
+        <div style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+            <label style="margin:0;color:var(--text);">🧪 Glucose / Base Fluid Components (Row 1 auto-receives remaining TPN volume after AA, Ca, K, Ph, Na3%/NS)</label>
+            <button class="btn btn-sm btn-secondary" type="button" onclick="addGlucoseRow()">➕ Add Glucose Row</button>
+          </div>
+          <div id="glucoseRowsContainer"></div>
+        </div>
+
+        <div class="calc-box">
+          <div class="metric-grid" id="tpnMetricsGrid"></div>
+          <div id="tpnSafetyAlert"></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" type="button" onclick="saveTpnOrder()">🚨 Save TPN Order & Alert All Mobiles</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📜 Saved TPN History</span></div>
+        <div id="tpnHistoryContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT PATIENT -->
+  <div class="modal-backdrop" id="editPatientModal">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3>✏️ Edit Patient Data</h3>
+        <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('editPatientModal')">✕</button>
+      </div>
+      <input type="hidden" id="editPtId" />
+      <div class="grid-2">
+        <div>
+          <label>Patient Name *</label>
+          <input type="text" id="editPtName" />
+        </div>
+        <div>
+          <label>File Number (MRN) *</label>
+          <input type="text" id="editPtFile" />
+        </div>
+        <div>
+          <label>Current Weight (kg) *</label>
+          <input type="number" step="0.001" id="editPtWeight" />
+        </div>
+        <div>
+          <label>Gestational Age (weeks)</label>
+          <input type="text" id="editPtGa" />
+        </div>
+        <div>
+          <label>Date of Birth (DOB)</label>
+          <input type="date" id="editPtDob" />
+        </div>
+        <div>
+          <label>Admission Date</label>
+          <input type="date" id="editPtAdmDate" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label>Diagnosis</label>
+          <input type="text" id="editPtDiagnosis" />
+        </div>
+        <div>
+          <label>Maternal Data</label>
+          <input type="text" id="editPtMaternal" />
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn btn-secondary" type="button" onclick="closeModal('editPatientModal')">Cancel</button>
+        <button class="btn btn-primary" type="button" onclick="saveEditedPatient()">💾 Save Changes & Alert Mobiles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCOUNT, LIVE SYNC & NOTIFICATIONS -->
+  <div class="modal-backdrop" id="teamSyncModal">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3>⚙️ Account, Live Sync & Alerts</h3>
+        <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('teamSyncModal')">✕</button>
+      </div>
+      <div style="font-size:0.84rem;display:grid;gap:12px;">
+        <div style="background:#f0fdfa;border:1px solid #99f6e4;padding:10px 12px;border-radius:10px;">
+          <strong>Signed in as:</strong> <span id="acctInfo">—</span><br/>
+          • All data is saved on the hospital's Supabase database, not on this phone.<br/>
+          • Every signed-in phone gets changes live and plays the alarm when another team member saves an order.<br/>
+          • Tap <strong>Enable Phone Alerts</strong> on each phone so alerts pop up while the app is open.
+        </div>
+        <div id="syncDiagnosticBox" style="font-size:0.8rem;color:var(--muted);"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-warning" type="button" onclick="enableBrowserNotifications()">🔔 Enable Phone Alerts</button>
+          <button class="btn btn-secondary" type="button" onclick="sendTestMobileAlert()">📣 Test Alert on All Phones</button>
+          <button class="btn btn-secondary" type="button" onclick="reloadAll()">↻ Reload Data</button>
+          <button class="btn btn-danger" type="button" onclick="signOut()">🚪 Sign out</button>
+        </div>
+        <div id="importOldBox" class="alert-box" style="display:none;background:var(--warning-light);border:1px solid #fcd34d;">
+          📦 This phone has <strong id="importOldCount">0</strong> patient file(s) from the old version of the app (saved only on this phone).
+          <div style="margin-top:8px;"><button class="btn btn-sm btn-primary" type="button" onclick="importOldLocalData()">⬆ Upload them to the server</button></div>
+        </div>
+        <div id="adminPanel" style="display:none;">
+          <div class="card-title" style="margin-top:6px;"><span>👥 Staff Accounts (Admin)</span></div>
+          <div id="staffList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DAILY FILES -->
+  <div class="modal-backdrop" id="dailyFilesModal">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3>📁 Daily Clinical Files</h3>
+        <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('dailyFilesModal')">✕</button>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:10px;">
+        Calculates the number of active files every day and saves daily snapshots of patients, medications, feeding, TPN, and alarms.
+      </p>
+      <div class="calc-box" style="margin-top:0;margin-bottom:12px;">
+        <div class="metric-grid" id="dailyActiveCountsGrid"></div>
+      </div>
+      <div class="grid-2" style="align-items:end;margin-bottom:12px;">
+        <div>
+          <label>Select Date</label>
+          <input type="date" id="dailyFileDate" onchange="renderDailyFiles()" />
+        </div>
+        <div>
+          <button class="btn btn-primary" type="button" style="width:100%;" onclick="saveDailyFile()">💾 Save File for Selected Date</button>
+        </div>
+      </div>
+      <div id="dailyFilesList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ALARMS LOG -->
+  <div class="modal-backdrop" id="alarmsModal">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3>🔔 Medication & Order Alarm Log</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-secondary" type="button" onclick="playAlarmTone()">🔊 Test Tone</button>
+          <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('alarmsModal')">✕</button>
+        </div>
+      </div>
+      <div id="alarmLogList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PRINT MEDICATION LABEL -->
+  <div class="modal-backdrop" id="medLabelModal">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <h3>🏷️ Medication Label Preview</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-primary" type="button" onclick="window.print()">🖨️ Print Label</button>
+          <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('medLabelModal')">✕</button>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Label Date</label>
+          <input type="date" id="labelDateInput" onchange="refreshMedLabelPreview()" />
+        </div>
+        <div>
+          <label>First Dose / Administration Time</label>
+          <input type="text" id="labelTimeInput" value="11:00 AM" oninput="refreshMedLabelPreview()" />
+        </div>
+      </div>
+      <div id="labelScheduleSummary" style="font-size:0.82rem;color:var(--primary-dark);font-weight:700;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:8px 11px;margin-bottom:10px;"></div>
+      <div id="printLabelArea"></div>
+    </div>
+  </div>
+
+  <!-- Supabase client (database, login, realtime) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // =====================================================================
+    // SUPABASE CONFIG — paste your project's values here
+    // (Project Settings → API: "Project URL" and the "anon public" key)
+    // The anon key is safe to ship in the page: Row Level Security on the
+    // database decides what each signed-in account can read or change.
+    // =====================================================================
+    const SUPABASE_URL = 'https://qcfdmilwtuwqaqdnjwne.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_2Qe26UIcsqHZ62KwMGtPgQ_ilsBQZWS';
+
+    // Only UI preferences are kept on the phone — no patient data.
+    const PREFS_KEY = 'nicu_workflow_prefs_v2';
+    const DEVICE_ID = 'mob_' + Math.random().toString(36).slice(2, 10);
+
+    const sbConfigured = !SUPABASE_URL.includes('YOUR-PROJECT-REF') && !SUPABASE_ANON_KEY.includes('YOUR-ANON');
+    const sb = (sbConfigured && window.supabase)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true }
+        })
+      : null;
+
+    let currentUser = null;     // auth user
+    let currentProfile = null;  // { id, full_name, role, approved }
+    let realtimeChannel = null;
+    let reloadTimer = null;
+    let appBooted = false;
+
+    let state = {
+      role: 'Doctor',
+      doctorName: '',
+      selectedPatientId: null,
+      patientFilter: 'active',
+      patients: [],
+      alarms: [],
+      dailyFiles: {},
+      updatedAt: 0
+    };
+
+    let glucoseRows = [
+      { type: 'G10', ml: 100 },
+      { type: 'G5', ml: 20 }
+    ];
+
+    let manualGlucoseRowOverride = false;
+    let lastTpnBudgetKey = '';
+
+    // Escape any user-entered text before it is put into the page (prevents script injection)
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"'`]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]));
+    }
+
+    function showToastMessage(msg) {
+      showAlarmBanner(msg);
+    }
+
+    // Local (Egypt) date, not UTC — fixes the wrong date between 00:00 and 02:00
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function isoDateOf(ts) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function timeOf(ts, withSeconds = false) {
+      return new Date(ts).toLocaleTimeString([], withSeconds
+        ? { hour: '2-digit', minute: '2-digit', second: '2-digit' }
+        : { hour: '2-digit', minute: '2-digit' });
+    }
+    function newId() {
+      return (crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+            const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+          });
+    }
+    function myDisplayName() {
+      if (!currentProfile) return state.role;
+      return currentProfile.role === 'doctor' ? `Dr. ${currentProfile.full_name}` : currentProfile.full_name;
+    }
+    function isDoctor() {
+      return currentProfile && currentProfile.role === 'doctor';
+    }
+
+    function calcDolLabel(dobStr) {
+      if (!dobStr) return '';
+      const dob = new Date(dobStr + 'T00:00:00');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.floor((today - dob) / (1000 * 60 * 60 * 24));
+      if (isNaN(diffDays) || diffDays < 0) return '';
+      return ` (DOL ${diffDays})`;
+    }
+
+    function formatDisplayDate() {
+      return new Date().toLocaleDateString(undefined, {
+        weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+      });
+    }
+
+    // --- UI PREFS (only non-clinical settings stay on the phone) ---
+    function loadPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+        if (p.selectedPatientId) state.selectedPatientId = p.selectedPatientId;
+        if (p.patientFilter) state.patientFilter = p.patientFilter;
+      } catch (e) {}
+      try { localStorage.removeItem('nicu_workflow_multimobile_cfg_v1'); } catch (e) {}
+    }
+
+    // --- ONE-TIME IMPORT of patients saved on this phone by the old browser-only version ---
+    const OLD_STORAGE_KEY = 'nicu_workflow_multimobile_v1';
+    function oldLocalData() {
+      try {
+        const old = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || 'null');
+        return old && Array.isArray(old.patients) && old.patients.length ? old : null;
+      } catch (e) { return null; }
+    }
+    function renderImportBox() {
+      const box = document.getElementById('importOldBox');
+      if (!box) return;
+      const old = oldLocalData();
+      box.style.display = old ? 'block' : 'none';
+      if (old) document.getElementById('importOldCount').textContent = old.patients.length;
+    }
+    async function importOldLocalData() {
+      const old = oldLocalData();
+      if (!old) return;
+      if (!confirm(`Upload ${old.patients.length} patient file(s) saved on this phone to the server? Files whose MRN already exists on the server are skipped.`)) return;
+      let added = 0, skipped = 0, failed = 0;
+      const toNum = v => (isFinite(parseFloat(v)) ? parseFloat(v) : null);
+      for (const op of old.patients) {
+        if (!op || !op.fileNumber || state.patients.some(p => p.fileNumber.toLowerCase() === String(op.fileNumber).toLowerCase())) { skipped++; continue; }
+        const ptId = newId();
+        const { error } = await sb.from('patients').insert({
+          id: ptId, name: op.name || 'Unknown', file_number: op.fileNumber, weight: toNum(op.weight) || 1,
+          ga: op.ga || null, dob: op.dob || null, diagnosis: op.diagnosis || null, maternal_data: op.maternalData || null,
+          adm_date: op.admDate || todayISO(), status: ['active', 'discharged', 'died'].includes(op.status) ? op.status : 'active',
+          archive_date: op.archiveDate || null
+        });
+        if (error) { failed++; continue; }
+        added++;
+        const meds = (op.meds || []).filter(m => m && m.name && toNum(m.doseKg) > 0).map(m => ({
+          patient_id: ptId, name: m.name, dose_kg: toNum(m.doseKg), unit: m.unit || 'mg/kg', total_dose: m.totalDose || '',
+          route: m.route || 'IV', freq: m.freq || 'q24h',
+          notes: [m.notes, `Imported from old app (ordered by ${m.by || '?'})`].filter(Boolean).join(' • '),
+          status: m.status === 'stopped' ? 'stopped' : 'active'
+        }));
+        if (meds.length) await sb.from('med_orders').insert(meds);
+        const feeds = (op.feedings || []).map(f => ({
+          patient_id: ptId, type: f.type || 'Unknown', vol: toNum(f.vol), freq_label: f.freqLabel || null, route: f.route || null,
+          notes: f.notes || null, daily_vol: toNum(f.dailyVol), ml_kg_day: toNum(f.mlKgDay), kcal_kg_day: toNum(f.kcalKgDay)
+        }));
+        if (feeds.length) await sb.from('feeding_orders').insert(feeds.reverse());
+        const tpns = (op.tpns || []).map(t => ({
+          patient_id: ptId, line: t.line || 'Central Line', total_vol: toNum(t.totalVol), rate_hr: toNum(t.rateHr),
+          gir: toNum(t.gir), osmolarity: toNum(t.osmolarity), mix_str: t.mixStr || null, calc: t
+        }));
+        if (tpns.length) await sb.from('tpn_orders').insert(tpns.reverse());
+      }
+      if (!failed) { try { localStorage.removeItem(OLD_STORAGE_KEY); } catch (e) {} }
+      showToastMessage(`Import finished: ${added} added, ${skipped} skipped (MRN already on server)${failed ? `, ${failed} failed — kept on this phone, try again` : ''}.`);
+      renderImportBox();
+      reloadAll();
+    }
+
+    // Kept the old name so the rest of the app still works: now saves only UI prefs.
+    function saveState() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          selectedPatientId: state.selectedPatientId,
+          patientFilter: state.patientFilter
+        }));
+      } catch (e) {}
+    }
+
+    // --- DB <-> APP MAPPING ---
+    function patientFromRow(r) {
+      return {
+        id: r.id, name: r.name, fileNumber: r.file_number, weight: Number(r.weight),
+        ga: r.ga || 'N/A', dob: r.dob || '', diagnosis: r.diagnosis || 'Not specified',
+        maternalData: r.maternal_data || 'Not specified', admDate: r.adm_date,
+        status: r.status, archiveDate: r.archive_date || undefined,
+        meds: [], tpns: [], feedings: []
+      };
+    }
+    function patientToRow(pt) {
+      return {
+        id: pt.id, name: pt.name, file_number: pt.fileNumber, weight: pt.weight,
+        ga: pt.ga, dob: pt.dob || null, diagnosis: pt.diagnosis, maternal_data: pt.maternalData,
+        adm_date: pt.admDate || todayISO(), status: pt.status, archive_date: pt.archiveDate || null
+      };
+    }
+    function medFromRow(r) {
+      return {
+        id: r.id, name: r.name, doseKg: Number(r.dose_kg), unit: r.unit, totalDose: r.total_dose,
+        route: r.route, freq: r.freq, notes: r.notes || '', status: r.status,
+        acceptedByDoctor: r.accepted_by_doctor, acceptedByDoctorName: r.accepted_by_name || '',
+        acceptedAt: r.accepted_at, by: r.ordered_by_name || '—', time: timeOf(r.updated_at || r.created_at)
+      };
+    }
+    function medToRow(ptId, m) {
+      return {
+        id: m.id, patient_id: ptId, name: m.name, dose_kg: m.doseKg, unit: m.unit,
+        total_dose: m.totalDose, route: m.route, freq: m.freq, notes: m.notes || null,
+        status: m.status, accepted_by_doctor: !!m.acceptedByDoctor
+      };
+    }
+    function feedFromRow(r) {
+      return {
+        id: r.id, type: r.type, vol: Number(r.vol), freqLabel: r.freq_label, route: r.route,
+        notes: r.notes || '', dailyVol: Number(r.daily_vol) || 0, mlKgDay: Number(r.ml_kg_day) || 0,
+        kcalKgDay: Number(r.kcal_kg_day) || 0, by: r.by_name || '—',
+        time: timeOf(r.created_at), date: isoDateOf(r.created_at)
+      };
+    }
+    function tpnFromRow(r) {
+      return Object.assign({}, r.calc || {}, {
+        id: r.id, line: r.line, mixStr: r.mix_str, by: r.by_name || '—',
+        time: timeOf(r.created_at), date: isoDateOf(r.created_at)
+      });
+    }
+    function alarmFromRow(r) {
+      return {
+        id: r.id, patientId: r.patient_id, message: r.message, by: r.by_name || '—',
+        createdBy: r.created_by, date: isoDateOf(r.created_at), time: timeOf(r.created_at, true)
+      };
+    }
+
+    // --- LOAD EVERYTHING FROM THE SERVER ---
+    async function reloadAll() {
+      if (!sb || !currentProfile || !currentProfile.approved) return;
+      updateSyncBadge('Loading…', '🟡');
+      const [pts, meds, feeds, tpns, alarms, files] = await Promise.all([
+        sb.from('patients').select('*').order('created_at', { ascending: false }),
+        sb.from('med_orders').select('*').order('created_at', { ascending: false }),
+        sb.from('feeding_orders').select('*').order('created_at', { ascending: false }),
+        sb.from('tpn_orders').select('*').order('created_at', { ascending: false }),
+        sb.from('alarms').select('*').order('created_at', { ascending: false }).limit(100),
+        sb.from('daily_files').select('*').order('file_date', { ascending: false }).limit(60)
+      ]);
+      const firstErr = [pts, meds, feeds, tpns, alarms, files].find(r => r.error);
+      if (firstErr) {
+        updateSyncBadge('Error loading data', '🔴');
+        showToastMessage('Could not load data from the server: ' + firstErr.error.message);
+        return;
+      }
+      const byId = {};
+      const patients = pts.data.map(r => (byId[r.id] = patientFromRow(r)));
+      meds.data.forEach(r => byId[r.patient_id] && byId[r.patient_id].meds.push(medFromRow(r)));
+      feeds.data.forEach(r => byId[r.patient_id] && byId[r.patient_id].feedings.push(feedFromRow(r)));
+      tpns.data.forEach(r => byId[r.patient_id] && byId[r.patient_id].tpns.push(tpnFromRow(r)));
+
+      state.patients = patients;
+      state.alarms = alarms.data.map(alarmFromRow);
+      state.dailyFiles = {};
+      files.data.forEach(f => {
+        state.dailyFiles[f.file_date] = {
+          savedAt: timeOf(f.saved_at), savedBy: f.saved_by_name || '—',
+          activeFilesCount: f.active_files_count,
+          patients: (f.snapshot && f.snapshot.patients) || [],
+          alarms: (f.snapshot && f.snapshot.alarms) || []
+        };
+      });
+      if (!state.patients.some(p => p.id === state.selectedPatientId)) {
+        const firstActive = state.patients.find(p => p.status === 'active');
+        state.selectedPatientId = firstActive ? firstActive.id : (state.patients[0] ? state.patients[0].id : null);
+      }
+      state.updatedAt = Date.now();
+      lastTpnBudgetKey = '';
+      updateSyncBadge(`Live • ${myDisplayName()}`, '🟢');
+      renderAll();
+    }
+
+    function scheduleReload(delay = 250) {
+      clearTimeout(reloadTimer);
+      reloadTimer = setTimeout(reloadAll, delay);
+    }
+
+    // Runs a write; on failure shows the reason and restores the server copy.
+    async function dbWrite(promise, failMsg) {
+      const { data, error } = await promise;
+      if (error) {
+        showToastMessage(`${failMsg}: ${error.message}`);
+        scheduleReload(0);
+        return null;
+      }
+      scheduleReload();
+      return data || true;
+    }
+
+    function dbSavePatient(pt) {
+      return dbWrite(sb.from('patients').upsert(patientToRow(pt)), 'Patient not saved');
+    }
+    // New orders are inserted; existing ones are updated row by row (the server decides acceptance rules).
+    function dbInsertMed(ptId, m) {
+      return dbWrite(sb.from('med_orders').insert(medToRow(ptId, m)), 'Medication order not saved');
+    }
+    async function dbSaveMeds(ptId, medList) {
+      if (!medList.length) return true;
+      const results = await Promise.all(medList.map(m => {
+        const row = medToRow(ptId, m);
+        delete row.id; delete row.patient_id;
+        return sb.from('med_orders').update(row).eq('id', m.id);
+      }));
+      const failed = results.find(r => r.error);
+      return dbWrite(Promise.resolve(failed || { data: true }), 'Medication order not saved');
+    }
+
+    // --- LIVE SYNC (Supabase Realtime, protected by the same RLS rules) ---
+    function updateSyncBadge(statusText, colorEmoji) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (badge) badge.textContent = `${colorEmoji} ${statusText}`;
+      const diag = document.getElementById('syncDiagnosticBox');
+      if (diag) diag.textContent = `Status: ${statusText}`;
+    }
+
+    function connectRealtime() {
+      if (!sb) return;
+      if (realtimeChannel) sb.removeChannel(realtimeChannel);
+      realtimeChannel = sb.channel('nicu-live');
+      ['patients', 'med_orders', 'feeding_orders', 'tpn_orders', 'daily_files'].forEach(table => {
+        realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table }, () => scheduleReload());
+      });
+      realtimeChannel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'alarms' }, payload => {
+        const a = payload.new;
+        if (a && currentUser && a.created_by !== currentUser.id) {
+          showAlarmBanner(a.message);
+          playAlarmTone();
+          sendSystemNotification('🚨 NICU Team Alert', a.message);
+        }
+        scheduleReload();
+      });
+      realtimeChannel.subscribe(status => {
+        if (status === 'SUBSCRIBED') { updateSyncBadge(`Live • ${myDisplayName()}`, '🟢'); scheduleReload(0); }
+        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+          updateSyncBadge('Reconnecting…', '🟠');
+        }
+      });
+    }
+
+    // Refresh when the phone wakes up / comes back online
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleReload(0); });
+    window.addEventListener('online', () => scheduleReload(0));
+    window.addEventListener('offline', () => updateSyncBadge('Offline — changes cannot be saved', '🔴'));
+
+    // --- LOGIN ---
+    let authMode = 'signin';
+    function toggleAuthMode() {
+      authMode = authMode === 'signin' ? 'signup' : 'signin';
+      document.getElementById('signupExtra').style.display = authMode === 'signup' ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = authMode === 'signup' ? '📝 Create account' : '🔐 Sign in';
+      document.getElementById('authToggleLink').textContent = authMode === 'signup'
+        ? 'Already have an account? Sign in' : 'New staff member? Create an account';
+      document.getElementById('authPassword').autocomplete = authMode === 'signup' ? 'new-password' : 'current-password';
+      document.getElementById('authMsg').textContent = '';
+    }
+
+    async function submitAuth() {
+      const msg = document.getElementById('authMsg');
+      msg.style.color = 'var(--danger)';
+      if (!sb) { msg.textContent = 'Supabase is not configured in this file.'; return; }
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || !password) { msg.textContent = 'Enter email and password.'; return; }
+      msg.textContent = '…';
+      if (authMode === 'signup') {
+        const fullName = document.getElementById('authFullName').value.trim();
+        if (!fullName) { msg.textContent = 'Enter your full name.'; return; }
+        if (password.length < 10) { msg.textContent = 'Use a password of at least 10 characters.'; return; }
+        const { data, error } = await sb.auth.signUp({
+          email, password,
+          options: { data: { full_name: fullName, requested_role: document.getElementById('authRole').value } }
+        });
+        if (error) { msg.textContent = error.message; return; }
+        msg.style.color = 'var(--success)';
+        msg.textContent = data.session
+          ? 'Account created. Waiting for admin approval.'
+          : 'Account created. Check your email to confirm it, then sign in. An admin must approve it before you can see patients.';
+        if (data.session) bootAfterLogin();
+        return;
+      }
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { msg.textContent = error.message; return; }
+      msg.textContent = '';
+      bootAfterLogin();
+    }
+
+    async function signOut() {
+      if (sb) {
+        if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
+        await sb.auth.signOut();
+      }
+      currentUser = null; currentProfile = null; appBooted = false;
+      state.patients = []; state.alarms = []; state.dailyFiles = {};
+      closeModal('teamSyncModal');
+      showAuthScreen();
+      renderAll();
+    }
+
+    function showAuthScreen(pending = false) {
+      document.getElementById('authScreen').style.display = 'flex';
+      document.getElementById('authConfigWarning').style.display = sb ? 'none' : 'block';
+      document.getElementById('authPendingBox').style.display = pending ? 'block' : 'none';
+      document.getElementById('authForms').style.display = pending ? 'none' : 'block';
+    }
+
+    async function bootAfterLogin() {
+      if (!sb) return showAuthScreen();
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return showAuthScreen();
+      currentUser = session.user;
+      const { data: prof, error } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+      if (error || !prof) {
+        document.getElementById('authMsg').textContent = error ? error.message : 'Profile not found.';
+        return showAuthScreen();
+      }
+      currentProfile = prof;
+      if (!prof.approved) return showAuthScreen(true);
+
+      state.role = prof.role === 'doctor' ? 'Doctor' : (prof.role === 'admin' ? 'Admin' : 'Clinical Pharmacist');
+      state.doctorName = prof.role === 'doctor' ? prof.full_name : '';
+      document.getElementById('authScreen').style.display = 'none';
+      const roleIcon = prof.role === 'doctor' ? '🩺' : (prof.role === 'admin' ? '🛡️' : '💊');
+      document.getElementById('currentUserBadge').textContent = `${roleIcon} ${myDisplayName()}`;
+      document.getElementById('acctInfo').textContent = `${myDisplayName()} (${state.role}) • ${currentUser.email}`;
+      document.getElementById('adminPanel').style.display = prof.role === 'admin' ? 'block' : 'none';
+      if (!appBooted) {
+        appBooted = true;
+        connectRealtime();
+      }
+      await reloadAll();
+      if (oldLocalData()) showToastMessage('This phone has patient files from the old version. Open ⚙️ Account & Alerts to upload them to the server.');
+    }
+
+    // --- ADMIN: approve staff & set roles ---
+    async function renderStaffList() {
+      const box = document.getElementById('staffList');
+      if (!box || !currentProfile || currentProfile.role !== 'admin') return;
+      const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
+      if (error) { box.textContent = error.message; return; }
+      box.innerHTML = data.map(p => `
+        <div class="order-row">
+          <div>
+            <strong>${esc(p.full_name)}</strong>
+            ${p.approved ? '<span class="pill pill-active">Approved</span>' : '<span class="pill pill-central">⏳ Pending</span>'}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select onchange="updateStaff('${esc(p.id)}', { role: this.value })" ${p.id === currentProfile.id ? 'disabled' : ''}>
+              <option value="doctor" ${p.role === 'doctor' ? 'selected' : ''}>Doctor</option>
+              <option value="pharmacist" ${p.role === 'pharmacist' ? 'selected' : ''}>Pharmacist</option>
+              <option value="admin" ${p.role === 'admin' ? 'selected' : ''}>Admin</option>
+            </select>
+            ${p.id === currentProfile.id ? '' : (p.approved
+              ? `<button class="btn btn-sm btn-danger" type="button" onclick="updateStaff('${esc(p.id)}', { approved: false })">Block</button>`
+              : `<button class="btn btn-sm btn-success" type="button" onclick="updateStaff('${esc(p.id)}', { approved: true })">✔ Approve</button>`)}
+          </div>
+        </div>`).join('') || '<p style="color:var(--muted);">No accounts yet.</p>';
+    }
+
+    async function updateStaff(id, patch) {
+      const { error } = await sb.from('profiles').update(patch).eq('id', id);
+      if (error) showToastMessage('Could not update account: ' + error.message);
+      renderStaffList();
+    }
+
+    function sendTestMobileAlert() {
+      triggerTeamAlarm(`Test alert sent by ${myDisplayName()}`);
+    }
+
+    async function enableBrowserNotifications() {
+      if (!('Notification' in window)) {
+        showToastMessage('This browser does not support system notifications. The red alert banner and alarm chime will still sound.');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        sendSystemNotification('NICU Alerts Enabled', 'You will receive alerts from the team while the app is open.');
+      } else {
+        showToastMessage('Notification permission was not granted. Please enable notifications in your phone settings.');
+      }
+    }
+
+    function sendSystemNotification(title, body) {
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+            navigator.serviceWorker.ready.then(reg => {
+              reg.showNotification(title, {
+                body,
+                vibrate: [300, 150, 300, 150, 400],
+                tag: 'med-alert',
+                renotify: true
+              });
+            });
+          } else {
+            new Notification(title, { body });
+          }
+        }
+        if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+      } catch (e) {}
+    }
+
+    // --- WEB AUDIO OFFLINE ALARM ---
+    function playAlarmTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [880, 1108.73, 880, 1318.51];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.16);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.15);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.16);
+          osc.stop(ctx.currentTime + idx * 0.16 + 0.15);
+        });
+      } catch (e) {}
+    }
+
+    // Saves an alarm on the server; every other signed-in phone gets it live (banner + tone + notification)
+    async function triggerTeamAlarm(message, patientId = null) {
+      showAlarmBanner(message);
+      playAlarmTone();
+      renderAll();
+      if (!sb) return;
+      await dbWrite(sb.from('alarms').insert({ message, patient_id: patientId }), 'Alarm not sent to the team');
+    }
+
+    function showAlarmBanner(msg) {
+      document.getElementById('alarmBannerMsg').textContent = msg;
+      document.getElementById('alarmBanner').style.display = 'block';
+    }
+
+    function acknowledgeBanner() {
+      document.getElementById('alarmBanner').style.display = 'none';
+    }
+
+    // --- NAVIGATION ---
+    function switchTab(tab) {
+      ['patients', 'meds', 'feeding', 'tpn'].forEach(t => {
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+        document.getElementById('pane-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'tpn') {
+        lastTpnBudgetKey = '';
+        recalcTpn();
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      if (id === 'dailyFilesModal') renderDailyFiles();
+      if (id === 'alarmsModal') renderAlarmsLog();
+      if (id === 'teamSyncModal') { renderStaffList(); renderImportBox(); }
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function getActivePatient() {
+      return state.patients.find(p => p.id === state.selectedPatientId) || null;
+    }
+
+    // --- PATIENTS & ARCHIVE ---
+    async function addPatient() {
+      const name = document.getElementById('ptName').value.trim();
+      const fileNumber = document.getElementById('ptFile').value.trim();
+      const weight = parseFloat(document.getElementById('ptWeight').value);
+      const ga = document.getElementById('ptGa').value.trim() || 'N/A';
+      const dob = document.getElementById('ptDob').value || '';
+      const diagnosis = document.getElementById('ptDiagnosis').value.trim() || 'Not specified';
+      const maternalData = document.getElementById('ptMaternal').value.trim() || 'Not specified';
+      const admDate = document.getElementById('ptAdmDate').value || todayISO();
+
+      if (!name || !fileNumber || isNaN(weight) || weight <= 0) {
+        showToastMessage('Please enter Patient Name, File Number, and valid Weight (kg).');
+        return;
+      }
+
+      if (state.patients.some(p => p.fileNumber.toLowerCase() === fileNumber.toLowerCase())) {
+        showToastMessage(`File Number ${fileNumber} already exists.`);
+        return;
+      }
+
+      const newPt = {
+        id: newId(),
+        name,
+        fileNumber,
+        weight,
+        ga,
+        dob,
+        diagnosis,
+        maternalData,
+        admDate,
+        status: 'active',
+        meds: [],
+        tpns: [],
+        feedings: []
+      };
+      state.patients.unshift(newPt);
+      state.selectedPatientId = newPt.id;
+      state.patientFilter = 'active';
+      lastTpnBudgetKey = '';
+
+      document.getElementById('ptName').value = '';
+      document.getElementById('ptFile').value = '';
+      document.getElementById('ptWeight').value = '';
+      document.getElementById('ptGa').value = '';
+      document.getElementById('ptDob').value = todayISO();
+      document.getElementById('ptDiagnosis').value = '';
+      document.getElementById('ptMaternal').value = '';
+
+      saveState();
+      renderAll();
+      const ok = await dbSavePatient(newPt);
+      if (ok) triggerTeamAlarm(`${myDisplayName()} admitted ${name} (#${fileNumber}) • ${weight} kg`, newPt.id);
+    }
+
+    function selectPatient(id) {
+      state.selectedPatientId = id;
+      lastTpnBudgetKey = '';
+      saveState();
+      renderAll();
+    }
+
+    function openEditPatientModal(id) {
+      const pt = state.patients.find(p => p.id === id);
+      if (!pt) return;
+      state.selectedPatientId = pt.id;
+      saveState();
+      renderAll();
+      document.getElementById('editPtId').value = pt.id;
+      document.getElementById('editPtName').value = pt.name || '';
+      document.getElementById('editPtFile').value = pt.fileNumber || '';
+      document.getElementById('editPtWeight').value = pt.weight || '';
+      document.getElementById('editPtGa').value = pt.ga || '';
+      document.getElementById('editPtDob').value = pt.dob || '';
+      document.getElementById('editPtAdmDate').value = pt.admDate || '';
+      document.getElementById('editPtDiagnosis').value = pt.diagnosis || '';
+      document.getElementById('editPtMaternal').value = pt.maternalData || '';
+      openModal('editPatientModal');
+    }
+
+    async function saveEditedPatient() {
+      const id = document.getElementById('editPtId').value;
+      const pt = state.patients.find(p => p.id === id);
+      if (!pt) return;
+
+      const name = document.getElementById('editPtName').value.trim();
+      const fileNumber = document.getElementById('editPtFile').value.trim();
+      const weight = parseFloat(document.getElementById('editPtWeight').value);
+      const ga = document.getElementById('editPtGa').value.trim() || 'N/A';
+      const dob = document.getElementById('editPtDob').value || '';
+      const admDate = document.getElementById('editPtAdmDate').value || todayISO();
+      const diagnosis = document.getElementById('editPtDiagnosis').value.trim() || 'Not specified';
+      const maternalData = document.getElementById('editPtMaternal').value.trim() || 'Not specified';
+
+      if (!name || !fileNumber || isNaN(weight) || weight <= 0) {
+        return showToastMessage('Please enter Patient Name, File Number, and valid Weight (kg).');
+      }
+      if (state.patients.some(p => p.id !== id && p.fileNumber.toLowerCase() === fileNumber.toLowerCase())) {
+        return showToastMessage(`File Number ${fileNumber} already exists.`);
+      }
+
+      const weightChanged = pt.weight !== weight;
+      pt.name = name;
+      pt.fileNumber = fileNumber;
+      pt.weight = weight;
+      pt.ga = ga;
+      pt.dob = dob;
+      pt.admDate = admDate;
+      pt.diagnosis = diagnosis;
+      pt.maternalData = maternalData;
+
+      if (weightChanged) {
+        pt.meds.forEach(m => {
+          if (m.status === 'active') {
+            const unitBase = m.unit.split('/')[0];
+            m.totalDose = (m.doseKg * weight).toFixed(2) + ' ' + unitBase;
+            if (!isDoctor()) { m.acceptedByDoctor = false; m.acceptedByDoctorName = ''; }
+          }
+        });
+      }
+
+      lastTpnBudgetKey = '';
+      closeModal('editPatientModal');
+      renderAll();
+      if (!(await dbSavePatient(pt))) return;
+      if (weightChanged) await dbSaveMeds(pt.id, pt.meds.filter(m => m.status === 'active'));
+      triggerTeamAlarm(`Patient data updated for ${pt.name} (#${pt.fileNumber}) • Weight: ${weight} kg by ${myDisplayName()}${weightChanged && !isDoctor() ? ' — doses recalculated, need doctor re-acceptance' : ''}`, pt.id);
+    }
+
+    async function updatePatientWeight(id) {
+      const pt = state.patients.find(p => p.id === id);
+      if (!pt) return;
+      const val = prompt(`Update daily weight (kg) for ${pt.name}:`, pt.weight);
+      if (val === null) return;
+      const w = parseFloat(val);
+      if (isNaN(w) || w <= 0) return showToastMessage('Invalid weight.');
+      pt.weight = w;
+      pt.meds.forEach(m => {
+        if (m.status === 'active') {
+          const unitBase = m.unit.split('/')[0];
+          m.totalDose = (m.doseKg * w).toFixed(2) + ' ' + unitBase;
+          if (!isDoctor()) { m.acceptedByDoctor = false; m.acceptedByDoctorName = ''; }
+        }
+      });
+      lastTpnBudgetKey = '';
+      renderAll();
+      if (!(await dbSavePatient(pt))) return;
+      await dbSaveMeds(pt.id, pt.meds.filter(m => m.status === 'active'));
+      triggerTeamAlarm(`Weight updated to ${w} kg for ${pt.name} (File #${pt.fileNumber}) by ${myDisplayName()}${!isDoctor() ? ' — doses recalculated, need doctor re-acceptance' : ''}`, pt.id);
+    }
+
+    async function archivePatient(id, outcome) {
+      const pt = state.patients.find(p => p.id === id);
+      if (!pt) return;
+      const label = outcome === 'died' ? 'Died' : 'Discharged';
+      if (!confirm(`Move ${pt.name} (#${pt.fileNumber}) to Archive as "${label}"?`)) return;
+      pt.status = outcome;
+      pt.archiveDate = todayISO();
+      renderAll();
+      if (await dbSavePatient(pt)) triggerTeamAlarm(`${myDisplayName()} moved ${pt.name} (#${pt.fileNumber}) to Archive as "${label}"`, pt.id);
+    }
+
+    async function restorePatient(id) {
+      const pt = state.patients.find(p => p.id === id);
+      if (!pt) return;
+      pt.status = 'active';
+      delete pt.archiveDate;
+      renderAll();
+      if (await dbSavePatient(pt)) triggerTeamAlarm(`${myDisplayName()} restored ${pt.name} (#${pt.fileNumber}) to Active list`, pt.id);
+    }
+
+    function setPatientFilter(filter) {
+      state.patientFilter = filter;
+      saveState();
+      document.getElementById('filterActiveBtn').className = filter === 'active' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+      document.getElementById('filterArchiveBtn').className = filter === 'archived' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+      renderPatients();
+    }
+
+    // --- MEDICATIONS ---
+    function fillMedPreset(name, doseKg, unit, route, freq) {
+      document.getElementById('medName').value = name;
+      document.getElementById('medDoseKg').value = doseKg;
+      document.getElementById('medUnit').value = unit;
+      document.getElementById('medRoute').value = route;
+      document.getElementById('medFreq').value = freq;
+      updateMedCalcPreview();
+    }
+
+    function updateMedCalcPreview() {
+      const pt = getActivePatient();
+      const doseKg = parseFloat(document.getElementById('medDoseKg').value);
+      const unit = document.getElementById('medUnit').value;
+      const freq = document.getElementById('medFreq').value;
+      const scheduleCfg = getIntervalScheduleConfig(freq);
+      const box = document.getElementById('medCalcPreview');
+
+      if (!pt) {
+        box.innerHTML = `<strong>Select a patient first</strong> to calculate weight-based dose. • <strong>Labels:</strong> ${scheduleCfg.label}`;
+        return;
+      }
+      if (isNaN(doseKg) || doseKg <= 0) {
+        box.innerHTML = `<strong>Patient Weight:</strong> ${pt.weight} kg • Enter dose/kg to calculate single dose. • <strong>Labels:</strong> ${scheduleCfg.label}`;
+        return;
+      }
+      const unitBase = unit.split('/')[0];
+      const total = (doseKg * pt.weight).toFixed(2);
+      box.innerHTML = `<strong>Calculated Single Dose for ${esc(pt.name)} (${pt.weight} kg):</strong> <span style="font-size:1.05rem;color:var(--primary-dark);font-weight:800;">${total} ${unitBase}</span> • <strong>${scheduleCfg.label}</strong>`;
+    }
+
+    let editingMedId = null;
+
+    function startEditMed(medId) {
+      const pt = getActivePatient();
+      if (!pt) return;
+      const m = pt.meds.find(x => x.id === medId);
+      if (!m) return;
+
+      editingMedId = medId;
+      document.getElementById('medName').value = m.name;
+      document.getElementById('medDoseKg').value = m.doseKg;
+      document.getElementById('medUnit').value = m.unit;
+      document.getElementById('medRoute').value = m.route;
+      document.getElementById('medFreq').value = m.freq;
+      document.getElementById('medNotes').value = m.notes || '';
+
+      document.getElementById('medFormTitle').textContent = `✏️ Edit Medication Order (${esc(m.name)})`;
+      document.getElementById('cancelEditMedBtn').style.display = 'inline-flex';
+      document.getElementById('saveMedSubmitBtn').textContent = '💾 Update Order & Alert All Mobiles';
+      updateMedCalcPreview();
+      document.getElementById('medEntryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelEditMed() {
+      editingMedId = null;
+      document.getElementById('medName').value = '';
+      document.getElementById('medDoseKg').value = '';
+      document.getElementById('medNotes').value = '';
+      document.getElementById('medFormTitle').textContent = '💊 Add / Update Medication Order';
+      document.getElementById('cancelEditMedBtn').style.display = 'none';
+      document.getElementById('saveMedSubmitBtn').textContent = '🚨 Save Order & Alert All Mobiles';
+      updateMedCalcPreview();
+    }
+
+    async function addMedication() {
+      const pt = getActivePatient();
+      if (!pt) return showToastMessage('Please select a patient first.');
+      if (pt.status !== 'active') return showToastMessage('Cannot modify orders for an archived patient.');
+
+      const name = document.getElementById('medName').value.trim();
+      const doseKg = parseFloat(document.getElementById('medDoseKg').value);
+      const unit = document.getElementById('medUnit').value;
+      const route = document.getElementById('medRoute').value;
+      const freq = document.getElementById('medFreq').value;
+      const notes = document.getElementById('medNotes').value.trim();
+
+      if (!name || isNaN(doseKg) || doseKg <= 0) {
+        return showToastMessage('Please enter Medication Name and Dose/kg.');
+      }
+
+      const unitBase = unit.split('/')[0];
+      const totalDose = (doseKg * pt.weight).toFixed(2) + ' ' + unitBase;
+
+      if (editingMedId) {
+        const existing = pt.meds.find(x => x.id === editingMedId);
+        if (existing) {
+          existing.name = name;
+          existing.doseKg = doseKg;
+          existing.unit = unit;
+          existing.totalDose = totalDose;
+          existing.route = route;
+          existing.freq = freq;
+          existing.notes = notes;
+          existing.acceptedByDoctor = isDoctor();
+          existing.acceptedByDoctorName = isDoctor() ? currentProfile.full_name : '';
+          existing.by = myDisplayName();
+          existing.time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        cancelEditMed();
+        lastTpnBudgetKey = '';
+        renderAll();
+        if (existing && await dbSaveMeds(pt.id, [existing])) {
+          triggerTeamAlarm(`${myDisplayName()} EDITED ${name} ${totalDose} (${doseKg} ${unit}) ${route} ${freq} for ${pt.name} [#${pt.fileNumber}]`, pt.id);
+        }
+        return;
+      }
+
+      const newMed = {
+        id: newId(),
+        name,
+        doseKg,
+        unit,
+        totalDose,
+        route,
+        freq,
+        notes,
+        status: 'active',
+        acceptedByDoctor: isDoctor(),
+        acceptedByDoctorName: isDoctor() ? currentProfile.full_name : '',
+        by: myDisplayName(),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      pt.meds.unshift(newMed);
+
+      document.getElementById('medName').value = '';
+      document.getElementById('medDoseKg').value = '';
+      document.getElementById('medNotes').value = '';
+      updateMedCalcPreview();
+      lastTpnBudgetKey = '';
+      renderAll();
+
+      if (await dbInsertMed(pt.id, newMed)) {
+        triggerTeamAlarm(`${myDisplayName()} added ${name} ${totalDose} (${doseKg} ${unit}) ${route} ${freq} for ${pt.name} [#${pt.fileNumber}]`, pt.id);
+      }
+    }
+
+    async function toggleVerifyMed(medId) {
+      const pt = getActivePatient();
+      if (!pt) return;
+      const m = pt.meds.find(x => x.id === medId);
+      if (!m) return;
+      if (!isDoctor()) return showToastMessage('Only a doctor account can accept or unaccept medication orders.');
+      const accepting = !m.acceptedByDoctor;
+      m.acceptedByDoctor = accepting;
+      m.acceptedByDoctorName = accepting ? currentProfile.full_name : '';
+      renderAll();
+      if (await dbSaveMeds(pt.id, [m])) {
+        triggerTeamAlarm(`${myDisplayName()} ${accepting ? 'ACCEPTED' : 'UNACCEPTED'} ${m.name} (${m.totalDose}) for ${pt.name}`, pt.id);
+      }
+    }
+
+    async function stopMed(medId) {
+      const pt = getActivePatient();
+      if (!pt) return;
+      const m = pt.meds.find(x => x.id === medId);
+      if (!m) return;
+      if (!confirm(`Stop ${m.name} (${m.totalDose}) for ${pt.name}?`)) return;
+      m.status = 'stopped';
+      lastTpnBudgetKey = '';
+      renderAll();
+      if (await dbSaveMeds(pt.id, [m])) {
+        triggerTeamAlarm(`${myDisplayName()} STOPPED ${m.name} (${m.totalDose}) for ${pt.name} [#${pt.fileNumber}]`, pt.id);
+      }
+    }
+
+    let currentLabelMedId = null;
+
+    /**
+     * Maps a dosing frequency code (e.g. q12h, q8h, q6h, q24h, STAT, Continuous)
+     * to the number of 24-hour labels and interval hours between doses.
+     * Example: Unasyn q12h -> 2 labels every 12h; Meropenem q8h -> 3 labels every 8h.
+     */
+    function getIntervalScheduleConfig(freq) {
+      const normalized = String(freq || '').trim().toLowerCase();
+      switch (normalized) {
+        case 'q12h':
+          return { count: 2, stepHours: 12, label: 'q12h -> 2 labels (every 12h)' };
+        case 'q8h':
+          return { count: 3, stepHours: 8, label: 'q8h -> 3 labels (every 8h)' };
+        case 'q6h':
+          return { count: 4, stepHours: 6, label: 'q6h -> 4 labels (every 6h)' };
+        case 'q4h':
+          return { count: 6, stepHours: 4, label: 'q4h -> 6 labels (every 4h)' };
+        case 'q24h':
+          return { count: 1, stepHours: 24, label: 'q24h -> 1 label (every 24h)' };
+        case 'stat':
+          return { count: 1, stepHours: 24, label: 'STAT -> 1 label' };
+        case 'continuous':
+        case 'cont.':
+          return { count: 1, stepHours: 24, label: 'Continuous -> 1 label' };
+        default:
+          return { count: 1, stepHours: 24, label: '1 label' };
+      }
+    }
+
+    function parseTimeToMinutes(timeStr) {
+      const trimmed = String(timeStr || '').trim();
+      if (!trimmed) return 11 * 60;
+
+      const amPmMatch = trimmed.match(/^(\d{1,2})(?::(\d{1,2}))?\s*(am|pm)$/i);
+      if (amPmMatch) {
+        let hours = parseInt(amPmMatch[1], 10);
+        const minutes = amPmMatch[2] ? parseInt(amPmMatch[2], 10) : 0;
+        const meridiem = amPmMatch[3].toLowerCase();
+        if (hours < 1 || hours > 12 || minutes < 0 || minutes > 59) return 11 * 60;
+        if (meridiem === 'pm' && hours !== 12) hours += 12;
+        if (meridiem === 'am' && hours === 12) hours = 0;
+        return hours * 60 + minutes;
+      }
+
+      const twentyFourMatch = trimmed.match(/^(\d{1,2}):(\d{1,2})$/);
+      if (twentyFourMatch) {
+        const hours = parseInt(twentyFourMatch[1], 10);
+        const minutes = parseInt(twentyFourMatch[2], 10);
+        if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
+          return hours * 60 + minutes;
+        }
+      }
+
+      return 11 * 60;
+    }
+
+    function formatScheduledDoseTime(baseMinutes, offsetHours) {
+      const totalMinutes = baseMinutes + (offsetHours * 60);
+      const dayOffset = Math.floor(totalMinutes / (24 * 60));
+      const wrappedMinutes = ((totalMinutes % (24 * 60)) + (24 * 60)) % (24 * 60);
+      const hours24 = Math.floor(wrappedMinutes / 60);
+      const mins = wrappedMinutes % 60;
+      const period = hours24 >= 12 ? 'PM' : 'AM';
+      const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+      const minStr = String(mins).padStart(2, '0');
+      const dayTag = dayOffset > 0 ? ` (+${dayOffset}d)` : '';
+      return `${hours12}:${minStr} ${period}${dayTag}`;
+    }
+
+    function openMedLabelModal(medId = null) {
+      const pt = getActivePatient();
+      if (!pt) return showToastMessage('Please select a patient first.');
+      currentLabelMedId = medId;
+      document.getElementById('labelDateInput').value = todayISO();
+      document.getElementById('labelTimeInput').value = '11:00 AM';
+      refreshMedLabelPreview();
+      openModal('medLabelModal');
+    }
+
+    function refreshMedLabelPreview() {
+      const pt = getActivePatient();
+      const area = document.getElementById('printLabelArea');
+      const summaryEl = document.getElementById('labelScheduleSummary');
+      if (!pt || !area) return;
+
+      const labelDate = document.getElementById('labelDateInput').value || todayISO();
+      const labelTime = document.getElementById('labelTimeInput').value.trim() || '11:00 AM';
+      const startMinutes = parseTimeToMinutes(labelTime);
+
+      const medsToPrint = currentLabelMedId
+        ? pt.meds.filter(m => m.id === currentLabelMedId)
+        : pt.meds.filter(m => m.status === 'active');
+
+      if (medsToPrint.length === 0) {
+        if (summaryEl) summaryEl.textContent = 'No active medication orders selected.';
+        area.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No active medication orders to print.</p>';
+        return;
+      }
+
+      const tickets = [];
+      const summaryParts = [];
+
+      medsToPrint.forEach(m => {
+        const cfg = getIntervalScheduleConfig(m.freq);
+        const doseTimes = [];
+
+        for (let i = 0; i < cfg.count; i++) {
+          const doseNumber = i + 1;
+          const scheduledTime = formatScheduledDoseTime(startMinutes, i * cfg.stepHours);
+          doseTimes.push(scheduledTime);
+
+          tickets.push(`
+            <div class="med-label-ticket">
+              <div class="med-label-hdr">
+                <span>🏥 SMOUHA UNIVERSITY HOSPITAL</span>
+                <span>Label ${doseNumber} of ${cfg.count} • 📅 ${labelDate} • ⏰ ${scheduledTime}</span>
+              </div>
+              <div class="med-label-row">
+                <strong>Patient:</strong> ${esc(pt.name)} &nbsp;|&nbsp; <strong>File #:</strong> ${esc(pt.fileNumber)} &nbsp;|&nbsp; <strong>Interval:</strong> ${esc(m.freq)}
+              </div>
+              <div class="med-label-med">
+                💊 ${esc(m.name)} — ${esc(m.totalDose)} (${esc(m.doseKg)} ${esc(m.unit)}) • ${esc(m.route)} • Label ${doseNumber} of ${cfg.count}
+              </div>
+              <div class="med-label-row">
+                <strong>Comment:</strong> ${m.notes && m.notes.trim() ? esc(m.notes.trim()) : 'None'}
+              </div>
+            </div>
+          `);
+        }
+
+        summaryParts.push(`${esc(m.name)} (${esc(m.freq)}): ${cfg.count} label(s) [${doseTimes.join(', ')}]`);
+      });
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `🏷️ Total Labels to Print: <strong>${tickets.length}</strong><br/><span style="font-weight:600;">${summaryParts.join(' • ')}</span>`;
+      }
+      area.innerHTML = tickets.join('');
+    }
+
+    // --- TPN & MULTIPLE GLUCOSE ---
+    function getRemainingGlucoseVolumeMl() {
+      const pt = getActivePatient();
+      const w = pt && pt.weight > 0 ? pt.weight : 1.5;
+      const totalFluidGoal = parseFloat(document.getElementById('tpnFluidGoal').value) || 0;
+      const aaMl = parseFloat(document.getElementById('tpnAaMl').value) || 0;
+      const naMl = parseFloat(document.getElementById('tpnNaMl').value) || 0;
+      const kMl = parseFloat(document.getElementById('tpnKMl').value) || 0;
+      const caMl = parseFloat(document.getElementById('tpnCaMl').value) || 0;
+      const phMl = parseFloat(document.getElementById('tpnPhMl').value) || 0;
+
+      const feedMlKgDay = getCurrentFeedingMlKgDay(pt);
+      const extractedMedMlDay = extractMedDailyVolumeFromNotes(pt);
+      const overrideInput = document.getElementById('tpnMedVolOverride');
+      const hasOverride = overrideInput && overrideInput.value !== '' && !isNaN(parseFloat(overrideInput.value));
+      const medMlDay = hasOverride ? parseFloat(overrideInput.value) : extractedMedMlDay;
+      const medMlKgDay = w > 0 ? (medMlDay / w) : 0;
+
+      const remainingAfterFeedKgDay = Math.max(0, totalFluidGoal - feedMlKgDay);
+      const tpnMlKgDay = Math.max(0, remainingAfterFeedKgDay - medMlKgDay);
+      const tpnVolMl = tpnMlKgDay * w;
+
+      const secondaryGlucoseVol = glucoseRows
+        .slice(1)
+        .reduce((sum, r) => sum + (parseFloat(r.ml) || 0), 0);
+
+      const additivesVol = aaMl + naMl + kMl + caMl + phMl;
+      return Math.max(0, Number((tpnVolMl - additivesVol - secondaryGlucoseVol).toFixed(1)));
+    }
+
+    function syncPrimaryGlucoseVolumeIfAuto() {
+      if (manualGlucoseRowOverride || !Array.isArray(glucoseRows) || glucoseRows.length === 0) return;
+      glucoseRows[0].ml = getRemainingGlucoseVolumeMl();
+    }
+
+    function renderGlucoseRows() {
+      syncPrimaryGlucoseVolumeIfAuto();
+      const container = document.getElementById('glucoseRowsContainer');
+      if (!container) return;
+      container.innerHTML = glucoseRows.map((row, idx) => `
+        <div class="glucose-row">
+          <div>
+            <label>${idx === 0 ? 'Primary Glucose / Base (Auto-Remaining)' : 'Additional Fluid / Glucose Type'}</label>
+            <select onchange="updateGlucoseRow(${idx}, 'type', this.value)">
+              <option value="G25" ${row.type === 'G25' ? 'selected' : ''}>G25 (25% Dextrose)</option>
+              <option value="G10" ${row.type === 'G10' ? 'selected' : ''}>G10 (10% Dextrose)</option>
+              <option value="G5" ${row.type === 'G5' ? 'selected' : ''}>G5 (5% Dextrose)</option>
+              <option value="SW" ${row.type === 'SW' ? 'selected' : ''}>SW (Sterile Water - 0%)</option>
+              <option value="NS" ${row.type === 'NS' ? 'selected' : ''}>NS (0.9% NaCl • 154 mEq Na/L)</option>
+              <option value="Na3%" ${row.type === 'Na3%' ? 'selected' : ''}>Na3% (3% NaCl • 513 mEq Na/L)</option>
+            </select>
+          </div>
+          <div>
+            <label>Volume (mL) ${idx === 0 && !manualGlucoseRowOverride ? '• Auto' : ''}</label>
+            <input type="number" step="0.1" min="0" value="${row.ml}" oninput="updateGlucoseRow(${idx}, 'ml', this.value)" />
+          </div>
+          <div>
+            ${glucoseRows.length > 1 ? `<button class="btn btn-sm btn-danger" type="button" onclick="removeGlucoseRow(${idx})">✕</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+      recalcTpn();
+    }
+
+    function addGlucoseRow() {
+      lastTpnBudgetKey = '';
+      glucoseRows.push({ type: 'G5', ml: 0 });
+      renderGlucoseRows();
+    }
+
+    function removeGlucoseRow(idx) {
+      if (glucoseRows.length <= 1) return;
+      lastTpnBudgetKey = '';
+      glucoseRows.splice(idx, 1);
+      if (idx === 0) manualGlucoseRowOverride = false;
+      renderGlucoseRows();
+    }
+
+    function updateGlucoseRow(idx, field, val) {
+      if (!glucoseRows[idx]) return;
+      if (field === 'ml') {
+        glucoseRows[idx].ml = parseFloat(val) || 0;
+        if (idx === 0) manualGlucoseRowOverride = true;
+      } else {
+        glucoseRows[idx].type = val;
+      }
+      recalcTpn();
+    }
+
+    function extractMedDailyVolumeFromNotes(pt) {
+      let sumMlDay = 0;
+      const liveNote = (document.getElementById('medNotes') ? document.getElementById('medNotes').value : '');
+      const sources = [];
+      if (pt && Array.isArray(pt.meds)) {
+        pt.meds.filter(m => m.status === 'active').forEach(m => {
+          if (m.notes) sources.push(m.notes);
+        });
+      }
+      if (liveNote) sources.push(liveNote);
+
+      sources.forEach(txt => {
+        const perDayMatches = [...txt.matchAll(/(\d+(?:\.\d+)?)\s*m[lL]\s*(?:\/|per\s*)?(?:day|d\b)/gi)];
+        if (perDayMatches.length > 0) {
+          perDayMatches.forEach(match => {
+            sumMlDay += parseFloat(match[1]) || 0;
+          });
+        }
+      });
+      return sumMlDay;
+    }
+
+    function getCurrentFeedingMlKgDay(pt) {
+      if (!pt || !Array.isArray(pt.feedings) || pt.feedings.length === 0) return 0;
+      const latest = pt.feedings[0];
+      if (!latest || (latest.type && latest.type.startsWith('NPO'))) return 0;
+      return parseFloat(latest.mlKgDay) || 0;
+    }
+
+    /**
+     * Stepwise TPN & Osmolarity Calculation:
+     * 1) Total Fluid Goal (mL/kg/day) - Feeding (mL/kg/day) = remaining mL/kg/day
+     * 2) Subtract daily mL of medications from remaining volume -> TPN Volume (mL) and Infusion Rate (mL/hr)
+     * 3) From TPN Volume, subtract mLs of Amino Acid, Ca, K, Ph, and Na3%/NS -> remaining is Glucose volume
+     * 4) Osmolarity = ((Grams of glucose * 5) + (mLs of amino acid) + 2*(Na + K)) * 1000 / Total volume of TPN
+     */
+    function recalcTpn() {
+      const pt = getActivePatient();
+      const w = pt && pt.weight > 0 ? pt.weight : 1.5;
+      const line = document.getElementById('tpnLine').value;
+      const totalFluidGoal = parseFloat(document.getElementById('tpnFluidGoal').value) || 0;
+      const aaMl = parseFloat(document.getElementById('tpnAaMl').value) || 0;
+      const naType = document.getElementById('tpnNaType').value;
+      const naMl = parseFloat(document.getElementById('tpnNaMl').value) || 0;
+      const kMl = parseFloat(document.getElementById('tpnKMl').value) || 0;
+      const caMl = parseFloat(document.getElementById('tpnCaMl').value) || 0;
+      const phMl = parseFloat(document.getElementById('tpnPhMl').value) || 0;
+
+      const feedMlKgDay = getCurrentFeedingMlKgDay(pt);
+      const remainingAfterFeedKgDay = Math.max(0, totalFluidGoal - feedMlKgDay);
+      const remainingAfterFeedTotalMl = remainingAfterFeedKgDay * w;
+
+      const extractedMedMlDay = extractMedDailyVolumeFromNotes(pt);
+      const overrideInput = document.getElementById('tpnMedVolOverride');
+      const hasOverride = overrideInput && overrideInput.value !== '' && !isNaN(parseFloat(overrideInput.value));
+      const medMlDay = hasOverride ? parseFloat(overrideInput.value) : extractedMedMlDay;
+      const medMlKgDay = w > 0 ? (medMlDay / w) : 0;
+
+      // Step 2: Subtract medication mL from remaining fluid volume -> TPN Volume & Rate
+      const tpnTargetTotalMl = Math.max(0, remainingAfterFeedTotalMl - medMlDay);
+      const tpnTargetMlKgDay = w > 0 ? (tpnTargetTotalMl / w) : 0;
+      const targetRateHr = tpnTargetTotalMl / 24;
+
+      // Step 3: From TPN Volume, subtract AA, Ca, K, Ph, and Na3%/NS -> remaining is Glucose volume
+      const additivesVol = aaMl + caMl + kMl + phMl + naMl;
+      const remainingGlucoseMl = Math.max(0, tpnTargetTotalMl - additivesVol);
+
+      const budgetKey = `${w}|${totalFluidGoal}|${feedMlKgDay}|${medMlDay}|${additivesVol}|${glucoseRows.length}`;
+      if (!manualGlucoseRowOverride && budgetKey !== lastTpnBudgetKey && glucoseRows.length > 0) {
+        lastTpnBudgetKey = budgetKey;
+        const extraRowsVol = glucoseRows.slice(1).reduce((acc, r) => acc + (parseFloat(r.ml) || 0), 0);
+        glucoseRows[0].ml = Number(Math.max(0, remainingGlucoseMl - extraRowsVol).toFixed(1));
+        const inputs = document.querySelectorAll('#glucoseRowsContainer input[type="number"]');
+        if (inputs && inputs[0] && document.activeElement !== inputs[0]) {
+          inputs[0].value = glucoseRows[0].ml;
+        }
+      }
+
+      const budgetEl = document.getElementById('tpnFluidBudgetSummary');
+      if (budgetEl) {
+        budgetEl.innerHTML =
+          `1) ${totalFluidGoal.toFixed(0)} − Feed ${feedMlKgDay.toFixed(1)} = <strong>${remainingAfterFeedKgDay.toFixed(1)} mL/kg/d</strong> (${remainingAfterFeedTotalMl.toFixed(1)} mL)<br/>` +
+          `2) − Meds ${medMlDay.toFixed(1)} mL → <span style="color:var(--primary-dark);">TPN = ${tpnTargetTotalMl.toFixed(1)} mL (${targetRateHr.toFixed(2)} mL/hr)</span><br/>` +
+          `3) − Additives (${additivesVol.toFixed(1)} mL) → <span style="color:var(--accent);">Remaining Glucose = ${remainingGlucoseMl.toFixed(1)} mL</span>`;
+      }
+
+      const concMap = { G25: 0.25, G10: 0.10, G5: 0.05, SW: 0, 'NS': 0, 'Na3%': 0 };
+      let totalGlucoseVol = 0;
+      let totalGlucoseGrams = 0;
+      let rowNaMEq = 0;
+
+      glucoseRows.forEach(r => {
+        const vol = parseFloat(r.ml) || 0;
+        totalGlucoseVol += vol;
+        totalGlucoseGrams += vol * (concMap[r.type] || 0);
+        if (r.type === 'NS') rowNaMEq += vol * 0.154;
+        if (r.type === 'Na3%') rowNaMEq += vol * 0.513;
+      });
+
+      const totalVol = totalGlucoseVol + additivesVol;
+      const rateHr = totalVol / 24;
+      const mlKgDay = w > 0 ? (totalVol / w) : 0;
+
+      // Exact requested Osmolarity Equation:
+      // ((Grams of glucose * 5) + (mLs of amino acid) + 2*(Na + K)) * 1000 / Total volume of TPN
+      const gramsAminoAcids = aaMl * 0.1;
+      const gramsDextrose = totalGlucoseGrams;
+      const naVal = (naMl * (naType === 'Na3%' ? 0.513 : 0.154)) + rowNaMEq;
+      const kVal = kMl * 2.0;
+
+      const dexOsmPart = gramsDextrose * 5;
+      const aaOsmPart = aaMl;
+      const naKOsmPart = 2 * (naVal + kVal);
+      const osmNumerator = dexOsmPart + aaOsmPart + naKOsmPart;
+      const osmolarity = totalVol > 0 ? (osmNumerator * 1000) / totalVol : 0;
+
+      const finalDexPct = totalVol > 0 ? (gramsDextrose / totalVol) * 100 : 0;
+      const gir = w > 0 ? ((gramsDextrose * 1000) / (w * 1440)) : 0;
+      const kcalKgDay = w > 0 ? (((gramsDextrose * 3.4) + (gramsAminoAcids * 4)) / w) : 0;
+
+      document.getElementById('tpnMetricsGrid').innerHTML = `
+        <div class="metric"><div class="metric-lbl">TPN Volume</div><div class="metric-val">${totalVol.toFixed(1)} mL</div></div>
+        <div class="metric"><div class="metric-lbl">TPN Rate</div><div class="metric-val">${rateHr.toFixed(2)} mL/hr</div></div>
+        <div class="metric"><div class="metric-lbl">Remaining Glucose</div><div class="metric-val">${totalGlucoseVol.toFixed(1)} mL</div></div>
+        <div class="metric"><div class="metric-lbl">GIR</div><div class="metric-val">${gir.toFixed(2)} mg/kg/min</div></div>
+        <div class="metric"><div class="metric-lbl">Final Dextrose %</div><div class="metric-val">${finalDexPct.toFixed(1)}%</div></div>
+        <div class="metric"><div class="metric-lbl">Osmolarity</div><div class="metric-val">${Math.round(osmolarity)} mOsm/L</div></div>
+      `;
+
+      const alertDiv = document.getElementById('tpnSafetyAlert');
+      const diffFromTarget = totalVol - tpnTargetTotalMl;
+      let targetNote = '';
+      if (Math.abs(diffFromTarget) > 0.5) {
+        targetNote = `<div style="margin-top:4px;font-weight:600;">ℹ️ Current bag total (${totalVol.toFixed(1)} mL) vs target TPN volume (${tpnTargetTotalMl.toFixed(1)} mL).</div>`;
+      }
+
+      const volBreakdown = `TPN Vol = ${totalVol.toFixed(1)} mL (${mlKgDay.toFixed(1)} mL/kg/d @ ${rateHr.toFixed(2)} mL/hr) = Glucose/Base ${totalGlucoseVol.toFixed(1)} mL + AA ${aaMl.toFixed(1)} mL + Ca ${caMl.toFixed(1)} mL + K ${kMl.toFixed(1)} mL + Ph ${phMl.toFixed(1)} mL + ${naType} ${naMl.toFixed(1)} mL`;
+      const osmBreakdown = `Osmolarity = [(${gramsDextrose.toFixed(2)} g glucose × 5) + (${aaMl.toFixed(1)} mL AA) + 2 × (${naVal.toFixed(2)} Na + ${kVal.toFixed(2)} K)] × 1000 / ${totalVol.toFixed(1)} mL = (${osmNumerator.toFixed(2)} × 1000) / ${totalVol.toFixed(1)} = ${Math.round(osmolarity)} mOsm/L • Energy = ${kcalKgDay.toFixed(0)} kcal/kg`;
+
+      if (line === 'Peripheral Line' && (finalDexPct > 12.5 || osmolarity > 900)) {
+        alertDiv.innerHTML = `<div class="alert-box alert-danger">⚠️ PERIPHERAL LINE WARNING: Dextrose (${finalDexPct.toFixed(1)}%, max 12.5%) or Osmolarity (${Math.round(osmolarity)} mOsm/L, max 900) exceeds peripheral limit.<div style="margin-top:4px;">${volBreakdown}</div><div style="margin-top:2px;">${osmBreakdown}</div>${targetNote}</div>`;
+      } else {
+        alertDiv.innerHTML = `<div class="alert-box alert-ok">✔ ${volBreakdown}<div style="margin-top:3px;">${osmBreakdown}</div>${targetNote}</div>`;
+      }
+
+      return { line, totalFluidGoal, remainingAfterFeedKgDay, feedMlKgDay, medMlDay, medMlKgDay, tpnTargetMlKgDay, totalVol, rateHr, mlKgDay, gir, finalDexPct, osmolarity, kcalKgDay, aaMl, naType, naMl, kMl, caMl, phMl, glucoseMix: JSON.parse(JSON.stringify(glucoseRows)) };
+    }
+
+    async function saveTpnOrder() {
+      const pt = getActivePatient();
+      if (!pt) return showToastMessage('Select a patient first.');
+      if (pt.status !== 'active') return showToastMessage('Patient is archived.');
+
+      const calc = recalcTpn();
+      const mixStr = calc.glucoseMix.map(r => `${r.ml} mL ${r.type}`).join(' + ');
+      const tpnId = newId();
+      pt.tpns.unshift({
+        id: tpnId,
+        ...calc,
+        mixStr,
+        by: myDisplayName(),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        date: todayISO()
+      });
+      renderAll();
+      const ok = await dbWrite(sb.from('tpn_orders').insert({
+        id: tpnId, patient_id: pt.id, line: calc.line, total_vol: calc.totalVol, rate_hr: calc.rateHr,
+        gir: calc.gir, osmolarity: calc.osmolarity, mix_str: mixStr, calc
+      }), 'TPN order not saved');
+      if (!ok) return;
+
+      triggerTeamAlarm(`${myDisplayName()} updated TPN (${calc.line}: ${calc.totalVol.toFixed(1)} mL total @ ${calc.rateHr.toFixed(1)} mL/hr, GIR ${calc.gir.toFixed(2)}) for ${pt.name}`, pt.id);
+    }
+
+    // --- FEEDING ---
+    function recalcFeeding() {
+      const pt = getActivePatient();
+      const w = pt ? pt.weight : 1.5;
+      const type = document.getElementById('feedType').value;
+      const vol = parseFloat(document.getElementById('feedVol').value) || 0;
+      const freq = parseInt(document.getElementById('feedFreq').value, 10);
+      const box = document.getElementById('feedCalcPreview');
+
+      if (type.startsWith('NPO')) {
+        box.innerHTML = `<strong>Order Summary:</strong> NPO (0 mL/kg/day • 0 kcal/kg/day)`;
+        return { dailyVol: 0, mlKgDay: 0, kcalKgDay: 0 };
+      }
+
+      const dailyVol = vol * freq;
+      const mlKgDay = dailyVol / w;
+      const kcalPerMl = type.includes('24 kcal') || type.includes('Fortified') ? 0.8 : 0.67;
+      const kcalKgDay = mlKgDay * kcalPerMl;
+
+      box.innerHTML = `<strong>Enteral Summary (${pt ? esc(pt.name) : 'Sample'}):</strong> ${dailyVol.toFixed(1)} mL/day • <strong>${mlKgDay.toFixed(1)} mL/kg/day</strong> • <strong>${kcalKgDay.toFixed(1)} kcal/kg/day</strong>`;
+      return { dailyVol, mlKgDay, kcalKgDay };
+    }
+
+    async function saveFeedingOrder() {
+      const pt = getActivePatient();
+      if (!pt) return showToastMessage('Select a patient first.');
+      if (pt.status !== 'active') return showToastMessage('Patient is archived.');
+
+      const type = document.getElementById('feedType').value;
+      const vol = parseFloat(document.getElementById('feedVol').value) || 0;
+      const freqSelect = document.getElementById('feedFreq');
+      const freqLabel = freqSelect.options[freqSelect.selectedIndex].text;
+      const route = document.getElementById('feedRoute').value;
+      const notes = document.getElementById('feedNotes').value.trim();
+      const calc = recalcFeeding();
+
+      const feedId = newId();
+      pt.feedings.unshift({
+        id: feedId,
+        type,
+        vol,
+        freqLabel,
+        route,
+        notes,
+        ...calc,
+        by: myDisplayName(),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        date: todayISO()
+      });
+
+      lastTpnBudgetKey = '';
+      const summary = type.startsWith('NPO') ? 'NPO' : `${type} ${vol} mL ${freqLabel} (${calc.mlKgDay.toFixed(0)} mL/kg/d)`;
+      renderAll();
+      const ok = await dbWrite(sb.from('feeding_orders').insert({
+        id: feedId, patient_id: pt.id, type, vol, freq_label: freqLabel, route, notes: notes || null,
+        daily_vol: calc.dailyVol, ml_kg_day: calc.mlKgDay, kcal_kg_day: calc.kcalKgDay
+      }), 'Feeding order not saved');
+      if (ok) triggerTeamAlarm(`${myDisplayName()} updated Feeding to ${summary} for ${pt.name} [#${pt.fileNumber}]`, pt.id);
+    }
+
+    // --- DAILY FILES ---
+    async function saveDailyFile() {
+      const dateKey = document.getElementById('dailyFileDate').value || todayISO();
+      const activeCount = state.patients.filter(p => p.status === 'active').length;
+      const snapshot = {
+        patients: JSON.parse(JSON.stringify(state.patients)),
+        alarms: state.alarms.filter(a => a.date === dateKey)
+      };
+      state.dailyFiles[dateKey] = {
+        savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        savedBy: myDisplayName(),
+        activeFilesCount: activeCount,
+        ...snapshot
+      };
+      renderDailyFiles();
+      const ok = await dbWrite(sb.from('daily_files').upsert({
+        file_date: dateKey, active_files_count: activeCount, snapshot, saved_by_name: myDisplayName()
+      }), 'Daily file not saved');
+      if (ok) showToastMessage(`Daily file saved for ${dateKey} (${activeCount} active files).`);
+    }
+
+    function downloadDailyFileJson(dateKey) {
+      const fileData = state.dailyFiles[dateKey];
+      if (!fileData) return;
+      const blob = new Blob([JSON.stringify(fileData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Daily_File_${dateKey}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function countActiveFilesOnDate(dateKey) {
+      const targetDate = dateKey || todayISO();
+      const currentActive = state.patients.filter(p => p.status === 'active');
+      const matchingDateActive = currentActive.filter(p => !p.admDate || p.admDate <= targetDate);
+      if (matchingDateActive.length > 0 || targetDate === todayISO()) {
+        return matchingDateActive.length;
+      }
+      const savedSnap = state.dailyFiles[targetDate];
+      if (savedSnap && Array.isArray(savedSnap.patients)) {
+        return savedSnap.patients.filter(p => p.status === 'active').length;
+      }
+      return currentActive.length;
+    }
+
+    function renderDailyFiles() {
+      const selectedDate = (document.getElementById('dailyFileDate') && document.getElementById('dailyFileDate').value) || todayISO();
+      const liveActiveTotal = state.patients.filter(p => p.status === 'active').length;
+      const selectedDateActiveCount = countActiveFilesOnDate(selectedDate);
+      const archivedTotal = state.patients.filter(p => p.status !== 'active').length;
+
+      const countsGrid = document.getElementById('dailyActiveCountsGrid');
+      if (countsGrid) {
+        countsGrid.innerHTML = `
+          <div class="metric"><div class="metric-lbl">Active Files Today (${todayISO()})</div><div class="metric-val">${liveActiveTotal}</div></div>
+          <div class="metric"><div class="metric-lbl">Active Files on ${selectedDate}</div><div class="metric-val">${selectedDateActiveCount}</div></div>
+          <div class="metric"><div class="metric-lbl">Archived Files</div><div class="metric-val">${archivedTotal}</div></div>
+        `;
+      }
+
+      const container = document.getElementById('dailyFilesList');
+      const keys = Array.from(new Set([todayISO(), selectedDate, ...Object.keys(state.dailyFiles)])).sort().reverse();
+
+      container.innerHTML = keys.map(k => {
+        const f = state.dailyFiles[k];
+        const activeCount = countActiveFilesOnDate(k);
+        const isSaved = Boolean(f);
+        return `
+          <div class="order-row">
+            <div>
+              <strong>📅 ${k}</strong> <span class="pill pill-active">${activeCount} Active Files</span>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+                ${isSaved
+                  ? `Saved snapshot at ${esc(f.savedAt)} by ${esc(f.savedBy)} • ${activeCount} Active Files`
+                  : `Daily count for ${k} • ${activeCount} Active Files`
+                }
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${isSaved
+                ? `<button class="btn btn-sm btn-primary" type="button" onclick="downloadDailyFileJson('${k}')">⬇ Export JSON</button>`
+                : `<button class="btn btn-sm btn-secondary" type="button" onclick="document.getElementById('dailyFileDate').value='${k}';saveDailyFile();">💾 Save Snapshot</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- RENDERING ---
+    function renderPatients() {
+      const container = document.getElementById('patientListContainer');
+      const filtered = state.patients.filter(p =>
+        state.patientFilter === 'active' ? p.status === 'active' : p.status !== 'active'
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">No ${state.patientFilter} patients found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const isSelected = p.id === state.selectedPatientId;
+        const statusBadge = p.status === 'active'
+          ? '<span class="pill pill-active">Active</span>'
+          : (p.status === 'died' ? '<span class="pill pill-died">Died</span>' : '<span class="pill pill-discharged">Discharged</span>');
+
+        return `
+          <div class="patient-item ${isSelected ? 'selected' : ''}" onclick="selectPatient('${p.id}')">
+            <div onclick="event.stopPropagation(); openEditPatientModal('${p.id}')" title="Click to edit patient data">
+              <div style="font-weight:800;font-size:0.98rem;">
+                ${esc(p.name)} <span style="color:var(--primary-dark);font-size:0.84rem;">(#${esc(p.fileNumber)})</span> ${statusBadge} <span style="font-size:0.74rem;color:var(--accent);font-weight:700;">✏️ Click to Edit</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">
+                ⚖️ <strong>${p.weight} kg</strong> • GA: ${esc(p.ga)} wks • DOB: ${esc(p.dob || 'N/A')}${calcDolLabel(p.dob)} • Admitted: ${esc(p.admDate)}
+                ${p.archiveDate ? ` • Archived: ${esc(p.archiveDate)}` : ''}
+              </div>
+              <div style="font-size:0.79rem;color:var(--text);margin-top:3px;">
+                🩺 <strong>Dx:</strong> ${esc(p.diagnosis || 'Not specified')} • 🤰 <strong>Maternal:</strong> ${esc(p.maternalData || 'Not specified')}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" onclick="event.stopPropagation()">
+              ${p.status === 'active' ? `
+                <button class="btn btn-sm btn-secondary" type="button" onclick="updatePatientWeight('${p.id}')">⚖️ Weight</button>
+                <button class="btn btn-sm btn-warning" type="button" onclick="archivePatient('${p.id}', 'discharged')">Discharge</button>
+                <button class="btn btn-sm btn-danger" type="button" onclick="archivePatient('${p.id}', 'died')">Died</button>
+              ` : `
+                <button class="btn btn-sm btn-secondary" type="button" onclick="restorePatient('${p.id}')">↩ Restore</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActivePatientHeader() {
+      const pt = getActivePatient();
+      const activeTotal = state.patients.filter(p => p.status === 'active').length;
+      document.getElementById('navSubPatients').textContent = `${activeTotal} Active`;
+
+      if (!pt) {
+        document.getElementById('apName').textContent = 'No Patient Selected';
+        document.getElementById('apMeta').textContent = 'Select or add a neonate below';
+        document.getElementById('apQuickActions').innerHTML = '';
+        return;
+      }
+
+      const statusBadge = pt.status === 'active'
+        ? '<span class="pill pill-active">Active</span>'
+        : (pt.status === 'died' ? '<span class="pill pill-died">Died</span>' : '<span class="pill pill-discharged">Discharged</span>');
+
+      document.getElementById('apName').innerHTML = `${esc(pt.name)} <span style="color:var(--primary-dark);">#${esc(pt.fileNumber)}</span> ${statusBadge}`;
+      document.getElementById('apMeta').innerHTML = `
+        <span>⚖️ <strong>${pt.weight} kg</strong></span>
+        <span>• GA: ${esc(pt.ga)} wks</span>
+        <span>• DOB: <strong>${esc(pt.dob || 'N/A')}</strong>${calcDolLabel(pt.dob)}</span>
+        <span>• Dx: <strong>${esc(pt.diagnosis || 'Not specified')}</strong></span>
+        <span>• Maternal: ${esc(pt.maternalData || 'Not specified')}</span>
+        <span>• Admitted: ${esc(pt.admDate)}</span>
+      `;
+      document.getElementById('apQuickActions').innerHTML = pt.status === 'active'
+        ? `<button class="btn btn-sm btn-secondary" type="button" onclick="updatePatientWeight('${pt.id}')">⚖️ Update Weight</button>`
+        : '';
+    }
+
+    function renderMeds() {
+      const pt = getActivePatient();
+      const container = document.getElementById('medListContainer');
+      if (!pt) {
+        container.innerHTML = '<p style="color:var(--muted);">Select a patient to view medications.</p>';
+        document.getElementById('navSubMeds').textContent = '0 Orders';
+        return;
+      }
+      const activeMeds = pt.meds.filter(m => m.status === 'active');
+      document.getElementById('navSubMeds').textContent = `${activeMeds.length} Active`;
+
+      if (pt.meds.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No medication orders recorded for this patient yet.</p>';
+        return;
+      }
+
+      container.innerHTML = pt.meds.map(m => {
+        const lblCfg = getIntervalScheduleConfig(m.freq);
+        return `
+        <div class="order-row ${m.status === 'stopped' ? 'stopped' : ''}">
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;">
+              ${esc(m.name)} — <span style="color:var(--primary-dark);">${esc(m.totalDose)}</span>
+              <span style="font-size:0.8rem;color:var(--muted);">(${esc(m.doseKg)} ${esc(m.unit)}) • ${esc(m.route)} ${esc(m.freq)} • ${lblCfg.count} label(s)</span>
+              ${m.acceptedByDoctor ? `<span class="pill pill-active">✔ Accepted${m.acceptedByDoctorName && m.acceptedByDoctorName !== 'Doctor' ? ` by Dr. ${esc(m.acceptedByDoctorName)}` : ' by Doctor'}</span>` : '<span class="pill pill-central">⏳ Pending Doctor Acceptance</span>'}
+              ${m.status === 'stopped' ? '<span class="pill pill-died">STOPPED</span>' : ''}
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">
+              Ordered by ${esc(m.by)} at ${esc(m.time)} ${m.notes ? `• Note: ${esc(m.notes)}` : ''}
+            </div>
+          </div>
+          ${pt.status === 'active' && m.status === 'active' ? `
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" type="button" onclick="openMedLabelModal('${m.id}')" title="Print Medication Label">🏷️ Label (${lblCfg.count})</button>
+              <button class="btn btn-sm btn-secondary" type="button" onclick="startEditMed('${m.id}')">✏️ Edit</button>
+              ${isDoctor() ? `<button class="btn btn-sm btn-success" type="button" onclick="toggleVerifyMed('${m.id}')">${m.acceptedByDoctor ? 'Unaccept' : '✔ Doctor Accept'}</button>` : ''}
+              <button class="btn btn-sm btn-danger" type="button" onclick="stopMed('${m.id}')">Stop</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      }).join('');
+    }
+
+    function renderTpnHistory() {
+      const pt = getActivePatient();
+      const container = document.getElementById('tpnHistoryContainer');
+      if (!pt || pt.tpns.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No saved TPN orders for this patient yet.</p>';
+        document.getElementById('navSubTpn').textContent = 'GIR & Central Line';
+        return;
+      }
+      const latest = pt.tpns[0];
+      document.getElementById('navSubTpn').textContent = `${latest.rateHr.toFixed(1)} mL/hr • GIR ${latest.gir.toFixed(1)}`;
+
+      container.innerHTML = pt.tpns.map(t => `
+        <div class="order-row">
+          <div>
+            <div style="font-weight:800;font-size:0.92rem;">
+              <span class="pill ${t.line === 'Central Line' ? 'pill-central' : 'pill-periph'}">${esc(t.line)}</span>
+              ${esc(t.mixStr)} • <strong>${t.rateHr.toFixed(2)} mL/hr</strong> (${t.mlKgDay.toFixed(0)} mL/kg/d)
+            </div>
+            <div style="font-size:0.79rem;color:var(--muted);margin-top:3px;">
+              Total Vol: <strong>${(t.totalVol ?? 0).toFixed(1)} mL</strong> • Osm: <strong>${Math.round(t.osmolarity ?? 0)} mOsm/L</strong> • GIR: <strong>${t.gir.toFixed(2)} mg/kg/min</strong> • Dex: ${t.finalDexPct.toFixed(1)}% • AA: ${t.aaMl ?? 0} mL • ${esc(t.naType || 'Na3%')}: ${t.naMl ?? 0} mL • K: ${t.kMl ?? 0} mL • Ca: ${t.caMl ?? 0} mL • Ph: ${t.phMl ?? 0} mL • By ${esc(t.by)} (${esc(t.date)} ${esc(t.time)})
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFeedingHistory() {
+      const pt = getActivePatient();
+      const container = document.getElementById('feedHistoryContainer');
+      if (!pt || pt.feedings.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No feeding orders recorded yet.</p>';
+        document.getElementById('navSubFeed').textContent = 'Enteral & NPO';
+        return;
+      }
+      const latest = pt.feedings[0];
+      document.getElementById('navSubFeed').textContent = latest.type.startsWith('NPO') ? 'NPO' : `${latest.mlKgDay.toFixed(0)} mL/kg/d`;
+
+      container.innerHTML = pt.feedings.map(f => `
+        <div class="order-row">
+          <div>
+            <div style="font-weight:800;font-size:0.92rem;">
+              ${esc(f.type)} — ${f.type.startsWith('NPO') ? 'NPO' : `${f.vol} mL ${esc(f.freqLabel)} (${esc(f.route)})`}
+            </div>
+            <div style="font-size:0.79rem;color:var(--muted);margin-top:3px;">
+              Intake: <strong>${f.mlKgDay.toFixed(1)} mL/kg/d</strong> (${f.kcalKgDay.toFixed(1)} kcal/kg/d) • By ${esc(f.by)} (${esc(f.date)} ${esc(f.time)})
+              ${f.notes ? `• ${esc(f.notes)}` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAlarmsLog() {
+      const container = document.getElementById('alarmLogList');
+      if (state.alarms.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No alarms triggered yet.</p>';
+        return;
+      }
+      container.innerHTML = state.alarms.map(a => `
+        <div class="order-row">
+          <div>
+            <div style="font-weight:700;font-size:0.88rem;color:#991b1b;">🚨 ${esc(a.message)}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">${esc(a.date)} at ${esc(a.time)} • Role: ${esc(a.by)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      document.getElementById('todayDateBadge').textContent = '📅 ' + formatDisplayDate();
+      document.getElementById('alarmCountBadge').textContent = state.alarms.length;
+      renderActivePatientHeader();
+      renderPatients();
+      renderMeds();
+      updateMedCalcPreview();
+      renderGlucoseRows();
+      renderTpnHistory();
+      recalcFeeding();
+      renderFeedingHistory();
+      if (document.getElementById('dailyFilesModal').classList.contains('open')) renderDailyFiles();
+    }
+
+    // Initialize: show login, then load data from Supabase
+    document.getElementById('ptDob').value = todayISO();
+    document.getElementById('ptAdmDate').value = todayISO();
+    document.getElementById('dailyFileDate').value = todayISO();
+    loadPrefs();
+    renderAll();
+    showAuthScreen();
+    if (sb) {
+      sb.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_OUT') { appBooted = false; showAuthScreen(); }
+      });
+      bootAfterLogin();
+    }
+  </script>
+</body>
+</html>
