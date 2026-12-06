@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Smouha university hospital" />
   <title>Smouha university hospital — Clinical Workflow</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <style>
     /* Design system tokens & responsive layout styles */
     :root {
@@ -925,7 +928,11 @@
           <strong>Signed in as:</strong> <span id="acctInfo">—</span><br/>
           • All data is saved on the hospital's Supabase database, not on this phone.<br/>
           • Every signed-in phone gets changes live and plays the alarm when another team member saves an order.<br/>
-          • Tap <strong>Enable Phone Alerts</strong> on each phone so alerts pop up while the app is open.
+          • Tap <strong>Enable Phone Alerts</strong> once on each phone: alerts then arrive even when the app is closed or the screen is locked.<br/>
+          • <strong>iPhone:</strong> first tap Share → <em>Add to Home Screen</em>, open the app from that icon, then enable alerts.
+        </div>
+        <div id="pushStatusBox" class="alert-box" style="margin-top:0;background:#f8fafc;border:1px solid var(--border);color:var(--text);">
+          Phone alerts: checking…
         </div>
         <div id="syncDiagnosticBox" style="font-size:0.8rem;color:var(--muted);"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1341,7 +1348,7 @@
         if (a && currentUser && a.created_by !== currentUser.id) {
           showAlarmBanner(a.message);
           playAlarmTone();
-          sendSystemNotification('🚨 NICU Team Alert', a.message);
+          if (!pushActive) sendSystemNotification('🚨 NICU Team Alert', a.message);  // push already shows one
         }
         scheduleReload();
       });
@@ -1403,6 +1410,7 @@
     async function signOut() {
       if (sb) {
         if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
+        await unsubscribePushOnSignOut();
         await sb.auth.signOut();
       }
       currentUser = null; currentProfile = null; appBooted = false;
@@ -1444,6 +1452,7 @@
         connectRealtime();
       }
       await reloadAll();
+      if (pushSupported && Notification.permission === 'granted') subscribePush(true);
       if (oldLocalData()) showToastMessage('This phone has patient files from the old version. Open ⚙️ Account & Alerts to upload them to the server.');
     }
 
@@ -1482,16 +1491,105 @@
       triggerTeamAlarm(`Test alert sent by ${myDisplayName()}`);
     }
 
+    // --- WEB PUSH (alerts reach the phone even when the app is closed) ---
+    const pushSupported = ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    let swRegistration = null;
+    let pushActive = false;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(reg => { swRegistration = reg; }).catch(() => {});
+      navigator.serviceWorker.addEventListener('message', ev => {
+        if (ev.data && ev.data.type === 'PUSH_ALARM') scheduleReload(0);
+      });
+    }
+
+    function b64UrlToUint8Array(b64) {
+      const pad = '='.repeat((4 - b64.length % 4) % 4);
+      const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+      return Uint8Array.from(raw, c => c.charCodeAt(0));
+    }
+
+    async function setPushStatus(text) {
+      const box = document.getElementById('pushStatusBox');
+      if (box) box.innerHTML = text;
+    }
+
+    async function refreshPushStatus() {
+      if (!pushSupported) {
+        return setPushStatus(isIOS && !isStandalone
+          ? '📱 Phone alerts: on iPhone, tap Share → <strong>Add to Home Screen</strong>, open the app from the new icon, then tap Enable Phone Alerts.'
+          : '⚠️ Phone alerts are not supported in this browser. Alerts only appear while the app is open.');
+      }
+      if (Notification.permission === 'denied') return setPushStatus('🔕 Phone alerts are blocked. Allow notifications for this site in the phone settings.');
+      const reg = swRegistration || await navigator.serviceWorker.getRegistration();
+      const sub = reg && await reg.pushManager.getSubscription();
+      setPushStatus(sub && Notification.permission === 'granted'
+        ? '✅ Phone alerts are ON for this phone (also when the app is closed).'
+        : '🔔 Phone alerts are OFF for this phone. Tap <strong>Enable Phone Alerts</strong>.');
+    }
+
+    // Subscribes this phone and saves the subscription on the server. silent=true: no messages (used after login).
+    async function subscribePush(silent = false) {
+      if (!pushSupported || !sb || !currentProfile || !currentProfile.approved) return false;
+      try {
+        const reg = swRegistration || await navigator.serviceWorker.getRegistration();
+        const { data: publicKey, error: keyErr } = await sb.rpc('get_vapid_public_key');
+        if (keyErr || !publicKey) throw new Error(keyErr ? keyErr.message : 'push key not ready');
+        if (!reg) throw new Error('app service worker not installed yet — reload the page and try again');
+        let sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          // Re-subscribe if the server key changed
+          const cur = sub.options && sub.options.applicationServerKey;
+          const want = b64UrlToUint8Array(publicKey);
+          if (cur && new Uint8Array(cur).toString() !== want.toString()) { await sub.unsubscribe(); sub = null; }
+        }
+        if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64UrlToUint8Array(publicKey) });
+        const j = sub.toJSON();
+        // If this phone was registered by another account, remove that first (only possible for own rows; otherwise insert fails quietly)
+        const { error } = await sb.from('push_subscriptions').upsert({
+          user_id: currentUser.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth,
+          user_agent: navigator.userAgent.slice(0, 200)
+        }, { onConflict: 'endpoint' });
+        if (error) throw new Error(error.message);
+        pushActive = true;
+        refreshPushStatus();
+        return true;
+      } catch (e) {
+        if (!silent) showToastMessage('Could not turn on phone alerts: ' + e.message);
+        refreshPushStatus();
+        return false;
+      }
+    }
+
+    async function unsubscribePushOnSignOut() {
+      try {
+        if (!pushSupported) return;
+        const reg = swRegistration || await navigator.serviceWorker.getRegistration();
+        const sub = reg && await reg.pushManager.getSubscription();
+        if (!sub) return;
+        if (sb) await sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint);
+        await sub.unsubscribe();
+        pushActive = false;
+      } catch (e) {}
+    }
+
     async function enableBrowserNotifications() {
-      if (!('Notification' in window)) {
-        showToastMessage('This browser does not support system notifications. The red alert banner and alarm chime will still sound.');
+      if (!pushSupported) {
+        refreshPushStatus();
+        showToastMessage(isIOS && !isStandalone
+          ? 'On iPhone: tap Share → Add to Home Screen, open the app from the new icon, then tap Enable Phone Alerts.'
+          : 'This browser does not support phone alerts. The red banner and alarm sound still work while the app is open.');
         return;
       }
       const perm = await Notification.requestPermission();
-      if (perm === 'granted') {
-        sendSystemNotification('NICU Alerts Enabled', 'You will receive alerts from the team while the app is open.');
-      } else {
-        showToastMessage('Notification permission was not granted. Please enable notifications in your phone settings.');
+      if (perm !== 'granted') {
+        refreshPushStatus();
+        return showToastMessage('Notification permission was not granted. Please allow notifications for this site in your phone settings.');
+      }
+      if (await subscribePush(false)) {
+        showToastMessage('✅ Phone alerts are ON. You will get team alerts even when the app is closed.');
       }
     }
 
@@ -1570,7 +1668,7 @@
       document.getElementById(id).classList.add('open');
       if (id === 'dailyFilesModal') renderDailyFiles();
       if (id === 'alarmsModal') renderAlarmsLog();
-      if (id === 'teamSyncModal') { renderStaffList(); renderImportBox(); }
+      if (id === 'teamSyncModal') { renderStaffList(); renderImportBox(); refreshPushStatus(); }
     }
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
