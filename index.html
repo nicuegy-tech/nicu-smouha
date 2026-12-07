@@ -1052,6 +1052,117 @@
     .f-empty .btn { margin-top: 12px; min-height: 42px; border-radius: 10px; }
     .f-count { font-size: 13px; color: var(--muted); margin: 2px 2px 8px; }
     @media (min-width: 1100px) { .fbar { margin: 0 0 6px; padding: 8px 0 2px; } }
+
+    /* ---- round 10: order forms ---- */
+    .of { background: #fff; border: 1px solid var(--border); border-radius: 16px; margin: 4px 0 16px; overflow: hidden; }
+    .of-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--border); }
+    .of-head h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .of-head p { margin: 3px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .of-sec { padding: 16px 20px 4px; }
+    .of-sec + .of-sec { border-top: 1px solid #eef2f1; }
+    .of-lbl { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+    .of-lbl-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .of-lbl-row .of-lbl { margin: 0; }
+    .of .chips { margin-bottom: 12px; }
+    .of .chip { border-radius: 999px; padding: 0 14px; font-weight: 500; color: var(--text); }
+    .of .chip:hover { border-color: var(--primary); background: var(--primary-light); }
+    .of-res { margin: 4px 20px 16px; }
+    .of-res:empty { display: none; }
+    .of-res .calc-out { margin: 0; }
+    .of-foot { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--border); }
+    .of-foot .btn { min-height: 44px; padding: 0 20px; border-radius: 10px; font-size: 15px; font-weight: 600; }
+    @media (max-width: 767px) {
+      .of { border-radius: 14px; }
+      .of-head, .of-sec { padding-left: 16px; padding-right: 16px; }
+      .of-res { margin-left: 16px; margin-right: 16px; }
+      .of-foot { padding-left: 16px; padding-right: 16px; }
+      .of-foot .btn { flex: 1; }
+    }
+    .in-group { display: flex; gap: 6px; }
+    .in-group select { flex: 0 0 112px; padding-right: 26px; }
+    .in-group input { flex: 1; min-width: 0; }
+    .of-budget { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 0 12px; }
+    .of-budget:empty { display: none; }
+    .bud { background: #f8fafb; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .bud span { font-size: 12px; color: var(--muted); }
+    .bud b { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bud i { font-style: normal; font-size: 12px; color: var(--muted); }
+    @media (max-width: 520px) { .of-budget { grid-template-columns: 1fr; } }
+    .glucose-row { grid-template-columns: minmax(0, 1fr) 120px 40px; gap: 10px; align-items: end; background: transparent; border: 0; padding: 0; margin: 0; }
+    .glucose-row .fld { margin-bottom: 12px; }
+    .icon-x { width: 40px; height: 44px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .icon-x:hover { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .of-res .metric-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .of-res .metric { background: var(--primary-light); border: 0; border-radius: 12px; padding: 12px 14px; }
+    .of-res .metric-lbl { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .of-res .metric-val { font-size: 18px; white-space: nowrap; font-weight: 700; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+    .of-res .metric { display: flex; flex-direction: column; gap: 2px; }
+    .of-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 14px; line-height: 1.45; }
+    .of-how { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .of-how summary { cursor: pointer; font-weight: 600; color: var(--text); min-height: 32px; display: flex; align-items: center; }
+    .of-how p { margin: 6px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+    .of-list { margin-top: 8px; }
+
+    /* nurse: view only */
+    .ro-note { display: none; }
+    body.ro .ro-note { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; padding: 10px 14px; border-radius: 12px; background: #f1f5f9; color: #334155; font-size: 14px; }
+    body.ro .cta-add, body.ro .hdr-act, body.ro #pane-feeding .of, body.ro #pane-tpn .of, body.ro .med-form,
+    body.ro [onclick^="archivePatient"], body.ro [onclick^="updatePatientWeight"], body.ro [onclick^="restorePatient"],
+    body.ro [onclick^="openHandoverSheet"], body.ro [onclick^="toggleVerifyMed"], body.ro [onclick^="stopMed"],
+    body.ro [onclick^="startEditMed"], body.ro [onclick^="openMedForm"], body.ro [onclick^="openEditPatientModal"],
+    body.ro [onclick^="addPatientAndOpen"], body.ro [onclick="switchTab('patients')"] { display: none !important; }
+
+    /* ---- round 10: polish ---- */
+    :root { --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05); }
+    .group, .of, .calc-card, .calc-nav, .hs-item, .stat, .card, .med, .act-list, .ho-list, .rep-kpi, .rep-wrap, .search { box-shadow: var(--shadow-sm); }
+    .home-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 16px; }
+    .hs-item { flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .hs-item:hover { border-color: #b9cfcc; }
+    .hs-ic { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--primary-light); color: var(--primary); }
+    .hs-txt { display: flex; flex-direction: column; min-width: 0; }
+    .hs-item.warn { background: #fffbeb; border-color: #fcd34d; } .hs-item.warn .hs-ic { background: #fef3c7; color: #b45309; }
+    .hs-item.crit { background: #fef2f2; border-color: #fecaca; } .hs-item.crit .hs-ic { background: #fee2e2; color: #b91c1c; }
+    @media (max-width: 640px) {
+      .home-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .hs-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+      .hs-ic { width: 32px; height: 32px; border-radius: 10px; } .hs-ic svg { width: 17px; height: 17px; }
+      .hs-num { font-size: 22px; } .hs-lbl { font-size: 12px; line-height: 1.3; }
+    }
+    .group { border-radius: 14px; }
+    .brow { min-height: 68px; padding: 12px 16px; gap: 12px; }
+    .brow .av { width: 42px; height: 42px; border-radius: 12px; font-size: 15px; }
+    .av-ok { background: var(--primary-light); color: var(--primary); }
+    .av-warn { background: #fef3c7; color: #b45309; }
+    .av-crit { background: #fee2e2; color: #b91c1c; }
+    .av-off { background: #f1f5f9; color: #64748b; }
+    .mrn { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; white-space: nowrap; }
+    .card .stat, .of .stat { box-shadow: none; }
+    .mchips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; align-items: center; }
+    .mchip { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 500; white-space: nowrap; }
+    .mdx { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+    #babyHead { box-shadow: 0 1px 0 var(--border); }
+    .bh-top { padding-top: 4px; }
+    .bh-top .av { width: 44px; height: 44px; border-radius: 12px; font-size: 16px; }
+    .bh-txt strong { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+    #bhMeta { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+    .med { border-radius: 14px; padding: 14px 16px; gap: 12px; }
+    .med.pending { border-color: #fcd34d; box-shadow: inset 3px 0 0 #f59e0b, var(--shadow-sm); }
+    .med .row-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 16px; }
+    .row-who { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .med-dose { display: flex; flex-direction: column; align-items: flex-end; font-size: 18px; color: var(--primary-dark); }
+    .med-dose small { font-size: 11px; font-weight: 500; color: var(--muted); }
+    .spill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .spill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .spill.ok { background: #ecfdf5; color: #047857; } .spill.warn { background: #fffbeb; color: #b45309; } .spill.off { background: #f1f5f9; color: #64748b; }
+    .med-actions { padding-top: 12px; border-top: 1px solid #eef2f1; }
+    .med-actions .btn { min-height: 38px; padding: 0 14px; border-radius: 10px; font-size: 14px; }
+    .stat { border-radius: 14px; padding: 14px 16px; }
+    .stat-lbl { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .stat-val { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+    .stat-note { font-size: 12px; color: #94a3b8; }
+    #dashContent .card { border-radius: 16px; padding: 18px 20px; }
+    #dashContent .card-title { font-size: 16px; font-weight: 700; }
+    .sec { letter-spacing: .05em; }
   </style>
 </head>
 <body>
@@ -1100,8 +1211,7 @@
         <label for="invPosition" style="margin-top:10px;">Position *</label>
         <select id="invPosition">
           <option value="">Choose…</option>
-          <option>Consultant</option><option>Lecturer / Specialist</option><option>Assistant lecturer</option>
-          <option>Resident</option><option>Intern</option><option>Clinical pharmacist</option><option>Nurse</option><option>Other</option>
+          <option>Doctor</option><option>Clinical pharmacist</option><option>Nurse</option>
         </select>
         <label style="margin-top:10px;">Gender *</label>
         <div class="seg" id="invGender" role="radiogroup">
@@ -1276,51 +1386,31 @@
 
     <!-- TAB 1: PATIENTS & FILE NUMBER -->
     <div class="tab-pane" id="pane-patients">
-      <div class="card">
-        <div class="card-title">
-          <span>New baby</span>
-        </div>
-        <div class="grid-4">
-          <div>
-            <label>Baby name *</label>
-            <input type="text" id="ptName" placeholder="e.g. Baby of Sara" />
+      <section class="of">
+        <div class="of-head"><div><h2>Add baby</h2><p>Fields with * are required. Everything can be edited later from the Info tab.</p></div></div>
+        <div class="of-sec">
+          <div class="of-lbl">Baby</div>
+          <div class="fld"><label for="ptName">Name *</label><input type="text" id="ptName" placeholder="e.g. Baby of Sara" /></div>
+          <div class="fld-row">
+            <div class="fld"><label for="ptFile">File number (MRN) *</label><input type="text" id="ptFile" placeholder="e.g. MRN-2026-104" /></div>
+            <div class="fld"><label for="ptWeight">Weight (kg) *</label><input type="number" step="0.001" inputmode="decimal" id="ptWeight" placeholder="e.g. 1.450" /></div>
           </div>
-          <div>
-            <label>File number (MRN) *</label>
-            <input type="text" id="ptFile" placeholder="e.g. MRN-2026-104" />
+          <div class="fld-row">
+            <div class="fld"><label for="ptGa">Gestational age</label><input type="text" id="ptGa" placeholder="e.g. 31+2" /></div>
+            <div class="fld"><label for="ptDob">Date of birth</label><input type="date" id="ptDob" /></div>
           </div>
-          <div>
-            <label>Weight (kg) *</label>
-            <input type="number" step="0.001" id="ptWeight" placeholder="e.g. 1.450" />
-          </div>
-          <div>
-            <label>Gestational Age (weeks)</label>
-            <input type="text" id="ptGa" placeholder="e.g. 31+2" />
+          <div class="fld-row">
+            <div class="fld"><label for="ptAdmDate">Admission date</label><input type="date" id="ptAdmDate" /></div>
+            <div></div>
           </div>
         </div>
-        <div class="grid-4" style="margin-top:10px;">
-          <div>
-            <label>Date of birth</label>
-            <input type="date" id="ptDob" />
-          </div>
-          <div>
-            <label>Diagnosis</label>
-            <input type="text" id="ptDiagnosis" placeholder="e.g. RDS, Prematurity, Late-onset sepsis" />
-          </div>
-          <div>
-            <label>Maternal Data (Age, Gravida/Para, Risk Factors)</label>
-            <input type="text" id="ptMaternal" placeholder="e.g. 28y G2P1, PROM 18h, GDM on insulin" />
-          </div>
-          <div>
-            <label>Admission Date</label>
-            <input type="date" id="ptAdmDate" />
-          </div>
+        <div class="of-sec">
+          <div class="of-lbl">Clinical</div>
+          <div class="fld"><label for="ptDiagnosis">Diagnosis</label><input type="text" id="ptDiagnosis" placeholder="e.g. RDS, prematurity" /></div>
+          <div class="fld"><label for="ptMaternal">Maternal history</label><input type="text" id="ptMaternal" placeholder="e.g. 28y G2P1, PROM 18h" /></div>
         </div>
-        <p class="hint">* required. You can edit everything later from the baby's Info tab.</p>
-        <div class="cta-bar">
-          <button class="btn btn-primary btn-cta" type="button" onclick="addPatientAndOpen()">Save baby</button>
-        </div>
-      </div>
+        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="switchTab('home')">Cancel</button><button class="btn btn-primary" type="button" onclick="addPatientAndOpen()">Save baby</button></div>
+      </section>
 
       <div class="card" hidden>
         <div class="card-title">
@@ -1336,80 +1426,39 @@
 
     <!-- TAB 2: MEDICATIONS & DOSES -->
     <div class="tab-pane" id="pane-meds">
-      <div class="card med-form" id="medEntryCard">
-        <div class="card-title">
-          <span id="medFormTitle">💊 Add / Update Medication Order</span>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:0.78rem;color:var(--muted);">Sends alarm & notification to connected mobiles</span>
-            <button class="btn btn-sm btn-secondary" type="button" id="cancelEditMedBtn" style="display:none;" onclick="cancelEditMed()">✕ Cancel Edit</button>
-            <button class="btn btn-sm btn-secondary" type="button" onclick="closeMedForm()">Cancel</button>
+      <section class="of med-form" id="medEntryCard">
+        <div class="of-head">
+          <div><h2 id="medFormTitle">New medication order</h2><p>Saving alerts every phone in the unit.</p></div>
+          <button class="btn btn-secondary btn-sm" type="button" id="cancelEditMedBtn" style="display:none;" onclick="cancelEditMed()">Cancel edit</button>
+        </div>
+        <div class="of-sec">
+          <div class="of-lbl">Quick pick</div>
+          <div class="chips">
+            <button class="chip" type="button" onclick="fillMedPreset('Unasyn', 75, 'mg/kg', 'IV', 'q12h')">Unasyn</button>
+            <button class="chip" type="button" onclick="fillMedPreset('Meropenem', 20, 'mg/kg', 'IV', 'q8h')">Meropenem</button>
+            <button class="chip" type="button" onclick="fillMedPreset('Ampicillin', 50, 'mg/kg', 'IV', 'q12h')">Ampicillin</button>
+            <button class="chip" type="button" onclick="fillMedPreset('Gentamicin', 4, 'mg/kg', 'IV', 'q24h')">Gentamicin</button>
+            <button class="chip" type="button" onclick="fillMedPreset('Caffeine Citrate', 5, 'mg/kg', 'IV/PO', 'q24h')">Caffeine citrate</button>
+            <button class="chip" type="button" onclick="fillMedPreset('Vancomycin', 15, 'mg/kg', 'IV', 'q12h')">Vancomycin</button>
+            <button class="chip" type="button" onclick="fillMedPreset('Furosemide', 1, 'mg/kg', 'IV', 'q12h')">Furosemide</button>
           </div>
         </div>
-
-        <label>Quick Formulary Presets</label>
-        <div class="chips">
-          <button class="chip" type="button" onclick="fillMedPreset('Unasyn', 75, 'mg/kg', 'IV', 'q12h')">Unasyn q12h (2 labels)</button>
-          <button class="chip" type="button" onclick="fillMedPreset('Meropenem', 20, 'mg/kg', 'IV', 'q8h')">Meropenem q8h (3 labels)</button>
-          <button class="chip" type="button" onclick="fillMedPreset('Ampicillin', 50, 'mg/kg', 'IV', 'q12h')">Ampicillin 50 mg/kg IV q12h</button>
-          <button class="chip" type="button" onclick="fillMedPreset('Gentamicin', 4, 'mg/kg', 'IV', 'q24h')">Gentamicin 4 mg/kg IV q24h</button>
-          <button class="chip" type="button" onclick="fillMedPreset('Caffeine Citrate', 5, 'mg/kg', 'IV/PO', 'q24h')">Caffeine Citrate 5 mg/kg q24h</button>
-          <button class="chip" type="button" onclick="fillMedPreset('Vancomycin', 15, 'mg/kg', 'IV', 'q12h')">Vancomycin 15 mg/kg IV q12h</button>
-          <button class="chip" type="button" onclick="fillMedPreset('Furosemide', 1, 'mg/kg', 'IV', 'q12h')">Furosemide 1 mg/kg IV q12h</button>
+        <div class="of-sec">
+          <div class="of-lbl">Order</div>
+          <div class="fld"><label for="medName">Medication *</label><input type="text" id="medName" placeholder="e.g. Meropenem" oninput="updateMedCalcPreview()" /></div>
+          <div class="fld-row">
+            <div class="fld"><label for="medDoseKg">Dose per kg *</label><input type="number" step="0.01" inputmode="decimal" id="medDoseKg" placeholder="e.g. 50" oninput="updateMedCalcPreview()" /></div>
+            <div class="fld"><label for="medUnit">Unit</label><select id="medUnit" onchange="updateMedCalcPreview()"><option value="mg/kg">mg/kg</option><option value="mcg/kg">mcg/kg</option><option value="units/kg">units/kg</option><option value="mEq/kg">mEq/kg</option></select></div>
+          </div>
+          <div class="fld-row">
+            <div class="fld"><label for="medRoute">Route</label><select id="medRoute"><option value="IV">IV</option><option value="PO">PO</option><option value="IM">IM</option><option value="ETT">ETT</option></select></div>
+            <div class="fld"><label for="medFreq">Frequency</label><select id="medFreq" onchange="updateMedCalcPreview()"><option value="q24h">q24h</option><option value="q12h" selected>q12h</option><option value="q8h">q8h</option><option value="q6h">q6h</option><option value="STAT">STAT</option><option value="Continuous">Continuous</option></select></div>
+          </div>
+          <div class="fld" style="margin-bottom:0;"><label for="medNotes">Dilution and notes</label><input type="text" id="medNotes" placeholder="e.g. Infuse over 30 min, 12 mL/day" oninput="recalcTpn()" /></div>
         </div>
-
-        <div class="grid-4">
-          <div>
-            <label>Medication Name *</label>
-            <input type="text" id="medName" placeholder="e.g. Unasyn or Meropenem" oninput="updateMedCalcPreview()" />
-          </div>
-          <div>
-            <label>Dose per kg *</label>
-            <input type="number" step="0.01" id="medDoseKg" placeholder="e.g. 50" oninput="updateMedCalcPreview()" />
-          </div>
-          <div>
-            <label>Unit</label>
-            <select id="medUnit" onchange="updateMedCalcPreview()">
-              <option value="mg/kg">mg/kg</option>
-              <option value="mcg/kg">mcg/kg</option>
-              <option value="units/kg">units/kg</option>
-              <option value="mEq/kg">mEq/kg</option>
-            </select>
-          </div>
-          <div>
-            <label>Route & Frequency</label>
-            <div style="display:flex;gap:6px;">
-              <select id="medRoute">
-                <option value="IV">IV</option>
-                <option value="PO">PO</option>
-                <option value="IM">IM</option>
-                <option value="ETT">ETT</option>
-              </select>
-              <select id="medFreq" onchange="updateMedCalcPreview()">
-                <option value="q24h">q24h (1 label)</option>
-                <option value="q12h" selected>q12h (2 labels)</option>
-                <option value="q8h">q8h (3 labels)</option>
-                <option value="q6h">q6h (4 labels)</option>
-                <option value="STAT">STAT (1 label)</option>
-                <option value="Continuous">Cont. (1 label)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:10px;align-items:end;">
-          <div>
-            <label>Dilution / Notes & Daily Med Volume (mL/day)</label>
-            <input type="text" id="medNotes" placeholder="e.g. Infuse over 30 min, 12 mL/day med volume" oninput="recalcTpn()" />
-          </div>
-          <div>
-            <button class="btn btn-primary btn-cta sticky-cta" type="button" id="saveMedSubmitBtn" style="width:100%;" onclick="saveMedFromForm()">🚨 Save Order & Alert All Mobiles</button>
-          </div>
-        </div>
-
-        <div class="calc-box" id="medCalcPreview">
-          <strong>Calculated Single Dose:</strong> Enter dose/kg above to calculate exact patient dose.
-        </div>
-      </div>
+        <div class="of-res" id="medCalcPreview"></div>
+        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeMedForm()">Cancel</button><button class="btn btn-primary" type="button" id="saveMedSubmitBtn" onclick="saveMedFromForm()">Save and alert team</button></div>
+      </section>
 
       <div class="med-list">
         <div id="medListContainer"></div>
@@ -1421,150 +1470,83 @@
 
     <!-- TAB 3: FEEDING -->
     <div class="tab-pane" id="pane-feeding">
-      <div class="card">
-        <div class="card-title">
-          <span>🍼 Enteral Feeding Order</span>
-          <span style="font-size:0.78rem;color:var(--muted);">Sends alarm & notification to connected mobiles</span>
+      <p class="ro-note">View only. Nurses can see orders but can't change them.</p>
+      <section class="of">
+        <div class="of-head"><div><h2>Feeding order</h2><p>Saving alerts every phone in the unit.</p></div></div>
+        <div class="of-sec">
+          <div class="fld"><label for="feedType">Feed</label><select id="feedType" onchange="recalcFeeding()">
+            <option value="EBM (Expressed Breast Milk)">Breast milk (EBM)</option>
+            <option value="Preterm Formula (24 kcal/oz)">Preterm formula (24 kcal/oz)</option>
+            <option value="Standard Formula (20 kcal/oz)">Standard formula (20 kcal/oz)</option>
+            <option value="Fortified EBM (HMF)">Fortified breast milk (HMF)</option>
+            <option value="NPO (Nil Per Os)">NPO</option>
+          </select></div>
+          <div class="fld-row">
+            <div class="fld"><label for="feedVol">Volume per feed (mL)</label><input type="number" step="0.5" inputmode="decimal" id="feedVol" value="15" oninput="recalcFeeding()" /></div>
+            <div class="fld"><label for="feedFreq">Frequency</label><select id="feedFreq" onchange="recalcFeeding()">
+              <option value="12">q2h · 12 feeds</option><option value="8" selected>q3h · 8 feeds</option><option value="6">q4h · 6 feeds</option><option value="24">q1h · 24 feeds</option><option value="1">Continuous</option>
+            </select></div>
+          </div>
+          <div class="fld-row">
+            <div class="fld"><label for="feedRoute">Route</label><select id="feedRoute"><option value="OG / NG Tube">OG / NG tube</option><option value="Oral / Bottle">Oral / bottle</option><option value="Breastfeeding">Breastfeeding</option><option value="None (NPO)">None (NPO)</option></select></div>
+            <div></div>
+          </div>
+          <div class="fld" style="margin-bottom:0;"><label for="feedNotes">Tolerance notes</label><input type="text" id="feedNotes" placeholder="e.g. Tolerating well, no residuals" /></div>
         </div>
+        <div class="of-res" id="feedCalcPreview"></div>
+        <div class="of-foot"><button class="btn btn-primary" type="button" onclick="saveFeedingOrder()">Save and alert team</button></div>
+      </section>
 
-        <div class="grid-4">
-          <div>
-            <label>Feed Type</label>
-            <select id="feedType" onchange="recalcFeeding()">
-              <option value="EBM (Expressed Breast Milk)">EBM (Breast Milk)</option>
-              <option value="Preterm Formula (24 kcal/oz)">Preterm Formula (24 kcal/oz)</option>
-              <option value="Standard Formula (20 kcal/oz)">Standard Formula (20 kcal/oz)</option>
-              <option value="Fortified EBM (HMF)">Fortified EBM (HMF)</option>
-              <option value="NPO (Nil Per Os)">NPO (Nil Per Os)</option>
-            </select>
-          </div>
-          <div>
-            <label>Volume per Feed (mL)</label>
-            <input type="number" step="0.5" id="feedVol" value="15" oninput="recalcFeeding()" />
-          </div>
-          <div>
-            <label>Frequency</label>
-            <select id="feedFreq" onchange="recalcFeeding()">
-              <option value="12">q2h (12 feeds/day)</option>
-              <option value="8" selected>q3h (8 feeds/day)</option>
-              <option value="6">q4h (6 feeds/day)</option>
-              <option value="24">q1h (24 feeds/day)</option>
-              <option value="1">Continuous (mL/hr × 24h)</option>
-            </select>
-          </div>
-          <div>
-            <label>Route</label>
-            <select id="feedRoute">
-              <option value="OG / NG Tube">OG / NG Tube</option>
-              <option value="Oral / Bottle">Oral / Bottle</option>
-              <option value="Breastfeeding">Direct Breastfeeding</option>
-              <option value="None (NPO)">None (NPO)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:10px;align-items:end;">
-          <div>
-            <label>Tolerance / Gastric Residual Notes</label>
-            <input type="text" id="feedNotes" placeholder="e.g. Tolerating well, soft abdomen, no residuals" />
-          </div>
-          <div>
-            <button class="btn btn-primary btn-cta sticky-cta" type="button" style="width:100%;" onclick="saveFeedingOrder()">🚨 Save Feeding Order & Alert All Mobiles</button>
-          </div>
-        </div>
-
-        <div class="calc-box" id="feedCalcPreview"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📋 Feeding Log</span></div>
+      <section class="of-list">
+        <h2 class="sec">Feeding log</h2>
         <div id="feedHistoryContainer"></div>
-      </div>
+      </section>
     </div>
 
     <!-- TAB 4: TPN & FLUIDS -->
     <div class="tab-pane" id="pane-tpn">
-      <div class="card">
-        <div class="card-title">
-          <span>💧 TPN & Dextrose Combination Calculator</span>
-          <span style="font-size:0.78rem;color:var(--muted);">Stepwise Subtraction: Total Fluid − Feed − Meds → TPN Vol → Additives → Glucose</span>
+      <p class="ro-note">View only. Nurses can see orders but can't change them.</p>
+      <section class="of">
+        <div class="of-head"><div><h2>TPN order</h2><p>Total fluids − feeds − meds = TPN. Additives come out of it, the rest is glucose.</p></div></div>
+        <div class="of-sec">
+          <div class="of-lbl">Fluids</div>
+          <div class="fld"><label for="tpnLine">Line *</label><select id="tpnLine" onchange="recalcTpn()"><option value="Central Line">Central (UVC / PICC / CVC)</option><option value="Peripheral Line">Peripheral (max 12.5% dextrose)</option></select></div>
+          <div class="fld-row">
+            <div class="fld"><label for="tpnFluidGoal">Total fluids (mL/kg/day)</label><input type="number" step="1" inputmode="decimal" id="tpnFluidGoal" value="120" oninput="recalcTpn()" /></div>
+            <div class="fld"><label for="tpnMedVolOverride">Meds volume (mL/day)</label><input type="number" step="0.5" inputmode="decimal" id="tpnMedVolOverride" placeholder="Auto from med notes" oninput="recalcTpn()" /></div>
+          </div>
+          <div class="of-budget" id="tpnFluidBudgetSummary"></div>
         </div>
-
-        <div class="grid-3">
-          <div>
-            <label>Vascular Access Line *</label>
-            <select id="tpnLine" onchange="recalcTpn()">
-              <option value="Central Line">Central Line (UVC / PICC / CVC)</option>
-              <option value="Peripheral Line">Peripheral Line (PIV - Max 12.5% Dextrose)</option>
-            </select>
+        <div class="of-sec">
+          <div class="of-lbl">Additives (mL/day)</div>
+          <div class="fld-row">
+            <div class="fld"><label for="tpnAaMl">Amino acids</label><input type="number" step="0.1" min="0" inputmode="decimal" id="tpnAaMl" value="15" oninput="recalcTpn()" /></div>
+            <div class="fld"><label for="tpnNaMl">Sodium</label><div class="in-group"><select id="tpnNaType" onchange="recalcTpn()" aria-label="Sodium type"><option value="Na3%" selected>Na 3%</option><option value="NS">NS</option></select><input type="number" step="0.1" min="0" inputmode="decimal" id="tpnNaMl" value="2" oninput="recalcTpn()" /></div></div>
           </div>
-          <div>
-            <label>Total Fluid Goal (mL/kg/day)</label>
-            <input type="number" step="1" id="tpnFluidGoal" value="120" oninput="recalcTpn()" />
+          <div class="fld-row">
+            <div class="fld"><label for="tpnKMl">Potassium (KCl)</label><input type="number" step="0.1" min="0" inputmode="decimal" id="tpnKMl" value="1.5" oninput="recalcTpn()" /></div>
+            <div class="fld"><label for="tpnCaMl">Calcium</label><input type="number" step="0.1" min="0" inputmode="decimal" id="tpnCaMl" value="3" oninput="recalcTpn()" /></div>
           </div>
-          <div>
-            <label>Amino Acids Volume (mL)</label>
-            <input type="number" step="0.1" min="0" id="tpnAaMl" value="15" oninput="recalcTpn()" />
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:10px;">
-          <div>
-            <label>Daily Meds Volume (mL/day) — Auto-from med notes or manual override</label>
-            <input type="number" step="0.5" id="tpnMedVolOverride" placeholder="Auto from med notes (mL/day)" oninput="recalcTpn()" />
-          </div>
-          <div style="display:flex;align-items:end;">
-            <div id="tpnFluidBudgetSummary" style="width:100%;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:8px 11px;font-size:0.8rem;font-weight:700;color:var(--text);"></div>
+          <div class="fld-row">
+            <div class="fld" style="margin-bottom:0;"><label for="tpnPhMl">Phosphate</label><input type="number" step="0.1" min="0" inputmode="decimal" id="tpnPhMl" value="1.5" oninput="recalcTpn()" /></div>
+            <div></div>
           </div>
         </div>
-
-        <div class="grid-4" style="margin-top:10px;">
-          <div>
-            <label>Sodium Type &amp; Volume (mL)</label>
-            <div style="display:flex;gap:6px;">
-              <select id="tpnNaType" onchange="recalcTpn()" style="max-width:95px;">
-                <option value="Na3%" selected>Na 3%</option>
-                <option value="NS">NS</option>
-              </select>
-              <input type="number" step="0.1" min="0" id="tpnNaMl" value="2" placeholder="mL" oninput="recalcTpn()" />
-            </div>
-          </div>
-          <div>
-            <label>Potassium (K) Volume (mL)</label>
-            <input type="number" step="0.1" min="0" id="tpnKMl" value="1.5" oninput="recalcTpn()" />
-          </div>
-          <div>
-            <label>Calcium (Ca) Volume (mL)</label>
-            <input type="number" step="0.1" min="0" id="tpnCaMl" value="3" oninput="recalcTpn()" />
-          </div>
-          <div>
-            <label>Phosphate (Ph) Volume (mL)</label>
-            <input type="number" step="0.1" min="0" id="tpnPhMl" value="1.5" oninput="recalcTpn()" />
-          </div>
-        </div>
-
-        <!-- Multiple Glucose Rows -->
-        <div style="margin-top:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-            <label style="margin:0;color:var(--text);">🧪 Glucose / Base Fluid Components (Row 1 auto-receives remaining TPN volume after AA, Ca, K, Ph, Na3%/NS)</label>
-            <button class="btn btn-sm btn-secondary" type="button" onclick="addGlucoseRow()">➕ Add Glucose Row</button>
-          </div>
+        <div class="of-sec">
+          <div class="of-lbl-row"><div class="of-lbl">Glucose</div><button class="link-btn" type="button" onclick="addGlucoseRow()">+ Add fluid</button></div>
           <div id="glucoseRowsContainer"></div>
         </div>
-
-        <div class="calc-box">
+        <div class="of-res">
           <div class="metric-grid" id="tpnMetricsGrid"></div>
           <div id="tpnSafetyAlert"></div>
         </div>
+        <div class="of-foot"><button class="btn btn-primary" type="button" onclick="saveTpnOrder()">Save and alert team</button></div>
+      </section>
 
-        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-primary btn-cta sticky-cta" type="button" onclick="saveTpnOrder()">🚨 Save TPN Order & Alert All Mobiles</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📜 Saved TPN History</span></div>
+      <section class="of-list">
+        <h2 class="sec">TPN history</h2>
         <div id="tpnHistoryContainer"></div>
-      </div>
+      </section>
     </div>
   </div>
 
@@ -2247,14 +2229,14 @@
       if (!pushSupported) {
         return setPushStatus(isIOS && !isStandalone
           ? '📱 Phone alerts: on iPhone, tap Share → <strong>Add to Home Screen</strong>, open the app from the new icon, then tap Turn on alerts.'
-          : '⚠️ Phone alerts are not supported in this browser. Alerts only appear while the app is open.');
+          : 'Phone alerts are not supported in this browser. Alerts only appear while the app is open.');
       }
-      if (Notification.permission === 'denied') return setPushStatus('🔕 Phone alerts are blocked. Allow notifications for this site in the phone settings.');
+      if (Notification.permission === 'denied') return setPushStatus('Phone alerts are blocked. Allow notifications for this site in the phone settings.');
       const reg = swRegistration || await navigator.serviceWorker.getRegistration();
       const sub = reg && await reg.pushManager.getSubscription();
       setPushStatus(sub && Notification.permission === 'granted'
-        ? '✅ Phone alerts are ON for this phone (also when the app is closed).'
-        : '🔔 Phone alerts are OFF for this phone. Tap <strong>Turn on alerts</strong>.');
+        ? 'Phone alerts are ON for this phone (also when the app is closed).'
+        : 'Phone alerts are OFF for this phone. Tap <strong>Turn on alerts</strong>.');
     }
 
     // Subscribes this phone and saves the subscription on the server. silent=true: no messages (used after login).
@@ -2491,10 +2473,12 @@
     function onHomeSearch(v) { fbInput('home', v); }
     function babyRow(p, tag) {
       const dol = calcDolLabel(p.dob).replace(/[()]/g, '').replace('DOL', 'Day').trim();
-      const meta = [`${p.weight} kg`, dol, p.status !== 'active' ? (p.status === 'died' ? 'Died' : 'Discharged') + (p.archiveDate ? ' ' + p.archiveDate : '') : ''].filter(Boolean).join(' · ');
-      return `<button class="row" type="button" onclick="goPatient('${esc(p.id)}','${p.status === 'active' ? 'meds' : 'info'}')">
-        <span class="av">${esc(initialsOf(p.name))}</span>
-        <span class="row-txt"><span class="row-main">${esc(p.name)}</span><span class="row-sub">#${esc(p.fileNumber)} · ${esc(meta)}</span></span>
+      const out = p.status !== 'active' ? (p.status === 'died' ? 'Died' : 'Discharged') + (p.archiveDate ? ' ' + p.archiveDate : '') : '';
+      const chips = [`${p.weight} kg`, p.ga && p.ga !== 'N/A' ? `GA ${p.ga}` : '', dol].filter(Boolean).map(x => `<span class="mchip">${esc(x)}</span>`).join('');
+      const tone = tag ? (tag.includes('crit') ? 'crit' : 'warn') : (p.status === 'active' ? 'ok' : 'off');
+      return `<button class="row brow" type="button" onclick="goPatient('${esc(p.id)}','${p.status === 'active' ? 'meds' : 'info'}')">
+        <span class="av av-${tone}">${esc(initialsOf(p.name))}</span>
+        <span class="row-txt"><span class="row-main">${esc(p.name)} <span class="mrn">#${esc(p.fileNumber)}</span></span><span class="mchips">${chips}${p.diagnosis ? `<span class="mdx">${esc(p.diagnosis)}</span>` : ''}${out ? `<span class="mchip">${esc(out)}</span>` : ''}</span></span>
         ${tag || ''}<span class="chev" aria-hidden="true">›</span></button>`;
     }
     function renderHome() {
@@ -2507,8 +2491,9 @@
       const head = `
         <div class="page-hdr"><h1>Babies</h1><span class="sub">${esc(today)}</span></div>
         <div class="home-sum">
-          <div class="hs-item"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Baby' : 'Babies'} in the unit</span></div>
-          <div class="hs-item ${todo ? 'warn' : ''}"><span class="hs-num">${todo}</span><span class="hs-lbl">Need${todo === 1 ? 's' : ''} you now</span></div>
+          <button type="button" class="hs-item" onclick="fbSet('home','all')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="hs-txt"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Baby' : 'Babies'} in the unit</span></span></button>
+          <button type="button" class="hs-item ${pend.length ? 'warn' : ''}" onclick="fbSet('home','needs')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg></span><span class="hs-txt"><span class="hs-num">${pend.length}</span><span class="hs-lbl">Order${pend.length === 1 ? '' : 's'} to accept</span></span></button>
+          <button type="button" class="hs-item ${alarmsOpen.length ? 'crit' : ''}" onclick="switchTab('alerts')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><span class="hs-txt"><span class="hs-num">${alarmsOpen.length}</span><span class="hs-lbl">Open alarm${alarmsOpen.length === 1 ? '' : 's'}</span></span></button>
         </div>`;
       if (!fbShell('homeContent', 'home', head, 'Search name, MRN or diagnosis')) return;
       const box = document.getElementById('homeContent');
@@ -2555,7 +2540,7 @@
       if (!p) return;
       document.getElementById('bhAv').textContent = initialsOf(p.name);
       document.getElementById('bhName').textContent = p.name;
-      document.getElementById('bhMeta').textContent = babyMeta(p);
+      document.getElementById('bhMeta').innerHTML = babyMeta(p).split(' · ').map(x => `<span class="mchip">${esc(x)}</span>`).join('');
       document.getElementById('bhStatus').innerHTML = p.status === 'active' ? ''
         : `<span class="tag">${p.status === 'died' ? 'Died' : 'Discharged'}</span>`;
     }
@@ -2581,10 +2566,10 @@
         <h2 class="sec">Weight</h2>
         <div class="group"><div class="row static"><span class="row-txt"><span class="row-main">${esc(p.weight)} kg</span><span class="row-sub">Used for every dose and the TPN</span></span>
           ${active ? `<button class="btn btn-secondary" type="button" onclick="updatePatientWeight('${esc(p.id)}')">Update</button>` : ''}</div></div>
-        <p class="hint">Changing the weight recalculates every dose and the TPN.</p>
+        ${canWrite() ? '<p class="hint">Changing the weight recalculates every dose and the TPN.</p>' : ''}
         <div class="sec-row"><h2 class="sec">Handover</h2><button class="link-btn" type="button" onclick="openHandoverSheet('${esc(p.id)}')">Add note</button></div>
         ${babyHandoverHtml(p.id)}
-        ${active ? `
+        ${!canWrite() ? '' : active ? `
           <h2 class="sec">Leaving the unit</h2>
           <div class="two-btn">
             <button class="btn btn-secondary btn-lg" type="button" onclick="archivePatient('${esc(p.id)}','discharged')">Discharged</button>
@@ -2618,20 +2603,20 @@
       const stopped = m.status === 'stopped';
       const pending = !stopped && !m.acceptedByDoctor;
       const canAct = p.status === 'active' && !stopped;
-      const sub = `${esc(m.doseKg)} ${esc(m.unit)} · ${esc(m.route)} · ${esc(m.freq)} · by ${esc(m.by)} ${esc(m.time)}`
-        + (stopped ? '' : (m.acceptedByDoctor ? ` · accepted${m.acceptedByDoctorName && m.acceptedByDoctorName !== 'Doctor' ? ' by Dr. ' + esc(m.acceptedByDoctorName) : ''}` : ''));
+      const sub = `${esc(m.doseKg)} ${esc(m.unit)} · ${esc(m.route)} · ${esc(m.freq)}`;
+      const who = [m.by ? `Ordered by ${esc(m.by)}${m.time ? ' · ' + esc(m.time) : ''}` : '', !stopped && m.acceptedByDoctor && m.acceptedByDoctorName && m.acceptedByDoctorName !== 'Doctor' ? `Accepted by Dr. ${esc(m.acceptedByDoctorName)}` : ''].filter(Boolean).join(' · ');
+      const pill = stopped ? '<span class="spill off">Stopped</span>' : pending ? '<span class="spill warn">Waiting for doctor</span>' : '<span class="spill ok">Accepted</span>';
       const actions = canAct ? `<div class="med-actions">
           <button class="btn btn-secondary" type="button" onclick="startEditMed('${m.id}')">Edit</button>
           <button class="btn btn-secondary" type="button" onclick="openMedLabelModal('${m.id}')">Labels (${lbl})</button>
           <button class="btn btn-outline-danger" type="button" onclick="stopMed('${m.id}')">Stop</button>
           ${isDoctor() ? (pending
-            ? `<button class="btn btn-primary grow" type="button" onclick="toggleVerifyMed('${m.id}')">✔ Doctor Accept</button>`
+            ? `<button class="btn btn-primary grow" type="button" onclick="toggleVerifyMed('${m.id}')">Accept order</button>`
             : `<button class="btn btn-secondary" type="button" onclick="toggleVerifyMed('${m.id}')">Unaccept</button>`) : ''}
         </div>` : '';
       return `<div class="med ${pending ? 'pending' : ''} ${stopped ? 'stopped' : ''}">
-        <div class="med-top"><div class="row-txt"><span class="row-main">${esc(m.name)}</span><span class="row-sub">${sub}</span>${m.notes ? `<span class="row-sub">Note: ${esc(m.notes)}</span>` : ''}</div>
-          <span class="med-dose">${esc(m.totalDose)}</span>${stopped ? '<span class="tag">Stopped</span>' : ''}</div>
-        ${pending ? '<span class="tag warn" style="align-self:flex-start;">⏳ Pending Doctor Acceptance</span>' : ''}
+        <div class="med-top"><div class="row-txt"><span class="row-main">${esc(m.name)} ${pill}</span><span class="row-sub">${sub}</span>${m.notes ? `<span class="row-sub">${esc(m.notes)}</span>` : ''}${who ? `<span class="row-who">${who}</span>` : ''}</div>
+          ${m.totalDose ? `<span class="med-dose">${esc(m.totalDose)}<small>per dose</small></span>` : ''}</div>
         ${actions}
       </div>`;
     }
@@ -2656,9 +2641,11 @@
     }
 
     // --- NAMES & MENU HEAD ---
-    const ROLE_LABEL = { doctor: 'Doctor', pharmacist: 'Clinical pharmacist', admin: 'Clinical pharmacist' };
+    const ROLE_LABEL = { doctor: 'Doctor', pharmacist: 'Clinical pharmacist', nurse: 'Nurse', admin: 'Clinical pharmacist' };
+    function canWrite() { return !!currentProfile && currentProfile.role !== 'nurse'; }
     function fillUserMenu() {
       if (!currentProfile) return;
+      document.body.classList.toggle('ro', !canWrite());
       document.getElementById('avatarInitials').textContent = initialsOf(personName(currentProfile));
       document.getElementById('umName').textContent = myDisplayName();
       document.getElementById('umRole').textContent = roleLine(currentProfile);
@@ -2749,7 +2736,7 @@
       if (!box || !currentProfile) return;
       const p = currentProfile;
       if (editingProfile) {
-        const pos = ['Consultant', 'Lecturer / Specialist', 'Assistant lecturer', 'Resident', 'Intern', 'Clinical pharmacist', 'Nurse', 'Other'];
+        const pos = ['Doctor', 'Clinical pharmacist', 'Nurse'];
         box.innerHTML = `
           <h2 class="sec">Edit my details</h2>
           <div class="card">
@@ -2803,7 +2790,7 @@
     // --- USERS PAGE (admin) ---
     let usersCache = [], invitesCache = [], usersFilter = 'all', usersQuery = '', lastInviteUrl = '';
     const CHEV = '<svg class="u-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-    const POSITIONS = ['Consultant', 'Lecturer / Specialist', 'Assistant lecturer', 'Resident', 'Intern', 'Clinical pharmacist', 'Nurse', 'Other'];
+    const POSITIONS = ['Doctor', 'Clinical pharmacist', 'Nurse'];
     const liveUsers = () => usersCache.filter(u => !u.removed_at);
     async function refreshPendingCount() {
       if (!sb || !isAdmin()) return;
@@ -2861,7 +2848,7 @@
       const found = liveUsers().filter(u => fbMatch('users', personName(u), u.username, u.email, u.position, titleLabel(u), isAdminP(u) ? 'admin' : ''));
       const act = found.filter(u => u.approved);
       const of = f => f === 'all' ? found : f === 'pending' ? found.filter(u => !u.approved) : f === 'admin' ? act.filter(isAdminP) : act.filter(u => u.role === f);
-      fbChips('users', [['all', 'All', found.length], ['pending', 'Need approval', of('pending').length], ['admin', 'Admins', of('admin').length], ['doctor', 'Doctors', of('doctor').length], ['pharmacist', 'Pharmacists', of('pharmacist').length]]);
+      fbChips('users', [['all', 'All', found.length], ['pending', 'Need approval', of('pending').length], ['admin', 'Admins', of('admin').length], ['doctor', 'Doctors', of('doctor').length], ['pharmacist', 'Pharmacists', of('pharmacist').length], ['nurse', 'Nurses', of('nurse').length]]);
       const rows = of(st.f).slice().sort((a, b) => personName(a).localeCompare(personName(b)));
       const pend = rows.filter(u => !u.approved), ok = rows.filter(u => u.approved);
       const openInv = invitesCache.filter(i => !i.used_at && !i.revoked_at && new Date(i.expires_at) > new Date());
@@ -2882,7 +2869,7 @@
       return true;
     }
     function segHtml(id, items, value, disabled) {
-      return `<div class="seg" id="${id}" role="radiogroup">${items.map(([v, t]) =>
+      return `<div class="seg" id="${id}" role="radiogroup" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([v, t]) =>
         `<button type="button" role="radio" data-v="${v}" class="${v === value ? 'on' : ''}" aria-checked="${v === value}" ${disabled ? 'disabled' : ''} onclick="pickGender(this);syncPageToggles()">${t}</button>`).join('')}</div>`;
     }
     function pageToggles(u) {
@@ -2922,7 +2909,7 @@
         <div class="fld"><label for="usPos">Position</label><select id="usPos"><option value="">Choose…</option>${POSITIONS.map(x => `<option ${u.position === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
         <div class="fld"><label>Gender</label>${segHtml('usGender', [['female', 'Female'], ['male', 'Male']], u.gender)}</div>
         <div class="sheet-sec">Title</div>
-        ${segHtml('usTitle', [['doctor', 'Doctor'], ['pharmacist', 'Clinical pharmacist']], u.role === 'doctor' ? 'doctor' : 'pharmacist')}
+        ${segHtml('usTitle', [['doctor', 'Doctor'], ['pharmacist', 'Clinical pharmacist'], ['nurse', 'Nurse']], u.role === 'doctor' || u.role === 'nurse' ? u.role : 'pharmacist')}
         <p class="hint">Only a doctor can accept medication orders.</p>
         <div class="sheet-sec">Access</div>
         ${segHtml('usAccess', [['user', 'User'], ['admin', 'Admin']], isAdminP(u) ? 'admin' : 'user', me)}
@@ -2986,7 +2973,7 @@
       }
       openSheet('Invite by link', `
         <div class="sheet-sec">Title</div>
-        ${segHtml('invRole', [['doctor', 'Doctor'], ['pharmacist', 'Clinical pharmacist']], 'pharmacist')}
+        ${segHtml('invRole', [['doctor', 'Doctor'], ['pharmacist', 'Clinical pharmacist'], ['nurse', 'Nurse']], 'pharmacist')}
         <div class="sheet-sec">Access</div>
         ${segHtml('invAccess', [['user', 'User'], ['admin', 'Admin']], 'user')}
         <p class="hint" style="margin-top:14px;">They fill in their first and last name, position, gender, username and password. No approval needed.</p>`,
@@ -3821,28 +3808,28 @@
       }).join('');
 
       box.innerHTML = `
-        <div class="page-hdr"><div><h2>Dashboard</h2><div class="sub">Unit statistics • updates live</div></div></div>
+        <div class="page-hdr"><h1>Dashboard</h1><span class="sub">Unit statistics. Updates live.</span></div>
         <div class="stat-grid">
           ${statTile('Babies in the unit', act.length, 'Active now')}
           ${statTile('Admissions', adm7, 'Last 7 days')}
           ${statTile('Discharged / died', `${dis30} <span style="font-size:1rem;color:var(--muted);">/ ${died30}</span>`, 'Last 30 days')}
           ${statTile('Average stay so far', avgLos === '—' ? '—' : avgLos + ' d', 'Active babies')}
         </div>
-        <div class="card"><div class="card-title" style="margin-bottom:6px;">👶 Babies in the unit per day — last 14 days</div>
+        <div class="card"><div class="card-title" style="margin-bottom:6px;">Babies in the unit · last 14 days</div>
           <div class="chart-wrap">${censusChart(censusSeries(14))}</div></div>
         <div class="two-col" style="margin-top:14px;">
           <div class="card">
-            <div class="card-title" style="margin-bottom:10px;">💊 Medication safety</div>
+            <div class="card-title" style="margin-bottom:10px;">Medication safety</div>
             <div class="mini-grid">
               ${statTile('Waiting now', pend.length, pend.length ? 'Need doctor' : 'All accepted', pend.length ? 'warn' : '')}
-              ${statTile('Oldest wait', pend.length ? minsAgo(pend[0].m.changedAt) : '—', 'Since ordered')}
+              ${statTile('Oldest wait', pend.length && pend[0].m.changedAt ? minsAgo(pend[0].m.changedAt) : '—', 'Since ordered')}
               ${statTile('Time to accept', fmtMins(median(acceptMins)), 'Median, 30 days')}
             </div>
             <div class="stat-lbl" style="margin:4px 0 4px;">Most used drugs (active orders)</div>
             ${hbars(topDrugs)}
           </div>
           <div class="card">
-            <div class="card-title" style="margin-bottom:10px;">🔔 Alarms</div>
+            <div class="card-title" style="margin-bottom:10px;">Alarms</div>
             <div class="mini-grid">
               ${statTile('Today', alToday.length, 'Sent')}
               ${statTile('Open', alOpen.length, 'Not acknowledged', alOpen.length ? 'crit' : '')}
@@ -3854,7 +3841,7 @@
           </div>
         </div>
         <div class="card" style="margin-top:14px;">
-          <div class="card-title" style="margin-bottom:10px;">🍼 Nutrition</div>
+          <div class="card-title" style="margin-bottom:10px;">Nutrition</div>
           <div class="stat-grid">
             ${statTile('Enteral feeding', ent, 'Babies')}
             ${statTile('NPO', npo, 'Babies')}
@@ -4179,16 +4166,16 @@
       const box = document.getElementById('medCalcPreview');
 
       if (!pt) {
-        box.innerHTML = `<strong>Select a patient first</strong> to calculate weight-based dose. • <strong>Labels:</strong> ${scheduleCfg.label}`;
+        box.innerHTML = `<p class="calc-empty">Choose a baby first to work out the dose.</p>`;
         return;
       }
       if (isNaN(doseKg) || doseKg <= 0) {
-        box.innerHTML = `<strong>Patient Weight:</strong> ${pt.weight} kg • Enter dose/kg to calculate single dose. • <strong>Labels:</strong> ${scheduleCfg.label}`;
+        box.innerHTML = `<p class="calc-empty">Enter the dose per kg. Weight: ${pt.weight} kg.</p>`;
         return;
       }
       const unitBase = unit.split('/')[0];
       const total = (doseKg * pt.weight).toFixed(2);
-      box.innerHTML = `<strong>Calculated Single Dose for ${esc(pt.name)} (${pt.weight} kg):</strong> <span style="font-size:1.05rem;color:var(--primary-dark);font-weight:800;">${total} ${unitBase}</span> • <strong>${scheduleCfg.label}</strong>`;
+      box.innerHTML = `<div class="calc-out"><div class="calc-res"><b>${total} ${unitBase}</b><span>per dose · ${pt.weight} kg</span></div><div class="calc-res"><b>${esc(freq)}</b><span>${esc(scheduleCfg.label)}</span></div></div>`;
     }
 
     let editingMedId = null;
@@ -4207,9 +4194,9 @@
       document.getElementById('medFreq').value = m.freq;
       document.getElementById('medNotes').value = m.notes || '';
 
-      document.getElementById('medFormTitle').textContent = `✏️ Edit Medication Order (${esc(m.name)})`;
+      document.getElementById('medFormTitle').textContent = `Edit ${m.name}`;
       document.getElementById('cancelEditMedBtn').style.display = 'inline-flex';
-      document.getElementById('saveMedSubmitBtn').textContent = '💾 Update Order & Alert All Mobiles';
+      document.getElementById('saveMedSubmitBtn').textContent = 'Update and alert team';
       updateMedCalcPreview();
       document.getElementById('medEntryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -4219,9 +4206,9 @@
       document.getElementById('medName').value = '';
       document.getElementById('medDoseKg').value = '';
       document.getElementById('medNotes').value = '';
-      document.getElementById('medFormTitle').textContent = '💊 Add / Update Medication Order';
+      document.getElementById('medFormTitle').textContent = 'New medication order';
       document.getElementById('cancelEditMedBtn').style.display = 'none';
-      document.getElementById('saveMedSubmitBtn').textContent = '🚨 Save Order & Alert All Mobiles';
+      document.getElementById('saveMedSubmitBtn').textContent = 'Save and alert team';
       updateMedCalcPreview();
     }
 
@@ -4507,24 +4494,20 @@
       if (!container) return;
       container.innerHTML = glucoseRows.map((row, idx) => `
         <div class="glucose-row">
-          <div>
-            <label>${idx === 0 ? 'Primary Glucose / Base (Auto-Remaining)' : 'Additional Fluid / Glucose Type'}</label>
+          <div class="fld"><label>${idx === 0 ? 'Base fluid · fills the rest' : 'Extra fluid'}</label>
             <select onchange="updateGlucoseRow(${idx}, 'type', this.value)">
-              <option value="G25" ${row.type === 'G25' ? 'selected' : ''}>G25 (25% Dextrose)</option>
-              <option value="G10" ${row.type === 'G10' ? 'selected' : ''}>G10 (10% Dextrose)</option>
-              <option value="G5" ${row.type === 'G5' ? 'selected' : ''}>G5 (5% Dextrose)</option>
-              <option value="SW" ${row.type === 'SW' ? 'selected' : ''}>SW (Sterile Water - 0%)</option>
-              <option value="NS" ${row.type === 'NS' ? 'selected' : ''}>NS (0.9% NaCl • 154 mEq Na/L)</option>
-              <option value="Na3%" ${row.type === 'Na3%' ? 'selected' : ''}>Na3% (3% NaCl • 513 mEq Na/L)</option>
+              <option value="G25" ${row.type === 'G25' ? 'selected' : ''}>G25 · 25% dextrose</option>
+              <option value="G10" ${row.type === 'G10' ? 'selected' : ''}>G10 · 10% dextrose</option>
+              <option value="G5" ${row.type === 'G5' ? 'selected' : ''}>G5 · 5% dextrose</option>
+              <option value="SW" ${row.type === 'SW' ? 'selected' : ''}>Sterile water</option>
+              <option value="NS" ${row.type === 'NS' ? 'selected' : ''}>NS · 0.9% NaCl</option>
+              <option value="Na3%" ${row.type === 'Na3%' ? 'selected' : ''}>NaCl 3%</option>
             </select>
           </div>
-          <div>
-            <label>Volume (mL) ${idx === 0 && !manualGlucoseRowOverride ? '• Auto' : ''}</label>
-            <input type="number" step="0.1" min="0" value="${row.ml}" oninput="updateGlucoseRow(${idx}, 'ml', this.value)" />
+          <div class="fld"><label>mL${idx === 0 && !manualGlucoseRowOverride ? ' · auto' : ''}</label>
+            <input type="number" step="0.1" min="0" inputmode="decimal" value="${row.ml}" oninput="updateGlucoseRow(${idx}, 'ml', this.value)" />
           </div>
-          <div>
-            ${glucoseRows.length > 1 ? `<button class="btn btn-sm btn-danger" type="button" onclick="removeGlucoseRow(${idx})">✕</button>` : ''}
-          </div>
+          ${glucoseRows.length > 1 ? `<button class="icon-x" type="button" aria-label="Remove fluid" onclick="removeGlucoseRow(${idx})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : '<span></span>'}
         </div>
       `).join('');
       recalcTpn();
@@ -4635,10 +4618,9 @@
 
       const budgetEl = document.getElementById('tpnFluidBudgetSummary');
       if (budgetEl) {
-        budgetEl.innerHTML =
-          `1) ${totalFluidGoal.toFixed(0)} − Feed ${feedMlKgDay.toFixed(1)} = <strong>${remainingAfterFeedKgDay.toFixed(1)} mL/kg/d</strong> (${remainingAfterFeedTotalMl.toFixed(1)} mL)<br/>` +
-          `2) − Meds ${medMlDay.toFixed(1)} mL → <span style="color:var(--primary-dark);">TPN = ${tpnTargetTotalMl.toFixed(1)} mL (${targetRateHr.toFixed(2)} mL/hr)</span><br/>` +
-          `3) − Additives (${additivesVol.toFixed(1)} mL) → <span style="color:var(--accent);">Remaining Glucose = ${remainingGlucoseMl.toFixed(1)} mL</span>`;
+        budgetEl.innerHTML = `<div class="bud"><span>After feeds</span><b>${remainingAfterFeedTotalMl.toFixed(1)} mL</b><i>${remainingAfterFeedKgDay.toFixed(1)} mL/kg/day</i></div>`
+          + `<div class="bud"><span>TPN after meds</span><b>${tpnTargetTotalMl.toFixed(1)} mL</b><i>${targetRateHr.toFixed(2)} mL/hr</i></div>`
+          + `<div class="bud"><span>Glucose after additives</span><b>${remainingGlucoseMl.toFixed(1)} mL</b><i>additives ${additivesVol.toFixed(1)} mL</i></div>`;
       }
 
       const concMap = { G25: 0.25, G10: 0.10, G5: 0.05, SW: 0, 'NS': 0, 'Na3%': 0 };
@@ -4695,9 +4677,9 @@
       const osmBreakdown = `Osmolarity = [(${gramsDextrose.toFixed(2)} g glucose × 5) + (${aaMl.toFixed(1)} mL AA) + 2 × (${naVal.toFixed(2)} Na + ${kVal.toFixed(2)} K)] × 1000 / ${totalVol.toFixed(1)} mL = (${osmNumerator.toFixed(2)} × 1000) / ${totalVol.toFixed(1)} = ${Math.round(osmolarity)} mOsm/L • Energy = ${kcalKgDay.toFixed(0)} kcal/kg`;
 
       if (line === 'Peripheral Line' && (finalDexPct > 12.5 || osmolarity > 900)) {
-        alertDiv.innerHTML = `<div class="alert-box alert-danger">⚠️ PERIPHERAL LINE WARNING: Dextrose (${finalDexPct.toFixed(1)}%, max 12.5%) or Osmolarity (${Math.round(osmolarity)} mOsm/L, max 900) exceeds peripheral limit.<div style="margin-top:4px;">${volBreakdown}</div><div style="margin-top:2px;">${osmBreakdown}</div>${targetNote}</div>`;
+        alertDiv.innerHTML = `<div class="of-warn"><b>Too strong for a peripheral line.</b> Dextrose ${finalDexPct.toFixed(1)}% (max 12.5%) · osmolarity ${Math.round(osmolarity)} mOsm/L (max 900).</div><details class="of-how"><summary>How it's worked out</summary><p>${volBreakdown}</p><p>${osmBreakdown}</p>${targetNote}</details>`;
       } else {
-        alertDiv.innerHTML = `<div class="alert-box alert-ok">✔ ${volBreakdown}<div style="margin-top:3px;">${osmBreakdown}</div>${targetNote}</div>`;
+        alertDiv.innerHTML = `<details class="of-how"><summary>How it's worked out</summary><p>${volBreakdown}</p><p>${osmBreakdown}</p>${targetNote}</details>`;
       }
 
       return { line, totalFluidGoal, remainingAfterFeedKgDay, feedMlKgDay, medMlDay, medMlKgDay, tpnTargetMlKgDay, totalVol, rateHr, mlKgDay, gir, finalDexPct, osmolarity, kcalKgDay, aaMl, naType, naMl, kMl, caMl, phMl, glucoseMix: JSON.parse(JSON.stringify(glucoseRows)) };
@@ -4739,7 +4721,7 @@
       const box = document.getElementById('feedCalcPreview');
 
       if (type.startsWith('NPO')) {
-        box.innerHTML = `<strong>Order Summary:</strong> NPO (0 mL/kg/day • 0 kcal/kg/day)`;
+        box.innerHTML = `<p class="calc-empty">NPO: no feeds.</p>`;
         return { dailyVol: 0, mlKgDay: 0, kcalKgDay: 0 };
       }
 
@@ -4748,7 +4730,7 @@
       const kcalPerMl = type.includes('24 kcal') || type.includes('Fortified') ? 0.8 : 0.67;
       const kcalKgDay = mlKgDay * kcalPerMl;
 
-      box.innerHTML = `<strong>Enteral Summary (${pt ? esc(pt.name) : 'Sample'}):</strong> ${dailyVol.toFixed(1)} mL/day • <strong>${mlKgDay.toFixed(1)} mL/kg/day</strong> • <strong>${kcalKgDay.toFixed(1)} kcal/kg/day</strong>`;
+      box.innerHTML = `<div class="calc-out"><div class="calc-res"><b>${dailyVol.toFixed(1)} mL</b><span>per day</span></div><div class="calc-res"><b>${mlKgDay.toFixed(1)}</b><span>mL/kg/day</span></div><div class="calc-res"><b>${kcalKgDay.toFixed(1)}</b><span>kcal/kg/day</span></div></div>`;
       return { dailyVol, mlKgDay, kcalKgDay };
     }
 
