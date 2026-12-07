@@ -1110,7 +1110,7 @@
     body.ro [onclick^="archivePatient"], body.ro [onclick^="updatePatientWeight"], body.ro [onclick^="restorePatient"],
     body.ro [onclick^="openHandoverSheet"], body.ro [onclick^="toggleVerifyMed"], body.ro [onclick^="stopMed"],
     body.ro [onclick^="startEditMed"], body.ro [onclick^="openMedForm"], body.ro [onclick^="openEditPatientModal"],
-    body.ro [onclick^="addPatientAndOpen"], body.ro [onclick="switchTab('patients')"] { display: none !important; }
+    body.ro [onclick^="addPatientAndOpen"], body.ro [onclick^="openAddBaby"], body.ro [onclick^="openFeedForm"], body.ro [onclick^="openTpnForm"] { display: none !important; }
 
     /* ---- round 10: polish ---- */
     :root { --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05); }
@@ -1163,6 +1163,69 @@
     #dashContent .card { border-radius: 16px; padding: 18px 20px; }
     #dashContent .card-title { font-size: 16px; font-weight: 700; }
     .sec { letter-spacing: .05em; }
+
+    /* add forms in popups */
+    .form-modal .modal-card { max-width: 640px; width: 100%; }
+    .of-in-modal { margin: 0; border: 0; border-radius: 0; box-shadow: none !important; overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; }
+    .of-in-modal .of-head { position: sticky; top: 0; z-index: 6; background: #fff; align-items: center; }
+    .of-in-modal .of-head > div:first-child { flex: 1; min-width: 0; }
+    .of-in-modal .of-foot { position: sticky; bottom: 0; }
+
+    /* ---- round 11: full-width baby header, tabs, segmented controls, calc menu ---- */
+    html, body { overflow-x: clip; }
+    :root { --gut: 16px; }
+    @media (min-width: 761px) and (max-width: 1099px) { :root { --gut: max(16px, calc((100vw - 728px) / 2)); } }
+    @media (min-width: 1100px) { :root { --gut: max(40px, calc((100vw - var(--sb-w) - 1000px) / 2)); } }
+    #babyHead, #babyHead[style] { margin: 0 calc(-1 * var(--gut)) 16px !important; padding: 16px var(--gut) 0 !important; background: #fff; border-bottom: 1px solid var(--border); box-shadow: none; }
+    .bh-tabs { display: flex; gap: 4px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+    .bh-tabs::-webkit-scrollbar { display: none; }
+    .bh-tabs button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--muted); font-size: 15px; font-weight: 500; margin-bottom: -1px; }
+    .bh-tabs button:hover { color: var(--text); }
+    .bh-tabs button.active { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+    @media (max-width: 760px) { .bh-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; } .bh-tabs button { padding: 0 4px; } }
+    .seg { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 4px; gap: 4px; }
+    .seg button { min-height: 40px; border-radius: 8px; color: #475569; font-weight: 500; border: 1px solid transparent; }
+    .seg button:hover { background: #f8fafc; }
+    .seg button.on, .seg button[aria-checked="true"] { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; border-color: #b7dfd8; }
+    @media (min-width: 900px) {
+      .calc-nav { padding: 8px; gap: 0; }
+      .calc-nav .cn-sec { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #94a3b8; padding: 14px 12px 6px; border-top: 1px solid #eef2f1; margin-top: 6px; }
+      .calc-nav .cn-sec:first-child { border-top: 0; margin-top: 0; padding-top: 6px; }
+      .calc-nav .cn-item { color: #1f2937; font-size: 15px; font-weight: 500; padding: 0 12px; }
+      .calc-nav .cn-item.on { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; box-shadow: inset 3px 0 0 var(--primary); }
+    }
+
+    .empty-card { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; padding: 28px 20px; border: 1px dashed #cbd5e1; border-radius: 14px; background: #fff; color: var(--muted); font-size: 14px; }
+    .empty-card b { color: var(--text); font-size: 15px; font-weight: 600; }
+    .cur-order { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow-sm); margin-bottom: 8px; }
+    .cur-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .cur-head b { display: block; font-size: 17px; font-weight: 700; }
+    .cur-k { display: block; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .cur-foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eef2f1; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .cur-order .calc-out { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+    @media (min-width: 1100px) { #babyHead, #babyHead[style] { margin-top: -8px !important; } }
+    @media (max-width: 520px) {
+      .bud { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 8px 12px; }
+      .bud span { flex: 1 0 100%; } .bud b { font-size: 15px; }
+    }
+
+    /* one left edge for titles, sections, hints and cards */
+    .page-hdr { padding-left: 0 !important; padding-right: 0 !important; }
+    h2.sec { margin-left: 0; margin-right: 0; }
+    .sec-row { margin-left: 0; margin-right: 0; }
+    .hint { margin-left: 0; margin-right: 0; }
+    .empty-note { padding-left: 0; padding-right: 0; }
+    .f-empty { background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px; }
+    .group .empty-card { border: 0; border-radius: 0; }
+    /* popup footers: same as the form popups */
+    .modal-foot { justify-content: flex-end; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
+    .modal-foot .btn { flex: 0 0 auto; min-width: 110px; min-height: 44px; border-radius: 10px; padding: 0 20px; }
+    @media (max-width: 640px) { .modal-foot { padding-left: 16px; padding-right: 16px; } .modal-foot .btn { flex: 1; } }
+    .modal-hdr h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .modal-x:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+
+    .spill { white-space: nowrap; flex: none; }
+    .profile-card { box-shadow: var(--shadow-sm); border-radius: 14px; }
   </style>
 </head>
 <body>
@@ -1208,11 +1271,6 @@
           <div><label for="invFirst">First name *</label><input type="text" id="invFirst" autocomplete="given-name" /></div>
           <div><label for="invLast">Last name *</label><input type="text" id="invLast" autocomplete="family-name" /></div>
         </div>
-        <label for="invPosition" style="margin-top:10px;">Position *</label>
-        <select id="invPosition">
-          <option value="">Choose…</option>
-          <option>Doctor</option><option>Clinical pharmacist</option><option>Nurse</option>
-        </select>
         <label style="margin-top:10px;">Gender *</label>
         <div class="seg" id="invGender" role="radiogroup">
           <button type="button" role="radio" aria-checked="false" data-v="female" onclick="pickGender(this)">Female</button>
@@ -1386,8 +1444,53 @@
 
     <!-- TAB 1: PATIENTS & FILE NUMBER -->
     <div class="tab-pane" id="pane-patients">
-      <section class="of">
-        <div class="of-head"><div><h2>Add baby</h2><p>Fields with * are required. Everything can be edited later from the Info tab.</p></div></div>
+
+      <div class="card" hidden>
+        <div class="card-title">
+          <span>👶 Unit Patient List</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-primary" type="button" id="filterActiveBtn" onclick="setPatientFilter('active')">Active</button>
+            <button class="btn btn-sm btn-secondary" type="button" id="filterArchiveBtn" onclick="setPatientFilter('archived')">Archive (Discharged / Died)</button>
+          </div>
+        </div>
+        <div id="patientListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MEDICATIONS & DOSES -->
+    <div class="tab-pane" id="pane-meds">
+
+      <div class="med-list">
+        <div id="medListContainer"></div>
+        <div class="cta-bar cta-add" id="newMedBar">
+          <button class="btn btn-primary btn-cta" type="button" onclick="openMedForm()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New order</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FEEDING -->
+    <div class="tab-pane" id="pane-feeding">
+      <p class="ro-note">View only. Nurses can see orders but can't change them.</p>
+
+      <div class="page-hdr sub-hdr"><h2>Feeding</h2><span class="sub">Current order and feeding log</span></div>
+      <div id="feedHistoryContainer"></div>
+      <div class="cta-bar cta-add"><button class="btn btn-primary btn-cta" type="button" onclick="openFeedForm()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New feeding order</span></button></div>
+    </div>
+
+    <!-- TAB 4: TPN & FLUIDS -->
+    <div class="tab-pane" id="pane-tpn">
+      <p class="ro-note">View only. Nurses can see orders but can't change them.</p>
+
+      <div class="page-hdr sub-hdr"><h2>TPN</h2><span class="sub">Current order and history</span></div>
+      <div id="tpnHistoryContainer"></div>
+      <div class="cta-bar cta-add"><button class="btn btn-primary btn-cta" type="button" onclick="openTpnForm()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New TPN order</span></button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop form-modal" id="addBabyModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <section class="of of-in-modal">
+        <div class="of-head"><div><h2>Add baby</h2><p>Fields with * are required. Everything can be edited later from the Info tab.</p></div><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('addBabyModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="of-sec">
           <div class="of-lbl">Baby</div>
           <div class="fld"><label for="ptName">Name *</label><input type="text" id="ptName" placeholder="e.g. Baby of Sara" /></div>
@@ -1409,28 +1512,17 @@
           <div class="fld"><label for="ptDiagnosis">Diagnosis</label><input type="text" id="ptDiagnosis" placeholder="e.g. RDS, prematurity" /></div>
           <div class="fld"><label for="ptMaternal">Maternal history</label><input type="text" id="ptMaternal" placeholder="e.g. 28y G2P1, PROM 18h" /></div>
         </div>
-        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="switchTab('home')">Cancel</button><button class="btn btn-primary" type="button" onclick="addPatientAndOpen()">Save baby</button></div>
+        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeModal('addBabyModal')">Cancel</button><button class="btn btn-primary" type="button" onclick="addPatientAndOpen()">Save baby</button></div>
       </section>
-
-      <div class="card" hidden>
-        <div class="card-title">
-          <span>👶 Unit Patient List</span>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-sm btn-primary" type="button" id="filterActiveBtn" onclick="setPatientFilter('active')">Active</button>
-            <button class="btn btn-sm btn-secondary" type="button" id="filterArchiveBtn" onclick="setPatientFilter('archived')">Archive (Discharged / Died)</button>
-          </div>
-        </div>
-        <div id="patientListContainer"></div>
-      </div>
     </div>
-
-    <!-- TAB 2: MEDICATIONS & DOSES -->
-    <div class="tab-pane" id="pane-meds">
-      <section class="of med-form" id="medEntryCard">
+  </div>
+  <div class="modal-backdrop form-modal" id="medModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <section class="of of-in-modal med-form" id="medEntryCard">
         <div class="of-head">
           <div><h2 id="medFormTitle">New medication order</h2><p>Saving alerts every phone in the unit.</p></div>
           <button class="btn btn-secondary btn-sm" type="button" id="cancelEditMedBtn" style="display:none;" onclick="cancelEditMed()">Cancel edit</button>
-        </div>
+        <button class="modal-x" type="button" aria-label="Close" onclick="closeModal('medModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="of-sec">
           <div class="of-lbl">Quick pick</div>
           <div class="chips">
@@ -1457,22 +1549,14 @@
           <div class="fld" style="margin-bottom:0;"><label for="medNotes">Dilution and notes</label><input type="text" id="medNotes" placeholder="e.g. Infuse over 30 min, 12 mL/day" oninput="recalcTpn()" /></div>
         </div>
         <div class="of-res" id="medCalcPreview"></div>
-        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeMedForm()">Cancel</button><button class="btn btn-primary" type="button" id="saveMedSubmitBtn" onclick="saveMedFromForm()">Save and alert team</button></div>
+        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeMedForm()">Cancel</button><button class="btn btn-primary" type="button" id="saveMedSubmitBtn" onclick="saveMedFromForm()">Save order</button></div>
       </section>
-
-      <div class="med-list">
-        <div id="medListContainer"></div>
-        <div class="cta-bar cta-add" id="newMedBar">
-          <button class="btn btn-primary btn-cta" type="button" onclick="openMedForm()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New order</span></button>
-        </div>
-      </div>
     </div>
-
-    <!-- TAB 3: FEEDING -->
-    <div class="tab-pane" id="pane-feeding">
-      <p class="ro-note">View only. Nurses can see orders but can't change them.</p>
-      <section class="of">
-        <div class="of-head"><div><h2>Feeding order</h2><p>Saving alerts every phone in the unit.</p></div></div>
+  </div>
+  <div class="modal-backdrop form-modal" id="feedModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <section class="of of-in-modal">
+        <div class="of-head"><div><h2>Feeding order</h2><p>Saving alerts every phone in the unit.</p></div><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('feedModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="of-sec">
           <div class="fld"><label for="feedType">Feed</label><select id="feedType" onchange="recalcFeeding()">
             <option value="EBM (Expressed Breast Milk)">Breast milk (EBM)</option>
@@ -1494,20 +1578,14 @@
           <div class="fld" style="margin-bottom:0;"><label for="feedNotes">Tolerance notes</label><input type="text" id="feedNotes" placeholder="e.g. Tolerating well, no residuals" /></div>
         </div>
         <div class="of-res" id="feedCalcPreview"></div>
-        <div class="of-foot"><button class="btn btn-primary" type="button" onclick="saveFeedingOrder()">Save and alert team</button></div>
-      </section>
-
-      <section class="of-list">
-        <h2 class="sec">Feeding log</h2>
-        <div id="feedHistoryContainer"></div>
+        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeModal('feedModal')">Cancel</button><button class="btn btn-primary" type="button" onclick="submitFeeding()">Save order</button></div>
       </section>
     </div>
-
-    <!-- TAB 4: TPN & FLUIDS -->
-    <div class="tab-pane" id="pane-tpn">
-      <p class="ro-note">View only. Nurses can see orders but can't change them.</p>
-      <section class="of">
-        <div class="of-head"><div><h2>TPN order</h2><p>Total fluids − feeds − meds = TPN. Additives come out of it, the rest is glucose.</p></div></div>
+  </div>
+  <div class="modal-backdrop form-modal" id="tpnModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <section class="of of-in-modal">
+        <div class="of-head"><div><h2>TPN order</h2><p>Total fluids − feeds − meds = TPN. Additives come out of it, the rest is glucose.</p></div><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('tpnModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="of-sec">
           <div class="of-lbl">Fluids</div>
           <div class="fld"><label for="tpnLine">Line *</label><select id="tpnLine" onchange="recalcTpn()"><option value="Central Line">Central (UVC / PICC / CVC)</option><option value="Peripheral Line">Peripheral (max 12.5% dextrose)</option></select></div>
@@ -1540,16 +1618,10 @@
           <div class="metric-grid" id="tpnMetricsGrid"></div>
           <div id="tpnSafetyAlert"></div>
         </div>
-        <div class="of-foot"><button class="btn btn-primary" type="button" onclick="saveTpnOrder()">Save and alert team</button></div>
-      </section>
-
-      <section class="of-list">
-        <h2 class="sec">TPN history</h2>
-        <div id="tpnHistoryContainer"></div>
+        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeModal('tpnModal')">Cancel</button><button class="btn btn-primary" type="button" onclick="submitTpn()">Save order</button></div>
       </section>
     </div>
   </div>
-
   <!-- POPUP: EDIT BABY -->
   <div class="modal-backdrop" id="editPatientModal" role="dialog" aria-modal="true" aria-labelledby="editPtTitle">
     <div class="modal-card">
@@ -2497,7 +2569,7 @@
         </div>`;
       if (!fbShell('homeContent', 'home', head, 'Search name, MRN or diagnosis')) return;
       const box = document.getElementById('homeContent');
-      if (!box.querySelector('.cta-bar')) box.insertAdjacentHTML('beforeend', `<div class="cta-bar cta-add"><button class="btn btn-primary btn-cta" type="button" onclick="switchTab('patients')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add baby</span></button></div>`);
+      if (!box.querySelector('.cta-bar')) box.insertAdjacentHTML('beforeend', `<div class="cta-bar cta-add"><button class="btn btn-primary btn-cta" type="button" onclick="openAddBaby()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add baby</span></button></div>`);
       FB_DRAW.home = drawHome;
       drawHome();
     }
@@ -2527,7 +2599,7 @@
     async function addPatientAndOpen() {
       const before = state.patients.length;
       await addPatient();
-      if (state.patients.length > before) goPatient(state.selectedPatientId, 'meds');
+      if (state.patients.length > before) { closeModal('addBabyModal'); goPatient(state.selectedPatientId, 'meds'); }
     }
 
     // --- BABY PAGE ---
@@ -2584,19 +2656,46 @@
     function openMedForm() {
       const p = getActivePatient();
       if (p && p.status !== 'active') return showToastMessage('This baby is in the Archive. Restore the baby to add orders.');
-      document.getElementById('pane-meds').classList.add('composing');
-      try { window.scrollTo(0, 0); } catch (e) {}
-      setTimeout(() => { const f = document.getElementById('medName'); if (f) f.focus(); }, 30);
+      updateMedCalcPreview();
+      const el = document.getElementById('medModal');
+      el._onClose = () => { if (editingMedId) cancelEditMed(); };
+      openModal('medModal');
+      setTimeout(() => { const f = document.getElementById('medName'); if (f) f.focus(); }, 40);
     }
-    function closeMedForm(silent) {
-      const pane = document.getElementById('pane-meds');
-      if (!pane.classList.contains('composing')) return;
-      pane.classList.remove('composing');
-      if (editingMedId) cancelEditMed();
-    }
+    function closeMedForm(silent) { closeModal('medModal'); }
     async function saveMedFromForm() {
       await addMedication();
       if (!editingMedId && !document.getElementById('medName').value) closeMedForm(true);
+    }
+    function openAddBaby() {
+      ['ptName', 'ptFile', 'ptWeight', 'ptGa', 'ptDiagnosis', 'ptMaternal'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      document.getElementById('ptDob').value = todayISO();
+      document.getElementById('ptAdmDate').value = todayISO();
+      openModal('addBabyModal');
+      setTimeout(() => { const f = document.getElementById('ptName'); if (f) f.focus(); }, 40);
+    }
+    function openFeedForm() {
+      const p = getActivePatient();
+      if (!p || p.status !== 'active') return showToastMessage('This baby is in the Archive. Restore the baby to add orders.');
+      recalcFeeding();
+      openModal('feedModal');
+    }
+    function openTpnForm() {
+      const p = getActivePatient();
+      if (!p || p.status !== 'active') return showToastMessage('This baby is in the Archive. Restore the baby to add orders.');
+      lastTpnBudgetKey = '';
+      renderGlucoseRows();
+      openModal('tpnModal');
+    }
+    async function submitFeeding() {
+      const p = getActivePatient(); const n = p ? p.feedings.length : 0;
+      await saveFeedingOrder();
+      const q = getActivePatient(); if (q && q.feedings.length > n) closeModal('feedModal');
+    }
+    async function submitTpn() {
+      const p = getActivePatient(); const n = p ? p.tpns.length : 0;
+      await saveTpnOrder();
+      const q = getActivePatient(); if (q && q.tpns.length > n) closeModal('tpnModal');
     }
     function medRow(p, m) {
       const lbl = getIntervalScheduleConfig(m.freq).count;
@@ -2634,7 +2733,7 @@
       if (accepted.length) html += `<div class="sec-row"><h2 class="sec">Active · ${accepted.length}</h2>${active.length ? '<button class="link-btn" type="button" onclick="openMedLabelModal()">Print all labels</button>' : ''}</div>${accepted.map(m => medRow(p, m)).join('')}`;
       else if (active.length) html += `<div class="sec-row"><span></span><button class="link-btn" type="button" onclick="openMedLabelModal()">Print all labels</button></div>`;
       if (stopped.length) html += `<h2 class="sec">Stopped · ${stopped.length}</h2>${stopped.map(m => medRow(p, m)).join('')}`;
-      if (!pending.length && !accepted.length && !stopped.length && !active.length) html += '<p class="empty-note">No medication orders for this baby yet.</p>';
+      if (!pending.length && !accepted.length && !stopped.length && !active.length) html += emptyCard('No medication orders yet', canWrite() ? 'Tap “New order” to add the first one.' : 'Orders will show here once a doctor or pharmacist adds one.');
       html += `<p class="hint">${isDoctor() ? 'Accept new orders after checking the dose.' : 'Only a doctor can accept an order.'}</p>`;
       box.innerHTML = html;
       document.getElementById('newMedBar').style.display = p.status === 'active' ? '' : 'none';
@@ -2653,7 +2752,7 @@
     }
     function roleLine(p) {
       const r = ROLE_LABEL[p.role] || '';
-      return p.position && p.position.toLowerCase() !== r.toLowerCase() ? `${p.position} · ${r}` : r;
+      return r;
     }
     function titleLabel(p) { return ROLE_LABEL[p && p.role] || 'Clinical pharmacist'; }
     function loginName(p) {
@@ -2692,19 +2791,20 @@
       btn.disabled = false;
       const { data: adm } = await sb.rpc('invite_access', { p_token: inviteToken() });
       row.is_admin = adm === true;
+      inviteRoleLabel = ROLE_LABEL[row.role] || 'Clinical pharmacist';
       intro.innerHTML = `You're invited to join the NICU team as <strong>${esc(ROLE_LABEL[row.role] || row.role)}${row.is_admin ? ' (admin)' : ''}</strong>. Fill in your details. The link works once.`;
     }
+    let inviteRoleLabel = '';
     async function submitInvite() {
       const msg = document.getElementById('authMsg');
       msg.style.color = 'var(--danger)';
       const v = id => document.getElementById(id).value.trim();
       const body = {
-        token: inviteToken(), first_name: v('invFirst'), last_name: v('invLast'), position: v('invPosition'),
+        token: inviteToken(), first_name: v('invFirst'), last_name: v('invLast'), position: inviteRoleLabel || 'Clinical pharmacist',
         gender: pickedGender('invGender'), username: v('invUsername').toLowerCase().replace(/^@/, ''),
         password: document.getElementById('invPassword').value
       };
       if (!body.first_name || !body.last_name) return (msg.textContent = 'Enter your first and last name.');
-      if (!body.position) return (msg.textContent = 'Choose your position.');
       if (!body.gender) return (msg.textContent = 'Choose a gender.');
       if (!/^[a-z0-9._-]{3,30}$/.test(body.username)) return (msg.textContent = 'Username: 3–30 letters, numbers, dot, dash or underscore.');
       if (body.password.length < 8) return (msg.textContent = 'Password must be at least 8 characters.');
@@ -2735,31 +2835,9 @@
       const box = document.getElementById('accountContent');
       if (!box || !currentProfile) return;
       const p = currentProfile;
-      if (editingProfile) {
-        const pos = ['Doctor', 'Clinical pharmacist', 'Nurse'];
-        box.innerHTML = `
-          <h2 class="sec">Edit my details</h2>
-          <div class="card">
-            <div class="grid-2">
-              <div><label for="pfFirst">First name *</label><input id="pfFirst" type="text" value="${esc(p.first_name || '')}" autocomplete="given-name"></div>
-              <div><label for="pfLast">Last name *</label><input id="pfLast" type="text" value="${esc(p.last_name || '')}" autocomplete="family-name"></div>
-            </div>
-            <label for="pfPos" style="margin-top:10px;">Position</label>
-            <select id="pfPos"><option value="">Choose…</option>${pos.map(x => `<option ${p.position === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
-            <label style="margin-top:10px;">Gender</label>
-            <div class="seg" id="pfGender" role="radiogroup">
-              <button type="button" role="radio" data-v="female" class="${p.gender === 'female' ? 'on' : ''}" aria-checked="${p.gender === 'female'}" onclick="pickGender(this)">Female</button>
-              <button type="button" role="radio" data-v="male" class="${p.gender === 'male' ? 'on' : ''}" aria-checked="${p.gender === 'male'}" onclick="pickGender(this)">Male</button>
-            </div>
-            <div class="two-btn" style="margin-top:14px;">
-              <button class="btn btn-secondary btn-lg" type="button" onclick="editingProfile=false;renderAccount()">Cancel</button>
-              <button class="btn btn-primary btn-lg" type="button" onclick="saveProfile()">Save</button>
-            </div>
-          </div>`;
-        return;
-      }
       const missing = !p.first_name;
       box.innerHTML = `
+        <div class="page-hdr"><h1>Account</h1><span class="sub">Your details, phone alerts and sign out.</span></div>
         <div class="profile-card">
           <span class="av av-solid av-lg">${esc(initialsOf(personName(p)))}</span>
           <div class="row-txt">
@@ -2767,20 +2845,31 @@
             <span class="row-sub">${esc(roleLine(p))}</span>
             <span class="row-sub">${esc(loginName(p) || (currentUser && currentUser.email) || '')}</span>
           </div>
-          <button class="btn btn-secondary" type="button" onclick="editingProfile=true;renderAccount()">Edit</button>
+          <button class="btn btn-secondary" type="button" onclick="openProfileEdit()">Edit</button>
         </div>
-        ${missing ? '<button class="notice warn" type="button" onclick="editingProfile=true;renderAccount()"><strong>Add your first and last name</strong> so the team sees your name instead of your email · Edit ›</button>' : ''}`;
+        ${missing ? '<button class="notice warn" type="button" onclick="openProfileEdit()"><strong>Add your first and last name</strong> so the team sees your name instead of your email · Edit ›</button>' : ''}`;
+    }
+    function openProfileEdit() {
+      const p = currentProfile; if (!p) return;
+      openSheet('Edit my details', `
+        <div class="fld-row">
+          <div class="fld"><label for="pfFirst">First name *</label><input id="pfFirst" type="text" value="${esc(p.first_name || '')}" autocomplete="given-name"></div>
+          <div class="fld"><label for="pfLast">Last name *</label><input id="pfLast" type="text" value="${esc(p.last_name || '')}" autocomplete="family-name"></div>
+        </div>
+        <div class="fld" style="margin-bottom:0;"><label>Gender</label>${segHtml('pfGender', [['female', 'Female'], ['male', 'Male']], p.gender)}</div>`,
+        `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button><button class="btn btn-primary" type="button" onclick="saveProfile()">Save</button>`);
     }
     async function saveProfile() {
       const first = document.getElementById('pfFirst').value.trim();
       const last = document.getElementById('pfLast').value.trim();
       if (!first || !last) return showToastMessage('Enter your first and last name.');
-      const position = document.getElementById('pfPos').value;
+      const position = titleLabel(currentProfile);
       const gender = pickedGender('pfGender') || null;
       const { error } = await sb.rpc('update_my_profile', { p_first: first, p_last: last, p_position: position, p_gender: gender });
       if (error) return showToastMessage('Could not save: ' + error.message);
       Object.assign(currentProfile, { first_name: first, last_name: last, full_name: `${first} ${last}`, position: position || null, gender });
       editingProfile = false;
+      closeModal('sheetModal');
       fillUserMenu();
       renderAccount();
       renderHome();
@@ -2801,8 +2890,7 @@
     }
     function userSub(u) {
       const t = titleLabel(u);
-      const pos = u.position && u.position.toLowerCase() !== t.toLowerCase() ? u.position : '';
-      return [t, pos, loginName(u)].filter(Boolean).join(' · ');
+      return [t, loginName(u)].filter(Boolean).join(' · ');
     }
     function userRow(u) {
       const me = currentProfile && u.id === currentProfile.id;
@@ -2906,7 +2994,6 @@
           <div class="fld"><label for="usFirst">First name</label><input id="usFirst" type="text" value="${esc(fFirst)}"></div>
           <div class="fld"><label for="usLast">Last name</label><input id="usLast" type="text" value="${esc(fLast)}"></div>
         </div>
-        <div class="fld"><label for="usPos">Position</label><select id="usPos"><option value="">Choose…</option>${POSITIONS.map(x => `<option ${u.position === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
         <div class="fld"><label>Gender</label>${segHtml('usGender', [['female', 'Female'], ['male', 'Male']], u.gender)}</div>
         <div class="sheet-sec">Title</div>
         ${segHtml('usTitle', [['doctor', 'Doctor'], ['pharmacist', 'Clinical pharmacist'], ['nurse', 'Nurse']], u.role === 'doctor' || u.role === 'nurse' ? u.role : 'pharmacist')}
@@ -2937,7 +3024,7 @@
       const def = pagesOf({}).slice().sort().join();
       const patch = {
         first_name: first, last_name: last || null, full_name: `${first} ${last}`.trim(),
-        position: v('usPos') || null, gender: pickedGender('usGender') || null,
+         gender: pickedGender('usGender') || null,
         role: pickedGender('usTitle') || 'pharmacist', is_admin: admin,
         pages: admin || checked.slice().sort().join() === def ? null : checked
       };
@@ -3637,7 +3724,7 @@
     }
     function fbEmpty(k, emptyText) {
       const st = fb(k);
-      if (!st.q && st.f === st.def) return `<p class="empty-note">${esc(emptyText)}</p>`;
+      if (!st.q && st.f === st.def) return `<div class="empty-card"><span>${esc(emptyText)}</span></div>`;
       return `<div class="f-empty">${st.q ? `Nothing matches “${esc(st.q)}”` : 'Nothing in this filter'}.<br><button class="btn btn-secondary" type="button" onclick="fbClear('${k}', true)">Clear search and filter</button></div>`;
     }
     // Build the page once; later calls only redraw the list (keeps typing focus, no flicker)
@@ -3915,7 +4002,7 @@
       el._returnFocus = document.activeElement;
       el.classList.add('open');
       document.body.classList.add('modal-open');
-      setTimeout(() => { const f = el.querySelector('.modal-x'); if (f && id !== 'dialogModal') try { f.focus({ preventScroll: true }); } catch (e) {} }, 30);
+      setTimeout(() => { const f = el.querySelector('.modal-x'); if (f && id !== 'dialogModal' && !el.classList.contains('form-modal')) try { f.focus({ preventScroll: true }); } catch (e) {} }, 30);
     }
     function closeModal(id) {
       const el = document.getElementById(id);
@@ -4196,9 +4283,9 @@
 
       document.getElementById('medFormTitle').textContent = `Edit ${m.name}`;
       document.getElementById('cancelEditMedBtn').style.display = 'inline-flex';
-      document.getElementById('saveMedSubmitBtn').textContent = 'Update and alert team';
+      document.getElementById('saveMedSubmitBtn').textContent = 'Update order';
       updateMedCalcPreview();
-      document.getElementById('medEntryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      openMedForm();
     }
 
     function cancelEditMed() {
@@ -4208,7 +4295,7 @@
       document.getElementById('medNotes').value = '';
       document.getElementById('medFormTitle').textContent = 'New medication order';
       document.getElementById('cancelEditMedBtn').style.display = 'none';
-      document.getElementById('saveMedSubmitBtn').textContent = 'Save and alert team';
+      document.getElementById('saveMedSubmitBtn').textContent = 'Save order';
       updateMedCalcPreview();
     }
 
@@ -4938,56 +5025,59 @@
         : '';
     }
 
+    function emptyCard(title, text) {
+      return `<div class="empty-card"><b>${esc(title)}</b><span>${esc(text)}</span></div>`;
+    }
     function renderTpnHistory() {
       const pt = getActivePatient();
       const container = document.getElementById('tpnHistoryContainer');
       if (!pt || pt.tpns.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No saved TPN orders for this patient yet.</p>';
+        container.innerHTML = emptyCard('No TPN order yet', canWrite() ? 'Tap “New TPN order” to work out and save the first one.' : 'Orders will show here once a doctor or pharmacist adds one.');
         document.getElementById('navSubTpn').textContent = 'GIR & Central Line';
         return;
       }
-      const latest = pt.tpns[0];
-      document.getElementById('navSubTpn').textContent = `${latest.rateHr.toFixed(1)} mL/hr • GIR ${latest.gir.toFixed(1)}`;
-
-      container.innerHTML = pt.tpns.map(t => `
-        <div class="order-row">
-          <div>
-            <div style="font-weight:800;font-size:0.92rem;">
-              <span class="pill ${t.line === 'Central Line' ? 'pill-central' : 'pill-periph'}">${esc(t.line)}</span>
-              ${esc(t.mixStr)} • <strong>${t.rateHr.toFixed(2)} mL/hr</strong> (${t.mlKgDay.toFixed(0)} mL/kg/d)
-            </div>
-            <div style="font-size:0.79rem;color:var(--muted);margin-top:3px;">
-              Total Vol: <strong>${(t.totalVol ?? 0).toFixed(1)} mL</strong> • Osm: <strong>${Math.round(t.osmolarity ?? 0)} mOsm/L</strong> • GIR: <strong>${t.gir.toFixed(2)} mg/kg/min</strong> • Dex: ${t.finalDexPct.toFixed(1)}% • AA: ${t.aaMl ?? 0} mL • ${esc(t.naType || 'Na3%')}: ${t.naMl ?? 0} mL • K: ${t.kMl ?? 0} mL • Ca: ${t.caMl ?? 0} mL • Ph: ${t.phMl ?? 0} mL • By ${esc(t.by)} (${esc(t.date)} ${esc(t.time)})
-            </div>
+      const t = pt.tpns[0];
+      document.getElementById('navSubTpn').textContent = `${t.rateHr.toFixed(1)} mL/hr • GIR ${t.gir.toFixed(1)}`;
+      const central = t.line === 'Central Line';
+      const cur = `
+        <div class="cur-order">
+          <div class="cur-head"><div><span class="cur-k">Current order</span><b>${esc(t.mixStr || 'TPN')}</b></div><span class="spill ${central ? 'ok' : 'warn'}">${central ? 'Central line' : 'Peripheral line'}</span></div>
+          <div class="calc-out">
+            <div class="calc-res"><b>${t.rateHr.toFixed(2)}</b><span>mL/hr</span></div>
+            <div class="calc-res"><b>${(t.totalVol ?? 0).toFixed(1)}</b><span>mL per day</span></div>
+            <div class="calc-res"><b>${t.gir.toFixed(2)}</b><span>GIR mg/kg/min</span></div>
+            <div class="calc-res"><b>${t.finalDexPct.toFixed(1)}%</b><span>dextrose</span></div>
+            <div class="calc-res"><b>${Math.round(t.osmolarity ?? 0)}</b><span>mOsm/L</span></div>
           </div>
-        </div>
-      `).join('');
+          <div class="cur-foot">AA ${t.aaMl ?? 0} · ${esc(t.naType || 'Na3%')} ${t.naMl ?? 0} · K ${t.kMl ?? 0} · Ca ${t.caMl ?? 0} · Ph ${t.phMl ?? 0} mL &nbsp;·&nbsp; ${esc(t.by || '')} ${esc(t.date || '')} ${esc(t.time || '')}</div>
+        </div>`;
+      const older = pt.tpns.slice(1).map(o => `<div class="row static"><span class="row-txt"><span class="row-main">${esc(o.mixStr || 'TPN')}</span><span class="row-sub">${o.rateHr.toFixed(2)} mL/hr · GIR ${o.gir.toFixed(2)} · ${esc(o.line === 'Central Line' ? 'Central' : 'Peripheral')} · ${esc(o.by || '')} ${esc(o.date || '')}</span></span></div>`).join('');
+      container.innerHTML = cur + (older ? `<h2 class="sec">Earlier orders · ${pt.tpns.length - 1}</h2><div class="group">${older}</div>` : '');
     }
 
     function renderFeedingHistory() {
       const pt = getActivePatient();
       const container = document.getElementById('feedHistoryContainer');
       if (!pt || pt.feedings.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No feeding orders recorded yet.</p>';
+        container.innerHTML = emptyCard('No feeding order yet', canWrite() ? 'Tap “New feeding order” to add the first one.' : 'Orders will show here once a doctor or pharmacist adds one.');
         document.getElementById('navSubFeed').textContent = 'Enteral & NPO';
         return;
       }
-      const latest = pt.feedings[0];
-      document.getElementById('navSubFeed').textContent = latest.type.startsWith('NPO') ? 'NPO' : `${latest.mlKgDay.toFixed(0)} mL/kg/d`;
-
-      container.innerHTML = pt.feedings.map(f => `
-        <div class="order-row">
-          <div>
-            <div style="font-weight:800;font-size:0.92rem;">
-              ${esc(f.type)} — ${f.type.startsWith('NPO') ? 'NPO' : `${f.vol} mL ${esc(f.freqLabel)} (${esc(f.route)})`}
-            </div>
-            <div style="font-size:0.79rem;color:var(--muted);margin-top:3px;">
-              Intake: <strong>${f.mlKgDay.toFixed(1)} mL/kg/d</strong> (${f.kcalKgDay.toFixed(1)} kcal/kg/d) • By ${esc(f.by)} (${esc(f.date)} ${esc(f.time)})
-              ${f.notes ? `• ${esc(f.notes)}` : ''}
-            </div>
-          </div>
-        </div>
-      `).join('');
+      const f = pt.feedings[0];
+      const npo = f.type.startsWith('NPO');
+      document.getElementById('navSubFeed').textContent = npo ? 'NPO' : `${f.mlKgDay.toFixed(0)} mL/kg/d`;
+      const cur = `
+        <div class="cur-order">
+          <div class="cur-head"><div><span class="cur-k">Current order</span><b>${esc(f.type)}</b></div>${npo ? '<span class="spill warn">NPO</span>' : `<span class="spill ok">${esc(f.route)}</span>`}</div>
+          ${npo ? '' : `<div class="calc-out">
+            <div class="calc-res"><b>${f.vol} mL</b><span>${esc(f.freqLabel)}</span></div>
+            <div class="calc-res"><b>${f.mlKgDay.toFixed(1)}</b><span>mL/kg/day</span></div>
+            <div class="calc-res"><b>${f.kcalKgDay.toFixed(1)}</b><span>kcal/kg/day</span></div>
+          </div>`}
+          <div class="cur-foot">${f.notes ? esc(f.notes) + ' &nbsp;·&nbsp; ' : ''}${esc(f.by || '')} ${esc(f.date || '')} ${esc(f.time || '')}</div>
+        </div>`;
+      const older = pt.feedings.slice(1).map(o => `<div class="row static"><span class="row-txt"><span class="row-main">${esc(o.type)}</span><span class="row-sub">${o.type.startsWith('NPO') ? 'NPO' : `${o.vol} mL ${esc(o.freqLabel)} · ${o.mlKgDay.toFixed(1)} mL/kg/day`} · ${esc(o.by || '')} ${esc(o.date || '')}</span></span></div>`).join('');
+      container.innerHTML = cur + (older ? `<h2 class="sec">Earlier orders · ${pt.feedings.length - 1}</h2><div class="group">${older}</div>` : '');
     }
 
     function renderAlarmsLog() {
