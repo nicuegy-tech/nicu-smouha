@@ -817,6 +817,7 @@
     .mini-select { min-height: 38px; width: auto; padding: 6px 30px 6px 10px; font-size: 14px; }
     .link-btn.danger { color: #b91c1c; }
     .seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .seg.calc-modes { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 2px; }
     .seg button[aria-checked="true"], .seg button.on { background: #fff; color: var(--text); font-weight: 600; }
     .invite-card { border-color: #99d5cc; }
     #inviteUrl { font-size: 13px; }
@@ -3178,7 +3179,7 @@
 
     // --- CALCULATORS ---
     let calcMode = 'dose';
-    const calcVals = { baby: '', tf: '', feed: '', medml: '', aa: '', natype: 'Na3%', na: '', k: '', ca: '', ph: '', tgir: '', line: 'Central Line', w: '', dk: '', conc: '', mlkg: '', feeds: '8', dex: '', rate: '', gir: '' };
+    const calcVals = { baby: '', tf: '', feed: '', medml: '', aa: '', natype: 'Na3%', na: '', k: '', ca: '', ph: '', tgir: '', line: 'Central Line', w: '', dk: '', conc: '', mlkg: '', feeds: '8', dex: '', rate: '', gir: '', imgs: '', iml: '', idose: '', irate: '', iunit: 'min', gaw: '', gad: '', dob: '', fkcal: '', cgir: '', aag: '', lipml: '', nacur: '', natgt: '', nafac: '', hcur: '', htgt: '', bvol: '', hdon: '' };
     function setCalcMode(m) { calcMode = m; renderCalc(); }
     function calcInput(id, label, key, extra = '') {
       return `<div class="fld"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(calcVals[key])}" oninput="calcVals['${key}']=this.value;calcUpdate()" ${extra}></div>`;
@@ -3187,7 +3188,7 @@
       const box = document.getElementById('calcContent');
       if (!box) return;
       const babies = activePatients();
-      const modes = [['dose', 'Dose'], ['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN']];
+      const modes = [['dose', 'Dose'], ['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN'], ['inf', 'Infusion'], ['age', 'Age / GA'], ['kcal', 'Calories'], ['na', 'Sodium'], ['blood', 'Blood']];
       let form = '';
       if (calcMode === 'dose') form = `<div class="fld-row">${calcInput('cDk', 'Dose per kg', 'dk')}${calcInput('cConc', 'Concentration (per mL)', 'conc', 'placeholder="optional"')}</div>`;
       if (calcMode === 'fluids') form = `<div class="fld-row">${calcInput('cMl', 'mL/kg/day', 'mlkg')}<div class="fld"><label for="cFeeds">Feeds per day</label><select id="cFeeds" onchange="calcVals.feeds=this.value;calcUpdate()">${[['12', 'q2h · 12'], ['8', 'q3h · 8'], ['6', 'q4h · 6']].map(([v, t]) => `<option value="${v}" ${calcVals.feeds === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>`;
@@ -3200,20 +3201,65 @@
           <div class="fld-row">${calcInput('cK', 'KCl', 'k')}${calcInput('cCa', 'Calcium', 'ca')}</div>
           <div class="fld-row">${calcInput('cPh', 'Phosphate', 'ph')}<div></div></div>`;
       if (calcMode === 'gir') form = `<div class="fld-row">${calcInput('cDex', 'Dextrose %', 'dex')}${calcInput('cRate', 'Rate (mL/hr)', 'rate')}</div>${calcInput('cGir', 'Target GIR (mg/kg/min), to find the dextrose %', 'gir', 'placeholder="optional"')}`;
+      if (calcMode === 'inf') form = `
+          <div class="fld-row">${calcInput('cImg', 'Drug in syringe (mg)', 'imgs')}${calcInput('cIml', 'Made up to (mL)', 'iml')}</div>
+          <div class="fld"><label for="cIunit">Dose unit</label><select id="cIunit" onchange="calcVals.iunit=this.value;renderCalc()">${[['min', 'mcg/kg/min'], ['hr', 'mcg/kg/hr']].map(([v, t]) => `<option value="${v}" ${calcVals.iunit === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+          <div class="fld-row">${calcInput('cIdose', 'Dose (' + (calcVals.iunit === 'hr' ? 'mcg/kg/hr' : 'mcg/kg/min') + ')', 'idose')}${calcInput('cIrate', 'or rate (mL/hr)', 'irate', 'placeholder="optional"')}</div>`;
+      if (calcMode === 'age') form = `
+          <div class="fld-row">${calcInput('cGaw', 'GA at birth: weeks', 'gaw')}${calcInput('cGad', 'and days', 'gad', 'placeholder="0"')}</div>
+          <div class="fld"><label for="cDob">Date of birth</label><input id="cDob" type="date" value="${esc(calcVals.dob)}" max="${todayISO()}" oninput="calcVals.dob=this.value;calcUpdate()"></div>`;
+      if (calcMode === 'kcal') form = `
+          <div class="sheet-sec" style="margin-top:6px;">Feeds</div>
+          <div class="fld-row">${calcInput('cFeed', 'Feeds (mL/kg/day)', 'feed')}${calcInput('cFkcal', 'Milk kcal per 100 mL', 'fkcal', 'placeholder="from the milk label"')}</div>
+          <div class="sheet-sec" style="margin-top:6px;">TPN</div>
+          <div class="fld-row">${calcInput('cCgir', 'GIR (mg/kg/min)', 'cgir')}${calcInput('cAag', 'Amino acids (g/kg/day)', 'aag')}</div>
+          <div class="fld-row">${calcInput('cLip', 'Lipid 20% (mL/kg/day)', 'lipml')}<div></div></div>`;
+      if (calcMode === 'na') form = `
+          <div class="fld-row">${calcInput('cNacur', 'Current Na (mmol/L)', 'nacur')}${calcInput('cNatgt', 'Target Na (mmol/L)', 'natgt')}</div>
+          ${calcInput('cNafac', 'Body water factor (L/kg), your unit\'s value', 'nafac', 'placeholder="unit value"')}`;
+      if (calcMode === 'blood') form = `
+          <div class="fld-row">${calcInput('cHcur', 'Current Hct (%)', 'hcur')}${calcInput('cHtgt', 'Target Hct (%)', 'htgt')}</div>
+          <div class="fld-row">${calcInput('cBvol', 'Blood volume (mL/kg), unit value', 'bvol', 'placeholder="unit value"')}${calcInput('cHdon', 'Donor bag Hct (%)', 'hdon', 'placeholder="from the bag"')}</div>`;
+      const hints = {
+        tpn: 'Same maths as the TPN tab: fluids − feeds − meds = TPN volume. Additives come out of it, the rest is glucose. Glucose is mixed from G5 / G10 / G25 to reach the target GIR.',
+        gir: 'GIR = dextrose % × rate (mL/hr) ÷ (6 × weight).',
+        fluids: 'mL/day = mL/kg/day × weight. mL/hr = mL/day ÷ 24.',
+        dose: 'Dose = dose per kg × weight. Volume = dose ÷ concentration.',
+        inf: 'Concentration = mg × 1000 ÷ mL. Rate (mL/hr) = dose × weight × 60 ÷ concentration (÷ 1 for mcg/kg/hr).',
+        age: 'Day of life counts the birth day as day 0, like the baby page. PMA = GA at birth + age. Corrected age = PMA − 40 weeks.',
+        kcal: 'Feeds: mL × kcal/100 mL. Glucose: GIR × 1.44 × 3.4. Amino acids: g × 4. Lipid 20%: 2 kcal per mL.',
+        na: 'Na deficit (mmol) = (target − current) × factor × weight. NaCl 3% = 0.513 mmol/mL, NS = 0.154 mmol/mL. Rate of correction follows your unit protocol.',
+        blood: 'Volume (mL) = weight × blood volume per kg × (target Hct − current Hct) ÷ donor Hct.'
+      };
+      const noW = calcMode === 'age';
       box.innerHTML = `
         <div class="page-hdr"><h1>Calculators</h1><span class="sub">Quick bedside maths. Nothing here is saved or sent.</span></div>
-        <div class="seg" role="tablist" style="margin-bottom:12px;grid-template-columns:repeat(4,minmax(0,1fr));">${modes.map(([k, t]) => `<button type="button" role="tab" aria-selected="${calcMode === k}" class="${calcMode === k ? 'on' : ''}" onclick="setCalcMode('${k}')">${t}</button>`).join('')}</div>
+        <div class="seg calc-modes" role="tablist" style="margin-bottom:12px;">${modes.map(([k, t]) => `<button type="button" role="tab" aria-selected="${calcMode === k}" class="${calcMode === k ? 'on' : ''}" onclick="setCalcMode('${k}')">${t}</button>`).join('')}</div>
         <div class="calc-card">
           <div class="fld-row">
-            <div class="fld"><label for="cBaby">Baby</label><select id="cBaby" onchange="calcVals.baby=this.value;const p=state.patients.find(x=>x.id===this.value);if(p){calcVals.w=String(p.weight);document.getElementById('cW').value=p.weight;calcVals.feed=String(getCurrentFeedingMlKgDay(p)||'');const f=document.getElementById('cFeed');if(f)f.value=calcVals.feed;}calcUpdate()"><option value="">Any weight</option>${babies.map(p => `<option value="${esc(p.id)}" ${calcVals.baby === p.id ? 'selected' : ''}>${esc(p.name)} · ${esc(p.weight)} kg</option>`).join('')}</select></div>
-            ${calcInput('cW', 'Weight (kg)', 'w')}
+            <div class="fld"><label for="cBaby">Baby</label><select id="cBaby" onchange="calcVals.baby=this.value;calcPickBaby(this.value)"><option value="">Any weight</option>${babies.map(p => `<option value="${esc(p.id)}" ${calcVals.baby === p.id ? 'selected' : ''}>${esc(p.name)} · ${esc(p.weight)} kg</option>`).join('')}</select></div>
+            ${noW ? '<div></div>' : calcInput('cW', 'Weight (kg)', 'w')}
           </div>
           ${form}
           <div class="calc-out" id="calcOut"></div>
         </div>
-        <p class="hint">${calcMode === 'tpn' ? 'Same maths as the TPN tab: fluids − feeds − meds = TPN volume. Additives come out of it, the rest is glucose. Glucose is mixed from G5 / G10 / G25 to reach the target GIR.' : calcMode === 'gir' ? 'GIR = dextrose % × rate (mL/hr) ÷ (6 × weight).' : calcMode === 'fluids' ? 'mL/day = mL/kg/day × weight. mL/hr = mL/day ÷ 24.' : 'Dose = dose per kg × weight. Volume = dose ÷ concentration.'}</p>`;
+        <p class="hint">${hints[calcMode]}</p>`;
       calcUpdate();
     }
+    function calcPickBaby(id) {
+      calcVals.baby = id;
+      const p = state.patients.find(x => x.id === id);
+      if (p) {
+        calcVals.w = String(p.weight);
+        const fm = getCurrentFeedingMlKgDay(p);
+        calcVals.feed = fm ? String(fm) : '';
+        const m = String(p.ga || '').match(/(\d+)\s*(?:\+\s*(\d+))?/);
+        if (m) { calcVals.gaw = m[1]; calcVals.gad = m[2] || ''; }
+        calcVals.dob = p.dob || '';
+      }
+      renderCalc();
+    }
+    function wdStr(days) { const d = Math.round(days); return `${Math.floor(d / 7)}w + ${d % 7}d`; }
     function calcUpdate() {
       const out = document.getElementById('calcOut');
       if (!out) return;
@@ -3222,7 +3268,47 @@
       const res = (v, l, warn) => `<div class="calc-res ${warn ? 'warn' : ''}"><b>${v}</b><span>${l}</span></div>`;
       const f = (x, d = 2) => isFinite(x) ? String(+x.toFixed(d)) : '—';
       let html = '';
+      if (calcMode === 'age') {
+        const gaDays = n('gaw') * 7 + (isFinite(n('gad')) ? n('gad') : 0);
+        if (!(n('gaw') > 0) || !calcVals.dob) { out.innerHTML = '<p class="hint" style="margin:0;">Enter GA at birth and date of birth, or choose a baby.</p>'; return; }
+        const age = daysBetween(calcVals.dob, todayISO());
+        if (!(age >= 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Date of birth is in the future.</p>'; return; }
+        const pma = gaDays + age;
+        html = res(String(age), 'day of life') + res(wdStr(age), 'chronological age') + res(wdStr(pma), 'postmenstrual age (PMA)')
+          + res(pma >= 280 ? wdStr(pma - 280) : 'Not yet 40w', 'corrected age');
+        out.innerHTML = html; return;
+      }
       if (!(w > 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Enter the weight or choose a baby.</p>'; return; }
+      if (calcMode === 'inf') {
+        const conc = n('imgs') * 1000 / n('iml');
+        const per = calcVals.iunit === 'hr' ? 1 : 60;
+        const unit = calcVals.iunit === 'hr' ? 'mcg/kg/hr' : 'mcg/kg/min';
+        if (!(conc > 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Enter the drug amount and the volume.</p>'; return; }
+        html = res(f(conc, 1), 'mcg per mL');
+        if (n('idose') > 0) html += res(f(n('idose') * w * per / conc, 2) + ' mL/hr', 'rate for ' + f(n('idose'), 3) + ' ' + unit);
+        if (n('irate') > 0) html += res(f(n('irate') * conc / (w * per), 3), unit + ' at ' + f(n('irate'), 2) + ' mL/hr');
+      }
+      if (calcMode === 'kcal') {
+        const v0 = k => (isFinite(n(k)) ? n(k) : 0);
+        const ent = v0('feed') * v0('fkcal') / 100;
+        const glu = v0('cgir') * 1.44 * 3.4, aa = v0('aag') * 4, lip = v0('lipml') * 2;
+        const par = glu + aa + lip;
+        html = res(f(ent + par, 0), 'total kcal/kg/day') + res(f(ent, 0), 'from feeds') + res(f(par, 0), 'from TPN')
+          + res(`${f(glu, 0)} · ${f(aa, 0)} · ${f(lip, 0)}`, 'glucose · AA · lipid');
+        if (v0('feed') > 0 && !(v0('fkcal') > 0)) html += `<p class="hint" style="grid-column:1/-1;margin:0;">Add the milk's kcal per 100 mL to count the feeds.</p>`;
+      }
+      if (calcMode === 'na') {
+        const def = (n('natgt') - n('nacur')) * n('nafac') * w;
+        if (!(n('nafac') > 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Enter current Na, target Na and your unit\'s body water factor.</p>'; return; }
+        if (!(def > 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Target Na must be higher than current Na.</p>'; return; }
+        html = res(f(def, 1) + ' mmol', 'Na deficit') + res(f(def / 0.513, 1) + ' mL', 'as NaCl 3%') + res(f(def / 0.154, 1) + ' mL', 'as NS 0.9%');
+      }
+      if (calcMode === 'blood') {
+        const vol = w * n('bvol') * (n('htgt') - n('hcur')) / n('hdon');
+        if (!(n('bvol') > 0) || !(n('hdon') > 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Enter Hct values, your unit\'s blood volume per kg and the donor bag Hct.</p>'; return; }
+        if (!(vol > 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Target Hct must be higher than current Hct.</p>'; return; }
+        html = res(f(vol, 0) + ' mL', 'volume to give') + res(f(vol / w, 1) + ' mL/kg', 'per kg');
+      }
       if (calcMode === 'dose') {
         const dose = n('dk') * w;
         html = res(f(dose, 3), 'per dose (same unit as the dose per kg)');
