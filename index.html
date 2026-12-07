@@ -1315,6 +1315,11 @@
     #ringScreen { padding-top: calc(28px + var(--sat)); }
     #authScreen { padding-top: calc(16px + var(--sat)) !important; }
     .modal-backdrop { padding-top: calc(24px + var(--sat)); }
+
+    #alarmBanner { cursor: default; padding: 0 8px 0 0; }
+    #alarmBanner .al-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px 6px 16px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .al-unmute { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.7); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .al-unmute[hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -1387,11 +1392,14 @@
   </header>
 
   <!-- Open alarms: one red line under the header -->
-  <button id="alarmBanner" type="button" onclick="switchTab('alerts')" style="display:none;">
-    <span class="al-dot" aria-hidden="true"></span>
-    <span id="alarmBannerMsg" class="al-msg"></span>
-    <span class="al-go">Review ›</span>
-  </button>
+  <div id="alarmBanner" role="status" style="display:none;">
+    <button class="al-main" type="button" onclick="switchTab('alerts')">
+      <span class="al-dot" aria-hidden="true"></span>
+      <span id="alarmBannerMsg" class="al-msg"></span>
+      <span class="al-go">Review ›</span>
+    </button>
+    <button class="al-unmute" id="alUnmute" type="button" hidden onclick="unmuteRinging()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Unmute</button>
+  </div>
 
   <!-- Alarm ringing: takes the whole screen until someone acknowledges -->
   <div id="ringScreen" role="alertdialog" aria-labelledby="ringMsg" style="display:none;">
@@ -2542,11 +2550,19 @@
       ring();
       alarmLoopTimer = setInterval(ring, 3000);
     }
-    const mutedAlarmIds = new Set();
+    const mutedAlarmIds = new Set((() => { try { return JSON.parse(localStorage.getItem('nicuMuted') || '[]'); } catch (e) { return []; } })());
+    function saveMuted() { try { localStorage.setItem('nicuMuted', JSON.stringify([...mutedAlarmIds].slice(-50))); } catch (e) {} }
+    function unmuteRinging() {
+      mutedAlarmIds.clear(); saveMuted();
+      checkOpenAlarms();
+      renderAlarmLine();
+      showToastMessage('Unmuted.');
+    }
     function muteRinging() {
       openAlarms().forEach(a => mutedAlarmIds.add(a.id));
+      saveMuted();
       stopRingingAlarm();
-      showToastMessage('Muted on this phone. The alarm stays open until someone acknowledges it.');
+      showToastMessage('Muted on this phone. Tap Unmute to hear it again.');
     }
     function stopRingingAlarm() {
       if (alarmLoopTimer) { clearInterval(alarmLoopTimer); alarmLoopTimer = null; }
@@ -2618,7 +2634,8 @@
       const open = openAlarms().filter(a => a.createdBy !== mine);
       if (!open.length || alarmLoopTimer) { line.style.display = 'none'; return; }
       document.getElementById('alarmBannerMsg').innerHTML =
-        `<strong>${open.length > 1 ? open.length + ' open' : 'Open'}</strong> · ${esc(bidi(open[0].message))}`;
+        `<strong>${open.length > 1 ? open.length + ' open' : 'Open'}</strong>${open.some(a => mutedAlarmIds.has(a.id)) ? ' · Muted' : ''} · ${esc(bidi(open[0].message))}`;
+      document.getElementById('alUnmute').hidden = !open.some(a => mutedAlarmIds.has(a.id));
       line.style.display = 'flex';
     }
     // Wrap Arabic runs and Arabic digits so mixed Arabic/English lines keep their order
