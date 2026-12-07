@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1283,6 +1283,30 @@
 
     .bh-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .bt-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+
+    /* iPhone: date and time fields stay inside their column */
+    input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; text-align: left; min-height: 44px; }
+    input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+    .fld, .fld-row > * { min-width: 0; }
+    /* more room under the main buttons on phones */
+    @media (max-width: 640px) {
+      .of-foot, .modal-foot { padding-top: 14px; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+      /* smaller medication labels on phones */
+      .med-label-ticket.lbl { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; }
+      .lbl-top { font-size: 10px; padding-bottom: 6px; }
+      .lbl-n { font-size: 11px; padding: 1px 6px; }
+      .lbl-drug { margin-top: 8px; }
+      .lbl-drug b, .lbl-dose { font-size: 16px; }
+      .lbl-sub { font-size: 13px; }
+      .lbl-grid { gap: 6px 10px; margin-top: 8px; padding-top: 8px; }
+      .lbl-grid span { font-size: 10px; }
+      .lbl-grid b { font-size: 13px; }
+      .lbl-note { font-size: 12px; margin-top: 8px; padding: 5px 8px; }
+      .lbl-sum { padding: 10px 12px; gap: 6px; }
+      .lbl-sum-total { font-size: 13px; }
+      .lbl-sum-row b { font-size: 13px; }
+      .lbl-times i { font-size: 11px; padding: 1px 6px; }
+    }
   </style>
 </head>
 <body>
