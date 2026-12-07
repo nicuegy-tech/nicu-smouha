@@ -51,7 +51,7 @@ async function pushBatch(alarms: Alarm[], subs: Sub[]) {
     const top = mine[0];
     const n = Math.max(...mine.map((a) => a.push_count));
     const payload = JSON.stringify({
-      title: n > 1 ? `🚨 NICU ALARM — not acknowledged (${n}/5)` : "🚨 NICU ALARM",
+      title: n > 1 ? `🚨 Team alarm — not acknowledged (${n}/5)` : "🚨 Team alarm",
       body: top.message + (mine.length > 1 ? `\n+${mine.length - 1} more open alarm(s)` : "") +
         "\nOpen the app and tap Acknowledge.",
       alarmId: top.id,

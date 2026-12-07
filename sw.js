@@ -5,7 +5,7 @@ self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim(
 self.addEventListener('push', (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data && event.data.text() }; }
-  const title = data.title || '🚨 NICU Team Alert';
+  const title = data.title || '🚨 Team alert';
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     wins.forEach(c => c.postMessage({ type: 'PUSH_ALARM', alarmId: data.alarmId }));

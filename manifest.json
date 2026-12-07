@@ -1,6 +1,6 @@
 {
-  "name": "Smouha NICU Workflow",
-  "short_name": "NICU",
+  "name": "Smouha University Hospital",
+  "short_name": "Smouha",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

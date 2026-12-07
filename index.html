@@ -1329,7 +1329,7 @@
     <div class="card" style="max-width:420px;width:100%;margin:0;">
       <div style="text-align:center;margin-bottom:12px;">
         <div style="font-size:2rem;">🏥</div>
-        <h2 style="font-size:1.15rem;">Smouha University Hospital — NICU</h2>
+        <h2 style="font-size:1.15rem;">Smouha University Hospital</h2>
         <div style="font-size:0.82rem;color:var(--muted);" id="authSubtitle">Sign in with your staff account</div>
       </div>
       <div id="authConfigWarning" class="alert-box alert-danger" style="display:none;margin-bottom:10px;">
@@ -1386,8 +1386,8 @@
   <!-- Header -->
   <header id="appHeader">
     <button class="hdr-icon" id="hdrMenuBtn" type="button" onclick="toggleSidebar()" aria-label="Open menu" aria-controls="sidebar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button class="hdr-back" id="hdrBackBtn" type="button" onclick="switchTab('home')" style="display:none;">‹ Babies</button>
-    <span class="hdr-title" id="hdrTitle">Babies</span>
+    <button class="hdr-back" id="hdrBackBtn" type="button" onclick="switchTab('home')" style="display:none;">‹ Patients</button>
+    <span class="hdr-title" id="hdrTitle">Patients</span>
     <button class="hdr-icon" id="bellBtn" type="button" onclick="switchTab('alerts')" aria-label="Activity"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="bell-count" id="alarmCountBadge" style="display:none;">0</span></button>
   </header>
 
@@ -1431,7 +1431,7 @@
       </button>
     </div>
     <div class="sb-section">Ward</div>
-    <button class="sb-item" type="button" id="nav-home" onclick="switchTab('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Babies</span><span class="sb-count" id="sbTodoCount"></span></button>
+    <button class="sb-item" type="button" id="nav-home" onclick="switchTab('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Patients</span><span class="sb-count" id="sbTodoCount"></span></button>
     <button class="sb-item" type="button" id="nav-handover" onclick="switchTab('handover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Handover</span></button>
     <button class="sb-item" type="button" id="nav-alerts" onclick="switchTab('alerts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span><span class="sb-count" id="sbAlarmCount"></span></button>
     <button class="sb-item" type="button" id="nav-archive" onclick="switchTab('archive')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8M10 12h4"/></svg><span>Archive</span></button>
@@ -1456,7 +1456,7 @@
     <!-- Active Patient Context Strip -->
     <div id="babyHead" style="display:none;">
       <div class="bh-top"><span class="av av-solid" id="bhAv">—</span><div class="bh-txt"><strong id="bhName">—</strong><span id="bhMeta"></span></div><span id="bhStatus"></span></div>
-      <nav class="bh-tabs" aria-label="Baby sections">
+      <nav class="bh-tabs" aria-label="Patient sections">
         <button type="button" id="bt-meds" onclick="switchTab('meds')">Meds</button>
         <button type="button" id="bt-feeding" onclick="switchTab('feeding')">Feeding</button>
         <button type="button" id="bt-tpn" onclick="switchTab('tpn')">TPN</button>
@@ -1587,9 +1587,9 @@
   <div class="modal-backdrop form-modal" id="addBabyModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <section class="of of-in-modal">
-        <div class="of-head"><div><h2>Add baby</h2><p>Fields with * are required. Everything can be edited later from the Info tab.</p></div><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('addBabyModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="of-head"><div><h2>Add patient</h2><p>Fields with * are required. Everything can be edited later from the Info tab.</p></div><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('addBabyModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="of-sec">
-          <div class="of-lbl">Baby</div>
+          <div class="of-lbl">Patient</div>
           <div class="fld"><label for="ptName">Name *</label><input type="text" id="ptName" placeholder="e.g. Baby of Sara" /></div>
           <div class="fld-row">
             <div class="fld"><label for="ptFile">File number (MRN) *</label><input type="text" id="ptFile" placeholder="e.g. MRN-2026-104" /></div>
@@ -1609,7 +1609,7 @@
           <div class="fld"><label for="ptDiagnosis">Diagnosis</label><input type="text" id="ptDiagnosis" placeholder="e.g. RDS, prematurity" /></div>
           <div class="fld"><label for="ptMaternal">Maternal history</label><input type="text" id="ptMaternal" placeholder="e.g. 28y G2P1, PROM 18h" /></div>
         </div>
-        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeModal('addBabyModal')">Cancel</button><button class="btn btn-primary" type="button" onclick="addPatientAndOpen()">Save baby</button></div>
+        <div class="of-foot"><button class="btn btn-secondary" type="button" onclick="closeModal('addBabyModal')">Cancel</button><button class="btn btn-primary" type="button" onclick="addPatientAndOpen()">Save patient</button></div>
       </section>
     </div>
   </div>
@@ -1729,10 +1729,10 @@
   <div class="modal-backdrop" id="editPatientModal" role="dialog" aria-modal="true" aria-labelledby="editPtTitle">
     <div class="modal-card">
       <span class="sheet-grab"></span>
-      <div class="modal-hdr"><h3 id="editPtTitle">Edit baby details</h3><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('editPatientModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="modal-hdr"><h3 id="editPtTitle">Edit patient details</h3><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('editPatientModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="modal-body">
         <input type="hidden" id="editPtId" />
-        <div class="fld"><label for="editPtName">Baby name *</label><input type="text" id="editPtName" /></div>
+        <div class="fld"><label for="editPtName">Patient name *</label><input type="text" id="editPtName" /></div>
         <div class="fld-row">
           <div class="fld"><label for="editPtFile">MRN *</label><input type="text" id="editPtFile" /></div>
           <div class="fld"><label for="editPtWeight">Weight (kg) *</label><input type="number" step="0.001" inputmode="decimal" id="editPtWeight" /></div>
@@ -2215,7 +2215,7 @@
         const fromMe = a && currentUser && a.created_by === currentUser.id && !a.origin_endpoint;
         if (a && currentUser && !fromThisPhone && !fromMe) {
           startRingingAlarm(a.message);
-          if (!pushActive) sendSystemNotification('🚨 NICU ALARM', a.message);  // push already shows one
+          if (!pushActive) sendSystemNotification('🚨 Team alarm', a.message);  // push already shows one
         }
         scheduleReload();
       });
@@ -2683,15 +2683,15 @@
       document.getElementById('sbTodoCount').textContent = todo || '';
       const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
       const head = `
-        <div class="page-hdr"><h1>Babies</h1><span class="sub">${esc(today)}</span></div>
+        <div class="page-hdr"><h1>Patients</h1><span class="sub">${esc(today)}</span></div>
         <div class="home-sum">
-          <button type="button" class="hs-item" onclick="fbSet('home','all')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="hs-txt"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Baby' : 'Babies'} in the unit</span></span></button>
+          <button type="button" class="hs-item" onclick="fbSet('home','all')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="hs-txt"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Patient' : 'Patients'} in the unit</span></span></button>
           <button type="button" class="hs-item ${pend.length ? 'warn' : ''}" onclick="fbSet('home','needs')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg></span><span class="hs-txt"><span class="hs-num">${pend.length}</span><span class="hs-lbl">Order${pend.length === 1 ? '' : 's'} to accept</span></span></button>
           <button type="button" class="hs-item ${alarmsOpen.length ? 'crit' : ''}" onclick="switchTab('alerts')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><span class="hs-txt"><span class="hs-num">${alarmsOpen.length}</span><span class="hs-lbl">Open alarm${alarmsOpen.length === 1 ? '' : 's'}</span></span></button>
         </div>`;
       if (!fbShell('homeContent', 'home', head, 'Search name, MRN or diagnosis')) return;
       const box = document.getElementById('homeContent');
-      if (!box.querySelector('.cta-bar')) box.insertAdjacentHTML('beforeend', `<div class="cta-bar cta-add"><button class="btn btn-primary btn-cta" type="button" onclick="openAddBaby()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add baby</span></button></div>`);
+      if (!box.querySelector('.cta-bar')) box.insertAdjacentHTML('beforeend', `<div class="cta-bar cta-add"><button class="btn btn-primary btn-cta" type="button" onclick="openAddBaby()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add patient</span></button></div>`);
       FB_DRAW.home = drawHome;
       drawHome();
     }
@@ -2713,10 +2713,10 @@
         : `<span class="tag warn">${pendBy[p.id]} to accept</span>`;
       let html = '';
       const general = alarmsOpen.filter(a => !a.patientId || !act.some(p => p.id === a.patientId));
-      if (general.length && !st.q) html += `<button class="notice" type="button" onclick="switchTab('alerts')"><strong>${general.length} open alarm${general.length > 1 ? 's' : ''}</strong> not linked to a baby · Review ›</button>`;
+      if (general.length && !st.q) html += `<button class="notice" type="button" onclick="switchTab('alerts')"><strong>${general.length} open alarm${general.length > 1 ? 's' : ''}</strong> not linked to a patient · Review ›</button>`;
       if (needs.length) html += `<h2 class="sec">Needs you now · ${needs.length}</h2><div class="group">${needs.map(p => babyRow(p, tagFor(p))).join('')}</div>`;
       if (stable.length) html += `<h2 class="sec">${needs.length || st.f === 'stable' ? 'Stable' : 'In the unit'} · ${stable.length}</h2><div class="group">${stable.map(p => babyRow(p)).join('')}</div>`;
-      list.innerHTML = rows.length ? html : (html + fbEmpty('home', 'No babies in the unit. Tap “Add baby” to admit the first one.'));
+      list.innerHTML = rows.length ? html : (html + fbEmpty('home', 'No patients in the unit. Tap “Add patient” to admit the first one.'));
     }
     async function addPatientAndOpen() {
       const before = state.patients.length;
@@ -2754,7 +2754,7 @@
       if (!p || !box) return;
       const active = p.status === 'active';
       box.innerHTML = `
-        <div class="sec-row"><h2 class="sec">Baby details</h2><button class="link-btn" type="button" onclick="openEditPatientModal('${esc(p.id)}')">Edit</button></div>
+        <div class="sec-row"><h2 class="sec">Patient details</h2><button class="link-btn" type="button" onclick="openEditPatientModal('${esc(p.id)}')">Edit</button></div>
         <div class="group">
           ${infoRow('MRN', p.fileNumber)}
           ${infoRow('Date of birth', p.dob)}
@@ -2776,7 +2776,7 @@
             <button class="btn btn-secondary btn-lg" type="button" onclick="archivePatient('${esc(p.id)}','discharged')">Discharged</button>
             <button class="btn btn-outline-danger btn-lg" type="button" onclick="archivePatient('${esc(p.id)}','died')">Died</button>
           </div>
-          <p class="hint">The baby moves to Archive with all orders kept. You can restore from there.</p>`
+          <p class="hint">The patient moves to Archive with all orders kept. You can restore from there.</p>`
         : `<h2 class="sec">Archive</h2>
           <div class="two-btn"><button class="btn btn-secondary btn-lg" type="button" onclick="restorePatient('${esc(p.id)}')">↩ Restore to the unit</button></div>`}`;
     }
@@ -2784,7 +2784,7 @@
     // --- MEDS ---
     function openMedForm() {
       const p = getActivePatient();
-      if (p && p.status !== 'active') return showToastMessage('This baby is in the Archive. Restore the baby to add orders.');
+      if (p && p.status !== 'active') return showToastMessage('This patient is in the Archive. Restore the patient to add orders.');
       updateMedCalcPreview();
       const el = document.getElementById('medModal');
       el._onClose = () => { if (editingMedId) cancelEditMed(); };
@@ -2814,13 +2814,13 @@
     }
     function openFeedForm() {
       const p = getActivePatient();
-      if (!p || p.status !== 'active') return showToastMessage('This baby is in the Archive. Restore the baby to add orders.');
+      if (!p || p.status !== 'active') return showToastMessage('This patient is in the Archive. Restore the patient to add orders.');
       recalcFeeding();
       openModal('feedModal');
     }
     function openTpnForm() {
       const p = getActivePatient();
-      if (!p || p.status !== 'active') return showToastMessage('This baby is in the Archive. Restore the baby to add orders.');
+      if (!p || p.status !== 'active') return showToastMessage('This patient is in the Archive. Restore the patient to add orders.');
       lastTpnBudgetKey = '';
       renderGlucoseRows();
       openModal('tpnModal');
@@ -2860,7 +2860,7 @@
     function renderMeds() {
       const p = getActivePatient();
       const box = document.getElementById('medListContainer');
-      if (!p) { box.innerHTML = '<p class="empty-note">Select a baby to view medications.</p>'; document.getElementById('navSubMeds').textContent = '0 Orders'; return; }
+      if (!p) { box.innerHTML = '<p class="empty-note">Select a patient to view medications.</p>'; document.getElementById('navSubMeds').textContent = '0 Orders'; return; }
       const active = p.meds.filter(m => m.status === 'active');
       document.getElementById('navSubMeds').textContent = `${active.length} Active`;
       const pending = active.filter(m => !m.acceptedByDoctor);
@@ -2931,7 +2931,7 @@
       const { data: adm } = await sb.rpc('invite_access', { p_token: inviteToken() });
       row.is_admin = adm === true;
       inviteRoleLabel = ROLE_LABEL[row.role] || 'Clinical pharmacist';
-      intro.innerHTML = `You're invited to join the NICU team as <strong>${esc(ROLE_LABEL[row.role] || row.role)}${row.is_admin ? ' (admin)' : ''}</strong>. Fill in your details. The link works once.`;
+      intro.innerHTML = `You're invited to join the team as <strong>${esc(ROLE_LABEL[row.role] || row.role)}${row.is_admin ? ' (admin)' : ''}</strong>. Fill in your details. The link works once.`;
     }
     let inviteRoleLabel = '';
     async function submitInvite() {
@@ -3116,7 +3116,7 @@
         c.disabled = admin;
         c.closest('.tgl').classList.toggle('off', admin);
       });
-      document.getElementById('usPagesHint').textContent = admin ? 'Admins see every page, plus Users.' : 'Babies and Account are always on. Pages that are off are hidden from the menu.';
+      document.getElementById('usPagesHint').textContent = admin ? 'Admins see every page, plus Users.' : 'Patients and Account are always on. Pages that are off are hidden from the menu.';
     }
     function openUserSheet(id) {
       const u = usersCache.find(x => x.id === id);
@@ -3224,7 +3224,7 @@
       catch (e) { showToastMessage('Select the link and copy it.'); }
     }
     async function shareInvite() {
-      try { await navigator.share({ title: 'NICU Smouha', text: 'Create your account for the NICU app:', url: lastInviteUrl }); } catch (e) {}
+      try { await navigator.share({ title: 'Smouha University Hospital', text: 'Create your account for the app:', url: lastInviteUrl }); } catch (e) {}
     }
     async function revokeInvite(id) {
       if (!(await uiConfirm('Cancel this invite link?', 'Nobody will be able to use it.', 'Cancel link', true))) return;
@@ -3276,14 +3276,14 @@
     function babyHandoverHtml(pid) {
       const list = (state.handover || []).filter(n => n.patientId === pid).slice(0, 3);
       return list.length ? `<div class="ho-list">${list.map(n => hoItem(n, false)).join('')}</div>`
-        : '<p class="hint" style="margin-top:0;">No handover notes for this baby yet.</p>';
+        : '<p class="hint" style="margin-top:0;">No handover notes for this patient yet.</p>';
     }
     function renderHandover() {
       const box = document.getElementById('handoverContent');
       if (!box) return;
       if (state.extrasMissing) { box.innerHTML = '<div class="page-hdr"><h1>Handover</h1></div><p class="empty-note">Handover is being set up on the server. Try again in a few minutes.</p>'; return; }
       const head = `<div class="page-hdr"><h1>Handover</h1><span class="sub">Notes for the next shift. Now: ${esc(SHIFT_LABEL[currentShift()])}.</span></div>`;
-      if (!fbShell('handoverContent', 'handover', head, 'Search notes, baby or name')) return;
+      if (!fbShell('handoverContent', 'handover', head, 'Search notes, patient or name')) return;
       FB_DRAW.handover = drawHandover;
       drawHandover();
     }
@@ -3295,7 +3295,7 @@
       const found = (state.handover || []).filter(n => { const p = ptOf(n.patientId); return fbMatch('handover', n.note, n.by, p ? p.name : 'whole unit', p && p.fileNumber); });
       const today = todayISO(), cur = currentShift();
       const of = f => f === 'all' ? found : f === 'imp' ? found.filter(n => n.important) : f === 'shift' ? found.filter(n => n.shift === cur && n.date === today) : f === 'unit' ? found.filter(n => !n.patientId) : found.filter(n => n.patientId);
-      fbChips('handover', [['all', 'All', found.length], ['imp', 'Important', of('imp').length], ['shift', 'This shift', of('shift').length], ['babies', 'Babies', of('babies').length], ['unit', 'Whole unit', of('unit').length]]);
+      fbChips('handover', [['all', 'All', found.length], ['imp', 'Important', of('imp').length], ['shift', 'This shift', of('shift').length], ['babies', 'Patients', of('babies').length], ['unit', 'Whole unit', of('unit').length]]);
       const rows = of(st.f);
       let body = '', last = '';
       rows.forEach(n => {
@@ -3310,7 +3310,7 @@
       const babies = activePatients();
       openSheet('Handover note', `
         <div class="fld"><label>Shift</label>${segHtml('hoShift', [['morning', 'Morning'], ['evening', 'Evening'], ['night', 'Night']], currentShift())}</div>
-        <div class="fld"><label for="hoBaby">Baby</label><select id="hoBaby"><option value="">Whole unit</option>${babies.map(p => `<option value="${esc(p.id)}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)} · #${esc(p.fileNumber)}</option>`).join('')}</select></div>
+        <div class="fld"><label for="hoBaby">Patient</label><select id="hoBaby"><option value="">Whole unit</option>${babies.map(p => `<option value="${esc(p.id)}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)} · #${esc(p.fileNumber)}</option>`).join('')}</select></div>
         <div class="fld"><label for="hoNote">Note</label><textarea id="hoNote" class="ta" maxlength="4000" placeholder="What the next shift needs to know"></textarea></div>
         <div class="tgl-list"><label class="tgl"><span class="tgl-txt"><strong>Important</strong><span>Shows highlighted at the top of the shift</span></span><input type="checkbox" id="hoImp"><span class="sw" aria-hidden="true"></span></label></div>`,
         `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
@@ -3329,7 +3329,7 @@
 
     // --- ARCHIVE ---
     function renderArchive() {
-      const head = `<div class="page-hdr"><h1>Archive</h1><span class="sub">Babies who left the unit. All their orders are kept.</span></div>`;
+      const head = `<div class="page-hdr"><h1>Archive</h1><span class="sub">Patients who left the unit. All their orders are kept.</span></div>`;
       if (!fbShell('archiveContent', 'archive', head, 'Search name, MRN or diagnosis')) return;
       FB_DRAW.archive = drawArchive;
       drawArchive();
@@ -3349,7 +3349,7 @@
         body += babyRow(p);
       });
       if (last) body += '</div>';
-      list.innerHTML = body || fbEmpty('archive', 'No babies in the archive yet.');
+      list.innerHTML = body || fbEmpty('archive', 'No patients in the archive yet.');
     }
 
     // --- DRUG REFERENCE ---
@@ -3448,7 +3448,7 @@
       const box = document.getElementById('calcContent');
       if (!box) return;
       const babies = activePatients();
-      const groups = [['Medicines', [['dose', 'Dose'], ['inf', 'Infusion']]], ['Feeds & fluids', [['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN'], ['kcal', 'Calories']]], ['Corrections', [['na', 'Sodium'], ['blood', 'Blood']]], ['Baby', [['age', 'Age / GA']]]];
+      const groups = [['Medicines', [['dose', 'Dose'], ['inf', 'Infusion']]], ['Feeds & fluids', [['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN'], ['kcal', 'Calories']]], ['Corrections', [['na', 'Sodium'], ['blood', 'Blood']]], ['Patient', [['age', 'Age / GA']]]];
       const titles = {
         dose: ['Dose', 'Dose for this weight, and the volume to draw up.'],
         inf: ['Infusion', 'Syringe concentration and pump rate for a continuous drug.'],
@@ -3497,7 +3497,7 @@
         fluids: 'mL/day = mL/kg/day × weight. mL/hr = mL/day ÷ 24.',
         dose: 'Dose = dose per kg × weight. Volume = dose ÷ concentration.',
         inf: 'Concentration = mg × 1000 ÷ mL. Rate (mL/hr) = dose × weight × 60 ÷ concentration (÷ 1 for mcg/kg/hr).',
-        age: 'Day of life counts the birth day as day 0, like the baby page. PMA = GA at birth + age. Corrected age = PMA − 40 weeks.',
+        age: 'Day of life counts the birth day as day 0, like the patient page. PMA = GA at birth + age. Corrected age = PMA − 40 weeks.',
         kcal: 'Feeds: mL × kcal/100 mL. Glucose: GIR × 1.44 × 3.4. Amino acids: g × 4. Lipid 20%: 2 kcal per mL.',
         na: 'Na deficit (mmol) = (target − current) × factor × weight. NaCl 3% = 0.513 mmol/mL, NS = 0.154 mmol/mL. Rate of correction follows your unit protocol.',
         blood: 'Volume (mL) = weight × blood volume per kg × (target Hct − current Hct) ÷ donor Hct.'
@@ -3510,9 +3510,9 @@
           <nav class="calc-nav" aria-label="Calculators">${groups.map(([g, items]) => `<div class="cn-sec">${g}</div>` + items.map(([k, t]) => `<button type="button" class="cn-item ${calcMode === k ? 'on' : ''}" aria-current="${calcMode === k ? 'true' : 'false'}" onclick="setCalcMode('${k}')">${t}</button>`).join('')).join('')}</nav>
           <section class="calc-card" aria-labelledby="calcTitle">
             <div class="calc-head"><h2 id="calcTitle">${title}</h2><p>${desc}</p></div>
-            <div class="calc-lbl">Baby</div>
+            <div class="calc-lbl">Patient</div>
             <div class="fld-row">
-              <div class="fld"><label for="cBaby">Choose a baby</label><select id="cBaby" onchange="calcVals.baby=this.value;calcPickBaby(this.value)"><option value="">No baby</option>${babies.map(p => `<option value="${esc(p.id)}" ${calcVals.baby === p.id ? 'selected' : ''}>${esc(p.name)} · ${esc(p.weight)} kg</option>`).join('')}</select></div>
+              <div class="fld"><label for="cBaby">Choose a patient</label><select id="cBaby" onchange="calcVals.baby=this.value;calcPickBaby(this.value)"><option value="">No patient</option>${babies.map(p => `<option value="${esc(p.id)}" ${calcVals.baby === p.id ? 'selected' : ''}>${esc(p.name)} · ${esc(p.weight)} kg</option>`).join('')}</select></div>
               ${noW ? '<div></div>' : calcInput('cW', 'Weight (kg)', 'w')}
             </div>
             ${form.trim().startsWith('<div class="calc-lbl">') ? '' : '<div class="calc-lbl">Values</div>'}
@@ -3547,7 +3547,7 @@
       let html = '';
       if (calcMode === 'age') {
         const gaDays = n('gaw') * 7 + (isFinite(n('gad')) ? n('gad') : 0);
-        if (!(n('gaw') > 0) || !calcVals.dob) { out.innerHTML = '<p class="calc-empty">Enter GA at birth and date of birth, or choose a baby.</p>'; return; }
+        if (!(n('gaw') > 0) || !calcVals.dob) { out.innerHTML = '<p class="calc-empty">Enter GA at birth and date of birth, or choose a patient.</p>'; return; }
         const age = daysBetween(calcVals.dob, todayISO());
         if (!(age >= 0)) { out.innerHTML = '<p class="calc-empty">Date of birth is in the future.</p>'; return; }
         const pma = gaDays + age;
@@ -3555,7 +3555,7 @@
           + res(pma >= 280 ? wdStr(pma - 280) : 'Not yet 40w', 'corrected age');
         out.innerHTML = html; return;
       }
-      if (!(w > 0)) { out.innerHTML = '<p class="calc-empty">Enter the weight or choose a baby.</p>'; return; }
+      if (!(w > 0)) { out.innerHTML = '<p class="calc-empty">Enter the weight or choose a patient.</p>'; return; }
       const empty = t => { out.innerHTML = `<p class="calc-empty">${t}</p>`; };
       if (calcMode === 'dose' && !(n('dk') > 0)) return empty('Enter the dose per kg.');
       if (calcMode === 'fluids' && !(n('mlkg') > 0)) return empty('Enter mL/kg/day.');
@@ -3704,23 +3704,23 @@
       const outcome = p => p.status === 'active' ? 'In the unit' : (p.status === 'died' ? 'Died' : 'Discharged') + (p.archiveDate ? ' ' + p.archiveDate : '');
       const kpi = (v, l) => `<div class="rep-kpi"><b>${v}</b><span>${l}</span></div>`;
       const avgCensus = babyDays && first <= today ? (babyDays / (daysBetween(first, last) + 1)).toFixed(1) : '0';
-      lastReport = { monthName, kpis: [['Admissions', adm.length], ['Discharged', dis.length], ['Died', died.length], ['Baby-days', babyDays], ['Highest census', peak], ['Average census', avgCensus], ['Average stay (days)', avgStay == null ? '' : avgStay.toFixed(1)], ['Medication orders', orders]],
+      lastReport = { monthName, kpis: [['Admissions', adm.length], ['Discharged', dis.length], ['Died', died.length], ['Patient-days', babyDays], ['Highest census', peak], ['Average census', avgCensus], ['Average stay (days)', avgStay == null ? '' : avgStay.toFixed(1)], ['Medication orders', orders]],
         rows: touched.map(p => { const to = p.status === 'active' ? today : (p.archiveDate || today); return [p.name, p.fileNumber, p.admDate || '', p.status === 'active' ? 'In the unit' : (p.status === 'died' ? 'Died' : 'Discharged'), p.archiveDate || '', Math.max(daysBetween(p.admDate, to), 0), p.diagnosis && p.diagnosis !== 'Not specified' ? p.diagnosis : '']; }) };
       box.innerHTML = `
         <div class="page-hdr"><h1>Reports</h1><span class="sub">Monthly census of the unit.</span></div>
         <div class="fld" style="max-width:260px;"><label for="repMonth">Month</label><input id="repMonth" type="month" value="${esc(reportMonth)}" max="${today.slice(0, 7)}" onchange="reportMonth=this.value||todayISO().slice(0,7);renderReports()"></div>
         <div id="reportPrint">
-          <div class="rep-print-head"><h2 style="margin:0;">Smouha University Hospital · NICU</h2><div>Monthly census · ${esc(monthName)} · printed ${esc(new Date().toLocaleString())}</div></div>
+          <div class="rep-print-head"><h2 style="margin:0;">Smouha University Hospital</h2><div>Monthly census · ${esc(monthName)} · printed ${esc(new Date().toLocaleString())}</div></div>
           <h2 class="sec">${esc(monthName)}${last < `${reportMonth}-${String(lastDay).padStart(2, '0')}` ? ' · so far' : ''}</h2>
           <div class="rep-kpis">
-            ${kpi(adm.length, 'Admissions')}${kpi(dis.length, 'Discharged')}${kpi(died.length, 'Died')}${kpi(babyDays, 'Baby-days')}
+            ${kpi(adm.length, 'Admissions')}${kpi(dis.length, 'Discharged')}${kpi(died.length, 'Died')}${kpi(babyDays, 'Patient-days')}
             ${kpi(peak, 'Highest census')}${kpi(babyDays && first <= today ? (babyDays / (daysBetween(first, last) + 1)).toFixed(1) : '0', 'Average census')}${kpi(avgStay == null ? '—' : avgStay.toFixed(1), 'Average stay (days)')}${kpi(orders, 'Medication orders')}
           </div>
-          <h2 class="sec">Babies in the unit this month · ${touched.length}</h2>
-          ${touched.length ? `<div class="rep-wrap"><table class="rep-table"><thead><tr><th>Baby</th><th>MRN</th><th>Admitted</th><th>Outcome</th><th class="num">Days</th></tr></thead><tbody>
+          <h2 class="sec">Patients in the unit this month · ${touched.length}</h2>
+          ${touched.length ? `<div class="rep-wrap"><table class="rep-table"><thead><tr><th>Patient</th><th>MRN</th><th>Admitted</th><th>Outcome</th><th class="num">Days</th></tr></thead><tbody>
             ${touched.map(p => { const to = p.status === 'active' ? today : (p.archiveDate || today); return `<tr><td>${esc(p.name)}</td><td>${esc(p.fileNumber)}</td><td>${esc(p.admDate || '')}</td><td>${esc(outcome(p))}</td><td class="num">${Math.max(daysBetween(p.admDate, to), 0)}</td></tr>`; }).join('')}
-          </tbody></table></div>` : '<p class="empty-note">No babies in the unit this month.</p>'}
-          <p class="hint">Baby-days: each day a baby spent in the unit. Average stay counts babies who left this month.</p>
+          </tbody></table></div>` : '<p class="empty-note">No patients in the unit this month.</p>'}
+          <p class="hint">Patient-days: each day a patient spent in the unit. Average stay counts patients who left this month.</p>
         </div>`;
     }
     let lastReport = null;
@@ -3728,13 +3728,13 @@
       if (!lastReport) renderReports();
       const r = lastReport;
       const cell = v => { const t = String(v ?? ''); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-      const lines = [['Smouha University Hospital NICU - Monthly census', r.monthName], [],
+      const lines = [['Smouha University Hospital - Monthly census', r.monthName], [],
         ...r.kpis, [],
-        ['Baby', 'MRN', 'Admitted', 'Outcome', 'Left on', 'Days', 'Diagnosis'], ...r.rows];
+        ['Patient', 'MRN', 'Admitted', 'Outcome', 'Left on', 'Days', 'Diagnosis'], ...r.rows];
       const csv = '\ufeff' + lines.map(l => l.map(cell).join(',')).join('\r\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = `NICU-census-${reportMonth}.csv`;
+      a.download = `Smouha-census-${reportMonth}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       showToastMessage('Report downloaded. It opens in Excel.');
@@ -3759,10 +3759,10 @@
       if (m.includes('feeding')) return { t: 'changed feeding', c: 'info', i: 'F', g: 'feeding' };
       if (m.includes('tpn')) return { t: 'saved TPN', c: 'info', i: 'T', g: 'tpn' };
       if (m.includes('weight')) return { t: 'updated weight', c: 'warn', i: 'kg', g: 'babies' };
-      if (m.includes(' admitted ')) return { t: 'admitted a baby', c: 'info', i: '+', g: 'babies' };
-      if (m.includes('archive')) return { t: 'moved a baby to archive', c: 'mute', i: '↓', g: 'babies' };
-      if (m.includes('restored')) return { t: 'returned a baby to the unit', c: 'info', i: '↑', g: 'babies' };
-      if (m.includes('patient data')) return { t: 'edited baby details', c: 'info', i: '✎', g: 'babies' };
+      if (m.includes(' admitted ')) return { t: 'admitted a patient', c: 'info', i: '+', g: 'babies' };
+      if (m.includes('archive')) return { t: 'moved a patient to archive', c: 'mute', i: '↓', g: 'babies' };
+      if (m.includes('restored')) return { t: 'returned a patient to the unit', c: 'info', i: '↑', g: 'babies' };
+      if (m.includes('patient data')) return { t: 'edited patient details', c: 'info', i: '✎', g: 'babies' };
       if (m.includes('test alert')) return { t: 'sent a test alert', c: 'mute', i: '!', g: 'other' };
       return { t: 'made a change', c: 'mute', i: '•', g: 'other' };
     }
@@ -3782,7 +3782,7 @@
     }
     function renderAlerts() {
       const head = `<div class="page-hdr"><h1>Activity</h1><span class="sub">What the team did, newest first. Updates live.</span></div>`;
-      if (!fbShell('alertsContent', 'alerts', head, 'Search baby, person or order')) return;
+      if (!fbShell('alertsContent', 'alerts', head, 'Search patient, person or order')) return;
       FB_DRAW.alerts = drawAlerts;
       drawAlerts();
     }
@@ -3795,7 +3795,7 @@
       const ptOf = id => state.patients.find(x => x.id === id);
       const found = state.alarms.slice(0, 150).filter(a => { const p = ptOf(a.patientId); return fbMatch('alerts', a.message, a.by, p && p.name, p && p.fileNumber, alertKind(a.message).t); });
       const of = f => f === 'all' ? found : f === 'open' ? found.filter(a => openIds.has(a.id)) : found.filter(a => alertKind(a.message).g === f);
-      fbChips('alerts', [['all', 'All', found.length], ['open', 'To acknowledge', of('open').length], ['meds', 'Meds', of('meds').length], ['feeding', 'Feeding', of('feeding').length], ['tpn', 'TPN', of('tpn').length], ['babies', 'Babies', of('babies').length]]);
+      fbChips('alerts', [['all', 'All', found.length], ['open', 'To acknowledge', of('open').length], ['meds', 'Meds', of('meds').length], ['feeding', 'Feeding', of('feeding').length], ['tpn', 'TPN', of('tpn').length], ['babies', 'Patients', of('babies').length]]);
       const rows = of(st.f);
       const item = a => {
         const k = alertKind(a.message), p = ptOf(a.patientId), isOpen = openIds.has(a.id);
@@ -3994,13 +3994,13 @@
         const lbl = new Date(s.d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
         const r = Math.min(4, w / 2, h);
         const path = h > 0 ? `M${x},${y(0)} V${y(s.n) + r} Q${x},${y(s.n)} ${x + r},${y(s.n)} H${x + w - r} Q${x + w},${y(s.n)} ${x + w},${y(s.n) + r} V${y(0)} Z` : '';
-        return `<g data-tip="${esc(lbl)}: ${s.n} ${s.n === 1 ? 'baby' : 'babies'}">
+        return `<g data-tip="${esc(lbl)}: ${s.n} ${s.n === 1 ? 'patient' : 'patients'}">
           <rect x="${padL + i * bw}" y="${padT}" width="${bw}" height="${H - padT - padB}" fill="transparent"/>
           ${path ? `<path d="${path}" fill="#0d6e66"/>` : ''}
           ${(bw > 52 || i % 2 === (series.length - 1) % 2) ? `<text x="${i === series.length - 1 ? x + w : x + w / 2}" y="${H - 8}" text-anchor="${i === series.length - 1 ? 'end' : 'middle'}" font-size="10" fill="#64748b">${esc(lbl)}</text>` : ''}
         </g>`;
       }).join('');
-      return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;" role="img" aria-label="Babies in the unit per day, last ${series.length} days">${grid}${bars}<line x1="${padL}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#94a3b8" stroke-width="1"/></svg>`;
+      return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;" role="img" aria-label="Patients in the unit per day, last ${series.length} days">${grid}${bars}<line x1="${padL}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#94a3b8" stroke-width="1"/></svg>`;
     }
     function hbars(rows) {
       if (!rows.length) return '<div class="empty-note">No data yet.</div>';
@@ -4031,7 +4031,7 @@
         }
         if (p.status === 'active' && m.status === 'active') drugCount[m.name] = (drugCount[m.name] || 0) + 1;
       }));
-      const topDrugs = Object.entries(drugCount).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ k, v, unit: v === 1 ? 'baby' : 'babies' }));
+      const topDrugs = Object.entries(drugCount).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ k, v, unit: v === 1 ? 'patient' : 'patients' }));
 
       const alToday = state.alarms.filter(a => a.date === today);
       const ackMins = state.alarms.filter(a => a.acknowledgedAt).map(a => (new Date(a.acknowledgedAt).getTime() - a.createdAt) / 60000).filter(m => m >= 0);
@@ -4052,12 +4052,12 @@
       box.innerHTML = `
         <div class="page-hdr"><h1>Dashboard</h1><span class="sub">Unit statistics. Updates live.</span></div>
         <div class="stat-grid">
-          ${statTile('Babies in the unit', act.length, 'Active now')}
+          ${statTile('Patients in the unit', act.length, 'Active now')}
           ${statTile('Admissions', adm7, 'Last 7 days')}
           ${statTile('Discharged / died', `${dis30} <span style="font-size:1rem;color:var(--muted);">/ ${died30}</span>`, 'Last 30 days')}
-          ${statTile('Average stay so far', avgLos === '—' ? '—' : avgLos + ' d', 'Active babies')}
+          ${statTile('Average stay so far', avgLos === '—' ? '—' : avgLos + ' d', 'Active patients')}
         </div>
-        <div class="card"><div class="card-title" style="margin-bottom:6px;">Babies in the unit · last 14 days</div>
+        <div class="card"><div class="card-title" style="margin-bottom:6px;">Patients in the unit · last 14 days</div>
           <div class="chart-wrap">${censusChart(censusSeries(14))}</div></div>
         <div class="two-col" style="margin-top:14px;">
           <div class="card">
@@ -4085,11 +4085,11 @@
         <div class="card" style="margin-top:14px;">
           <div class="card-title" style="margin-bottom:10px;">Nutrition</div>
           <div class="stat-grid">
-            ${statTile('Enteral feeding', ent, 'Babies')}
-            ${statTile('NPO', npo, 'Babies')}
-            ${statTile('TPN today', tpn, 'Babies')}
+            ${statTile('Enteral feeding', ent, 'Patients')}
+            ${statTile('NPO', npo, 'Patients')}
+            ${statTile('TPN today', tpn, 'Patients')}
           </div>
-          ${tpnRows ? `<div style="overflow-x:auto;"><table class="dtable"><thead><tr><th>Baby</th><th>Line</th><th class="num">GIR</th><th class="num">mOsm/L</th><th class="num">mL/hr</th><th>Check</th></tr></thead><tbody>${tpnRows}</tbody></table></div>` : '<div class="empty-note">No TPN orders for babies in the unit.</div>'}
+          ${tpnRows ? `<div style="overflow-x:auto;"><table class="dtable"><thead><tr><th>Patient</th><th>Line</th><th class="num">GIR</th><th class="num">mOsm/L</th><th class="num">mL/hr</th><th>Check</th></tr></thead><tbody>${tpnRows}</tbody></table></div>` : '<div class="empty-note">No TPN orders for patients in the unit.</div>'}
         </div>`;
     }
     // chart tooltips
@@ -4125,7 +4125,7 @@
       const sub = isBaby || tab === 'patients';
       document.getElementById('hdrMenuBtn').style.display = sub ? 'none' : '';
       document.getElementById('hdrBackBtn').style.display = sub ? '' : 'none';
-      document.getElementById('hdrTitle').textContent = { home: 'Babies', handover: 'Handover', archive: 'Archive', drugs: 'Drug reference', calc: 'Calculators', reports: 'Reports', dashboard: 'Dashboard', alerts: 'Activity', files: 'Daily files', account: 'Account', users: 'Users', patients: 'Add baby' }[tab] || '';
+      document.getElementById('hdrTitle').textContent = { home: 'Patients', handover: 'Handover', archive: 'Archive', drugs: 'Drug reference', calc: 'Calculators', reports: 'Reports', dashboard: 'Dashboard', alerts: 'Activity', files: 'Daily files', account: 'Account', users: 'Users', patients: 'Add patient' }[tab] || '';
       document.body.dataset.tab = tab;
       toggleSidebar(false);
       saveState();
@@ -4408,7 +4408,7 @@
       const box = document.getElementById('medCalcPreview');
 
       if (!pt) {
-        box.innerHTML = `<p class="calc-empty">Choose a baby first to work out the dose.</p>`;
+        box.innerHTML = `<p class="calc-empty">Choose a patient first to work out the dose.</p>`;
         return;
       }
       if (isNaN(doseKg) || doseKg <= 0) {
@@ -4433,7 +4433,6 @@
         if (!stat) html += `<div class="calc-res"><b>${f2(dose * perDay)} ${unitBase}</b><span>per day</span></div>`;
         if (conc > 0) {
           html += `<div class="calc-res"><b>${f2(dose / conc)} mL</b><span>to draw up per dose</span></div>`;
-          if (!stat) html += `<div class="calc-res"><b>${f2(dose / conc * perDay)} mL</b><span>volume per day</span></div>`;
         }
       }
       box.innerHTML = `<div class="calc-out">${html}</div>${cont && !(conc > 0) ? '<p class="hint" style="margin:8px 0 0;">For a continuous drug, the dose per kg is per hour. Add the concentration to get the pump rate.</p>' : (!(conc > 0) ? '<p class="hint" style="margin:8px 0 0;">Add the concentration to see the volume to draw up.</p>' : '')}`;
@@ -4690,7 +4689,7 @@
 
           tickets.push(`
             <div class="med-label-ticket lbl">
-              <div class="lbl-top"><span class="lbl-hosp">Smouha University Hospital · NICU</span><span class="lbl-n">${doseNumber} / ${cfg.count}</span></div>
+              <div class="lbl-top"><span class="lbl-hosp">Smouha University Hospital</span><span class="lbl-n">${doseNumber} / ${cfg.count}</span></div>
               <div class="lbl-drug"><b>${esc(m.name)}</b><span class="lbl-dose">${esc(m.totalDose)}</span></div>
               <div class="lbl-sub">${esc(m.doseKg)} ${esc(m.unit)} · ${esc(m.route)} · ${esc(m.freq)}</div>
               <div class="lbl-grid">
