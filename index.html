@@ -723,7 +723,7 @@
 
     /* search + segmented */
     .search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; min-height: 46px; margin: 0 0 10px; color: var(--muted); }
-    .search input { border: 0; flex: 1; font-size: 15px; background: transparent; padding: 10px 0; }
+    .search input { border: 0; flex: 1; min-width: 0; font-size: 16px; background: transparent; padding: 10px 0; }
     .search input:focus { outline: none; }
     .search:focus-within { border-color: var(--primary); }
     .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--border); border-radius: 10px; padding: 3px; }
@@ -990,6 +990,23 @@
       body.print-report .rep-print-head { display: block; margin-bottom: 8mm; }
       body.print-report .rep-kpi, body.print-report .rep-wrap { border-color: #999 !important; }
     }
+    /* ---- round 9: one search + filter bar for every list page ---- */
+    .fbar { position: sticky; top: var(--hdr-h); z-index: 20; background: var(--bg); margin: 0 -16px 6px; padding: 8px 16px 2px; }
+    .fbar .search { margin: 0 0 8px; }
+    .fbar .act-chips { margin-bottom: 4px; }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search-x { width: 32px; height: 32px; flex: none; border: 0; border-radius: 50%; background: #e5e7eb; color: #374151; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin-right: -4px; }
+    .search-x[hidden] { display: none !important; }
+    .search input, .search input:focus, .search input:focus-visible { border: 0 !important; box-shadow: none !important; outline: none !important; background: transparent !important; padding-left: 0 !important; }
+    .search:focus-within { box-shadow: 0 0 0 3px rgba(15,118,110,.15); }
+    .search-x:focus-visible { outline: 3px solid #5eead4; outline-offset: 1px; }
+    .act-chip:disabled { opacity: .45; cursor: default; }
+    .act-chip .n { opacity: .75; }
+    .act-chip.on .n { opacity: 1; }
+    .f-empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 15px; }
+    .f-empty .btn { margin-top: 12px; min-height: 42px; border-radius: 10px; }
+    .f-count { font-size: 13px; color: var(--muted); margin: 2px 2px 8px; }
+    @media (min-width: 1100px) { .fbar { margin: 0 0 6px; padding: 8px 0 2px; } }
   </style>
 </head>
 <body>
@@ -1108,7 +1125,6 @@
     <button class="sb-item" type="button" id="nav-handover" onclick="switchTab('handover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Handover</span></button>
     <button class="sb-item" type="button" id="nav-alerts" onclick="switchTab('alerts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span><span class="sb-count" id="sbAlarmCount"></span></button>
     <button class="sb-item" type="button" id="nav-archive" onclick="switchTab('archive')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8M10 12h4"/></svg><span>Archive</span></button>
-    <button class="sb-item" type="button" id="nav-files" onclick="switchTab('files')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Daily files</span></button>
     <div class="sb-section">Tools</div>
     <button class="sb-item" type="button" id="nav-drugs" onclick="switchTab('drugs')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg><span>Drug reference</span></button>
     <button class="sb-item" type="button" id="nav-calc" onclick="switchTab('calc')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/></svg><span>Calculators</span></button>
@@ -1204,18 +1220,7 @@
     <!-- REPORTS -->
     <div class="tab-pane" id="pane-reports">
       <div id="reportsContent"></div>
-      <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="printReport()">Print or save as PDF</button></div>
-    </div>
-
-    <!-- DAILY FILES -->
-    <div class="tab-pane" id="pane-files">
-      <div class="page-hdr"><h1>Daily files</h1><span class="sub">A saved copy of the unit for each day: babies, orders and alerts.</span></div>
-      <div class="metric-grid" id="dailyActiveCountsGrid" style="margin-bottom:14px;"></div>
-      <div class="card">
-        <div class="fld"><label for="dailyFileDate">Day</label><input type="date" id="dailyFileDate" onchange="renderDailyFiles()" /></div>
-        <div id="dailyFilesList"></div>
-      </div>
-      <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="saveDailyFile()">Save file for this day</button></div>
+      <div class="cta-bar" style="gap:10px;"><button class="btn btn-secondary btn-cta" type="button" onclick="exportReport()">Export to Excel</button><button class="btn btn-primary btn-cta" type="button" onclick="printReport()">Print / PDF</button></div>
     </div>
 
     <!-- NOTIFICATIONS -->
@@ -1707,7 +1712,6 @@
       { k: 'meds', t: 'Medications', d: 'Write and change medication orders' },
       { k: 'feeding', t: 'Feeding', d: 'Write feeding orders' },
       { k: 'tpn', t: 'TPN', d: 'Write TPN orders' },
-      { k: 'files', t: 'Daily files', d: 'Daily copies of the unit' },
       { k: 'dashboard', t: 'Dashboard', d: 'Unit numbers and charts' }
     ];
     function pagesOf(p) {
@@ -1723,7 +1727,7 @@
     }
     function applyAccess() {
       const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
-      ['alerts', 'files', 'dashboard', 'users', 'reports'].forEach(k => show('nav-' + k, canSee(k)));
+      ['alerts', 'dashboard', 'users', 'reports'].forEach(k => show('nav-' + k, canSee(k)));
       show('sbAdminSec', canSee('dashboard') || canSee('users') || canSee('reports'));
       show('umAdmin', isAdmin());
       ['meds', 'feeding', 'tpn'].forEach(k => show('bt-' + k, canSee(k)));
@@ -1892,7 +1896,7 @@
         sb.from('feeding_orders').select('*').order('created_at', { ascending: false }),
         sb.from('tpn_orders').select('*').order('created_at', { ascending: false }),
         sb.from('alarms').select('*').order('created_at', { ascending: false }).limit(100),
-        sb.from('daily_files').select('*').order('file_date', { ascending: false }).limit(60)
+        Promise.resolve({ data: [], error: null })
       ]);
       const firstErr = [pts, meds, feeds, tpns, alarms, files].find(r => r.error);
       const sig = firstErr ? '' : JSON.stringify([pts.data, meds.data, feeds.data, tpns.data, alarms.data, files.data]);
@@ -2439,10 +2443,7 @@
       saveState();
       renderHome();
     }
-    function onHomeSearch(v) {
-      homeSearch = v;
-      renderHome(true);
-    }
+    function onHomeSearch(v) { fbInput('home', v); }
     function babyRow(p, tag) {
       const dol = calcDolLabel(p.dob).replace(/[()]/g, '').replace('DOL', 'Day').trim();
       const meta = [`${p.weight} kg`, dol, p.status !== 'active' ? (p.status === 'died' ? 'Died' : 'Discharged') + (p.archiveDate ? ' ' + p.archiveDate : '') : ''].filter(Boolean).join(' · ');
@@ -2451,57 +2452,47 @@
         <span class="row-txt"><span class="row-main">${esc(p.name)}</span><span class="row-sub">#${esc(p.fileNumber)} · ${esc(meta)}</span></span>
         ${tag || ''}<span class="chev" aria-hidden="true">›</span></button>`;
     }
-    function renderHome(keepFocus) {
-      const box = document.getElementById('homeContent');
-      if (!box) return;
-      if (document.activeElement && document.activeElement.id === 'homeSearch') keepFocus = true;
+    function renderHome() {
       const act = activePatients();
-      const arch = state.patients.filter(p => p.status !== 'active');
       const pend = pendingMeds();
       const alarmsOpen = openAlarms();
       const todo = alarmsOpen.length + pend.length;
       document.getElementById('sbTodoCount').textContent = todo || '';
-      const archive = false;
-      const q = homeSearch.trim().toLowerCase();
-      const match = p => !q || p.name.toLowerCase().includes(q) || String(p.fileNumber).toLowerCase().includes(q);
-
-      const pendBy = {}, alarmBy = {};
-      pend.forEach(({ p }) => { pendBy[p.id] = (pendBy[p.id] || 0) + 1; });
-      alarmsOpen.forEach(a => { if (a.patientId) alarmBy[a.patientId] = (alarmBy[a.patientId] || 0) + 1; });
-
-      let lists = '';
-      if (archive) {
-        const rows = arch.filter(match);
-        lists = `<h2 class="sec">Archive · ${rows.length}</h2>` + (rows.length
-          ? `<div class="group">${rows.map(p => babyRow(p)).join('')}</div>`
-          : `<p class="empty-note">${q ? 'No baby matches your search.' : 'No discharged or deceased babies yet.'}</p>`);
-      } else {
-        const rows = act.filter(match);
-        const needs = rows.filter(p => pendBy[p.id] || alarmBy[p.id]);
-        const stable = rows.filter(p => !pendBy[p.id] && !alarmBy[p.id]);
-        const tagFor = p => alarmBy[p.id] ? `<span class="tag crit">${alarmBy[p.id] > 1 ? alarmBy[p.id] + ' alarms' : 'Alarm'}</span>`
-          : `<span class="tag warn">${pendBy[p.id]} to accept</span>`;
-        if (needs.length) lists += `<h2 class="sec">Needs you now · ${needs.length}</h2><div class="group">${needs.map(p => babyRow(p, tagFor(p))).join('')}</div>`;
-        if (stable.length) lists += `<h2 class="sec">${needs.length ? 'Stable' : 'In the unit'} · ${stable.length}</h2><div class="group">${stable.map(p => babyRow(p)).join('')}</div>`;
-        if (!rows.length) lists = `<p class="empty-note">${q ? 'No baby matches your search.' : 'No babies in the unit. Tap “Add baby” to admit the first one.'}</p>`;
-        const general = alarmsOpen.filter(a => !a.patientId || !act.some(p => p.id === a.patientId));
-        if (general.length) lists = `<button class="notice" type="button" onclick="switchTab('alerts')"><strong>${general.length} open alarm${general.length > 1 ? 's' : ''}</strong> not linked to a baby · Review ›</button>` + lists;
-      }
-
       const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-      box.innerHTML = `
+      const head = `
         <div class="home-sum">
           <div class="hs-item"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Baby' : 'Babies'} in the unit</span></div>
           <div class="hs-item ${todo ? 'warn' : ''}"><span class="hs-num">${todo}</span><span class="hs-lbl">Need${todo === 1 ? 's' : ''} you now</span></div>
           <div class="hs-date">${esc(today)}</div>
-        </div>
-        <label class="search">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'}<input id="homeSearch" type="search" aria-label="Search babies" placeholder="Search name or MRN" value="${esc(homeSearch)}" oninput="onHomeSearch(this.value)"></label>
-        ${lists}
-        <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="switchTab('patients')">+ Add baby</button></div>`;
-      if (keepFocus) {
-        const inp = document.getElementById('homeSearch');
-        inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
-      }
+        </div>`;
+      if (!fbShell('homeContent', 'home', head, 'Search name, MRN or diagnosis')) return;
+      const box = document.getElementById('homeContent');
+      if (!box.querySelector('.cta-bar')) box.insertAdjacentHTML('beforeend', `<div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="switchTab('patients')">+ Add baby</button></div>`);
+      FB_DRAW.home = drawHome;
+      drawHome();
+    }
+    function drawHome() {
+      const list = document.getElementById('flist-home');
+      if (!list) return;
+      const st = fb('home');
+      const act = activePatients();
+      const pend = pendingMeds(), alarmsOpen = openAlarms();
+      const pendBy = {}, alarmBy = {};
+      pend.forEach(({ p }) => { pendBy[p.id] = (pendBy[p.id] || 0) + 1; });
+      alarmsOpen.forEach(a => { if (a.patientId) alarmBy[a.patientId] = (alarmBy[a.patientId] || 0) + 1; });
+      const needsP = p => pendBy[p.id] || alarmBy[p.id];
+      const found = act.filter(p => fbMatch('home', p.name, p.fileNumber, p.diagnosis));
+      fbChips('home', [['all', 'All', found.length], ['needs', 'Needs you', found.filter(needsP).length], ['stable', 'Stable', found.filter(p => !needsP(p)).length]]);
+      const rows = found.filter(p => st.f === 'all' || (st.f === 'needs' ? needsP(p) : !needsP(p)));
+      const needs = rows.filter(needsP), stable = rows.filter(p => !needsP(p));
+      const tagFor = p => alarmBy[p.id] ? `<span class="tag crit">${alarmBy[p.id] > 1 ? alarmBy[p.id] + ' alarms' : 'Alarm'}</span>`
+        : `<span class="tag warn">${pendBy[p.id]} to accept</span>`;
+      let html = '';
+      const general = alarmsOpen.filter(a => !a.patientId || !act.some(p => p.id === a.patientId));
+      if (general.length && !st.q) html += `<button class="notice" type="button" onclick="switchTab('alerts')"><strong>${general.length} open alarm${general.length > 1 ? 's' : ''}</strong> not linked to a baby · Review ›</button>`;
+      if (needs.length) html += `<h2 class="sec">Needs you now · ${needs.length}</h2><div class="group">${needs.map(p => babyRow(p, tagFor(p))).join('')}</div>`;
+      if (stable.length) html += `<h2 class="sec">${needs.length || st.f === 'stable' ? 'Stable' : 'In the unit'} · ${stable.length}</h2><div class="group">${stable.map(p => babyRow(p)).join('')}</div>`;
+      list.innerHTML = rows.length ? html : (html + fbEmpty('home', 'No babies in the unit. Tap “Add baby” to admit the first one.'));
     }
     async function addPatientAndOpen() {
       const before = state.patients.length;
@@ -2798,21 +2789,6 @@
           <span class="u-main"><span class="u-name">${esc(personName(u))} ${tags}</span><span class="u-sub">${esc(userSub(u))}</span></span>
           ${CHEV}</button>`;
     }
-    function filteredUsers() {
-      const q = usersQuery.trim().toLowerCase();
-      return liveUsers().filter(u => u.approved)
-        .filter(u => usersFilter === 'all' || (usersFilter === 'admin' ? isAdminP(u) : u.role === usersFilter))
-        .filter(u => !q || [personName(u), u.username, u.email, u.position].some(x => String(x || '').toLowerCase().includes(q)))
-        .sort((a, b) => personName(a).localeCompare(personName(b)));
-    }
-    function drawUserList() {
-      const box = document.getElementById('uList');
-      if (!box) return;
-      const list = filteredUsers();
-      box.innerHTML = list.length ? `<div class="group">${list.map(userRow).join('')}</div>`
-        : `<p class="empty-note">${usersQuery ? 'No one matches this search.' : 'No one here yet.'}</p>`;
-    }
-    function setUsersFilter(f) { usersFilter = f; drawUsers(); }
     async function renderUsers() {
       const box = document.getElementById('usersContent');
       if (!box || !sb || !isAdmin()) return;
@@ -2825,31 +2801,34 @@
       drawUsers();
     }
     function drawUsers() {
-      const box = document.getElementById('usersContent');
-      if (!box) return;
       const live = liveUsers();
-      const pending = live.filter(u => !u.approved);
-      const active = live.filter(u => u.approved);
+      const pending = live.filter(u => !u.approved), active = live.filter(u => u.approved);
       document.getElementById('sbUsersCount').textContent = pending.length || '';
-      const n = f => active.filter(u => f === 'all' || (f === 'admin' ? isAdminP(u) : u.role === f)).length;
+      const head = `<div class="page-hdr"><h1>Users</h1><span class="sub">${active.length} active${pending.length ? ` · ${pending.length} need approval` : ''}</span></div>`;
+      if (!fbShell('usersContent', 'users', head, 'Search name, username or position')) return;
+      FB_DRAW.users = drawUserList;
+      drawUserList();
+    }
+    function drawUserList() {
+      const list = document.getElementById('flist-users');
+      if (!list) return;
+      const st = fb('users');
+      const found = liveUsers().filter(u => fbMatch('users', personName(u), u.username, u.email, u.position, titleLabel(u), isAdminP(u) ? 'admin' : ''));
+      const act = found.filter(u => u.approved);
+      const of = f => f === 'all' ? found : f === 'pending' ? found.filter(u => !u.approved) : f === 'admin' ? act.filter(isAdminP) : act.filter(u => u.role === f);
+      fbChips('users', [['all', 'All', found.length], ['pending', 'Need approval', of('pending').length], ['admin', 'Admins', of('admin').length], ['doctor', 'Doctors', of('doctor').length], ['pharmacist', 'Pharmacists', of('pharmacist').length]]);
+      const rows = of(st.f).slice().sort((a, b) => personName(a).localeCompare(personName(b)));
+      const pend = rows.filter(u => !u.approved), ok = rows.filter(u => u.approved);
       const openInv = invitesCache.filter(i => !i.used_at && !i.revoked_at && new Date(i.expires_at) > new Date());
-      const chip = (k, t) => `<button type="button" class="act-chip ${usersFilter === k ? 'on' : ''}" aria-pressed="${usersFilter === k}" onclick="setUsersFilter('${k}')">${t}<span class="n">${n(k)}</span></button>`;
-      const hadFocus = document.activeElement && document.activeElement.id === 'uSearch';
-      box.innerHTML = `
-        <div class="page-hdr"><h1>Users</h1><span class="sub">${active.length} active${pending.length ? ` · ${pending.length} need approval` : ''}</span></div>
-        ${pending.length ? `<h2 class="sec">Need approval · ${pending.length}</h2><div class="group">${pending.map(userRow).join('')}</div>` : ''}
-        <div class="u-tools">
-          <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input type="search" id="uSearch" placeholder="Search name or username" aria-label="Search users" value="${esc(usersQuery)}" oninput="usersQuery=this.value;drawUserList()"></div>
-          <div class="act-chips" role="group" aria-label="Filter users">${chip('all', 'All')}${chip('admin', 'Admins')}${chip('doctor', 'Doctors')}${chip('pharmacist', 'Pharmacists')}</div>
-        </div>
-        <div id="uList"></div>
-        ${openInv.length ? `<h2 class="sec">Invite links not used yet · ${openInv.length}</h2><div class="group">${openInv.map(i => `
+      let html = '';
+      if (pend.length) html += `<h2 class="sec">Need approval · ${pend.length}</h2><div class="group">${pend.map(userRow).join('')}</div>`;
+      if (ok.length) html += `${pend.length ? `<h2 class="sec">Active · ${ok.length}</h2>` : ''}<div class="group">${ok.map(userRow).join('')}</div>`;
+      if (!rows.length) html = fbEmpty('users', 'No one here yet. Invite your team by link.');
+      if (openInv.length && !st.q && st.f === 'all') html += `<h2 class="sec">Invite links not used yet · ${openInv.length}</h2><div class="group">${openInv.map(i => `
           <div class="row static"><span class="row-txt"><span class="row-main">${esc(ROLE_LABEL[i.role] || i.role)}${i.is_admin ? ' · Admin' : ''}</span><span class="row-sub">Expires ${esc(new Date(i.expires_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))}</span></span>
             <button class="link-btn" type="button" onclick="copyInvite('${esc(i.token)}')">Copy</button>
-            <button class="link-btn danger" type="button" onclick="revokeInvite('${esc(i.id)}')">Cancel</button></div>`).join('')}</div>` : ''}`;
-      drawUserList();
-      if (hadFocus) { const f = document.getElementById('uSearch'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+            <button class="link-btn danger" type="button" onclick="revokeInvite('${esc(i.id)}')">Cancel</button></div>`).join('')}</div>`;
+      list.innerHTML = html;
     }
     async function updateStaff(id, patch) {
       const { error } = await sb.from('profiles').update(patch).eq('id', id);
@@ -3038,27 +3017,33 @@
       return list.length ? `<div class="ho-list">${list.map(n => hoItem(n, false)).join('')}</div>`
         : '<p class="hint" style="margin-top:0;">No handover notes for this baby yet.</p>';
     }
-    let hoFilter = 'all';
-    function setHoFilter(f) { hoFilter = f; renderHandover(); }
     function renderHandover() {
       const box = document.getElementById('handoverContent');
       if (!box) return;
       if (state.extrasMissing) { box.innerHTML = '<div class="page-hdr"><h1>Handover</h1></div><p class="empty-note">Handover is being set up on the server. Try again in a few minutes.</p>'; return; }
-      const all = state.handover || [];
-      const list = hoFilter === 'imp' ? all.filter(n => n.important) : hoFilter === 'all' ? all : all.filter(n => n.patientId === hoFilter);
-      const babies = activePatients().filter(p => all.some(n => n.patientId === p.id));
-      const chip = (k, t, n) => `<button type="button" class="act-chip ${hoFilter === k ? 'on' : ''}" aria-pressed="${hoFilter === k}" onclick="setHoFilter('${esc(k)}')">${esc(t)}<span class="n">${n}</span></button>`;
+      const head = `<div class="page-hdr"><h1>Handover</h1><span class="sub">Notes for the next shift. Now: ${esc(SHIFT_LABEL[currentShift()])}.</span></div>`;
+      if (!fbShell('handoverContent', 'handover', head, 'Search notes, baby or name')) return;
+      FB_DRAW.handover = drawHandover;
+      drawHandover();
+    }
+    function drawHandover() {
+      const list = document.getElementById('flist-handover');
+      if (!list) return;
+      const st = fb('handover');
+      const ptOf = id => state.patients.find(x => x.id === id);
+      const found = (state.handover || []).filter(n => { const p = ptOf(n.patientId); return fbMatch('handover', n.note, n.by, p ? p.name : 'whole unit', p && p.fileNumber); });
+      const today = todayISO(), cur = currentShift();
+      const of = f => f === 'all' ? found : f === 'imp' ? found.filter(n => n.important) : f === 'shift' ? found.filter(n => n.shift === cur && n.date === today) : f === 'unit' ? found.filter(n => !n.patientId) : found.filter(n => n.patientId);
+      fbChips('handover', [['all', 'All', found.length], ['imp', 'Important', of('imp').length], ['shift', 'This shift', of('shift').length], ['babies', 'Babies', of('babies').length], ['unit', 'Whole unit', of('unit').length]]);
+      const rows = of(st.f);
       let body = '', last = '';
-      list.forEach(n => {
+      rows.forEach(n => {
         const key = n.date + n.shift;
         if (key !== last) { body += `${last ? '</div>' : ''}<div class="ho-shift"><span>${esc(dayLabel(n.date))} · ${esc(SHIFT_LABEL[n.shift] || '')}</span></div><div class="ho-list">`; last = key; }
         body += hoItem(n);
       });
       if (last) body += '</div>';
-      box.innerHTML = `
-        <div class="page-hdr"><h1>Handover</h1><span class="sub">Notes for the next shift. Now: ${esc(SHIFT_LABEL[currentShift()])}.</span></div>
-        <div class="act-chips" role="group" aria-label="Filter notes">${chip('all', 'All', all.length)}${chip('imp', 'Important', all.filter(n => n.important).length)}${babies.map(p => chip(p.id, p.name, all.filter(n => n.patientId === p.id).length)).join('')}</div>
-        ${body || '<p class="empty-note">No handover notes yet. Add the first one for the next shift.</p>'}`;
+      list.innerHTML = body || fbEmpty('handover', 'No handover notes yet. Add the first one for the next shift.');
     }
     function openHandoverSheet(pid) {
       const babies = activePatients();
@@ -3082,55 +3067,58 @@
     }
 
     // --- ARCHIVE ---
-    let archFilter = 'all', archQuery = '';
-    function setArchFilter(f) { archFilter = f; renderArchive(); }
-    function renderArchive(keepFocus) {
-      const box = document.getElementById('archiveContent');
-      if (!box) return;
-      if (document.activeElement && document.activeElement.id === 'archSearch') keepFocus = true;
-      const all = state.patients.filter(p => p.status !== 'active');
-      const q = archQuery.trim().toLowerCase();
-      const list = all.filter(p => archFilter === 'all' || p.status === archFilter)
-        .filter(p => !q || p.name.toLowerCase().includes(q) || String(p.fileNumber).toLowerCase().includes(q))
-        .sort((a, b) => String(b.archiveDate || '').localeCompare(String(a.archiveDate || '')));
-      const n = f => all.filter(p => f === 'all' || p.status === f).length;
-      const chip = (k, t) => `<button type="button" class="act-chip ${archFilter === k ? 'on' : ''}" aria-pressed="${archFilter === k}" onclick="setArchFilter('${k}')">${t}<span class="n">${n(k)}</span></button>`;
+    function renderArchive() {
+      const head = `<div class="page-hdr"><h1>Archive</h1><span class="sub">Babies who left the unit. All their orders are kept.</span></div>`;
+      if (!fbShell('archiveContent', 'archive', head, 'Search name, MRN or diagnosis')) return;
+      FB_DRAW.archive = drawArchive;
+      drawArchive();
+    }
+    function drawArchive() {
+      const list = document.getElementById('flist-archive');
+      if (!list) return;
+      const st = fb('archive');
+      const found = state.patients.filter(p => p.status !== 'active').filter(p => fbMatch('archive', p.name, p.fileNumber, p.diagnosis));
+      const of = f => f === 'all' ? found : found.filter(p => p.status === f);
+      fbChips('archive', [['all', 'All', found.length], ['discharged', 'Discharged', of('discharged').length], ['died', 'Died', of('died').length]]);
+      const rows = of(st.f).sort((a, b) => String(b.archiveDate || '').localeCompare(String(a.archiveDate || '')));
       let body = '', last = '';
-      list.forEach(p => {
+      rows.forEach(p => {
         const m = p.archiveDate ? new Date(p.archiveDate + 'T00:00:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : 'No date';
         if (m !== last) { body += `${last ? '</div>' : ''}<h2 class="sec">${esc(m)}</h2><div class="group">`; last = m; }
         body += babyRow(p);
       });
       if (last) body += '</div>';
-      box.innerHTML = `
-        <div class="page-hdr"><h1>Archive</h1><span class="sub">Babies who left the unit. All their orders are kept.</span></div>
-        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="archSearch" type="search" aria-label="Search archive" placeholder="Search name or MRN" value="${esc(archQuery)}" oninput="archQuery=this.value;renderArchive(true)"></label>
-        <div class="act-chips" role="group" aria-label="Filter archive">${chip('all', 'All')}${chip('discharged', 'Discharged')}${chip('died', 'Died')}</div>
-        ${body || `<p class="empty-note">${q ? 'No baby matches your search.' : 'No babies in the archive yet.'}</p>`}`;
-      if (keepFocus) { const i = document.getElementById('archSearch'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+      list.innerHTML = body || fbEmpty('archive', 'No babies in the archive yet.');
     }
 
     // --- DRUG REFERENCE ---
     let drugQuery = '';
     function canEditDrugs() { return isAdmin() || (currentProfile && currentProfile.role === 'pharmacist'); }
     function drugDose(d) { return [d.dose_kg != null ? `${Number(d.dose_kg)} ${d.unit || ''}`.trim() : '', d.route, d.freq].filter(Boolean).join(' · '); }
-    function renderDrugs(keepFocus) {
+    function renderDrugs() {
       const box = document.getElementById('drugsContent');
       if (!box) return;
       document.getElementById('drugsCta').hidden = !canEditDrugs();
       if (state.extrasMissing) { box.innerHTML = '<div class="page-hdr"><h1>Drug reference</h1></div><p class="empty-note">The drug list is being set up on the server. Try again in a few minutes.</p>'; return; }
-      if (document.activeElement && document.activeElement.id === 'drugSearch') keepFocus = true;
-      const q = drugQuery.trim().toLowerCase();
-      const list = (state.drugs || []).filter(d => d.active !== false).filter(d => !q || d.name.toLowerCase().includes(q));
-      box.innerHTML = `
-        <div class="page-hdr"><h1>Drug reference</h1><span class="sub">The unit’s own dose list${canEditDrugs() ? '. Tap a drug to edit it.' : ', kept by the pharmacists.'}</span></div>
-        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="drugSearch" type="search" aria-label="Search drugs" placeholder="Search drug" value="${esc(drugQuery)}" oninput="drugQuery=this.value;renderDrugs(true)"></label>
-        ${list.length ? `<div class="group">${list.map(d => `
+      const head = `<div class="page-hdr"><h1>Drug reference</h1><span class="sub">The unit’s own dose list${canEditDrugs() ? '. Tap a drug to edit it.' : ', kept by the pharmacists.'}</span></div>`;
+      if (!fbShell('drugsContent', 'drugs', head, 'Search drug, route or note')) return;
+      FB_DRAW.drugs = drawDrugs;
+      drawDrugs();
+    }
+    function drawDrugs() {
+      const list = document.getElementById('flist-drugs');
+      if (!list) return;
+      const st = fb('drugs');
+      const found = (state.drugs || []).filter(d => d.active !== false).filter(d => fbMatch('drugs', d.name, d.route, d.freq, d.notes));
+      const routes = ['IV', 'PO'];
+      const of = f => f === 'all' ? found : found.filter(d => String(d.route || '').toUpperCase().split(/[\\/ ,]+/).includes(f));
+      fbChips('drugs', [['all', 'All', found.length], ...routes.map(r => [r, r, of(r).length])]);
+      const rows = of(st.f);
+      list.innerHTML = (rows.length ? `<div class="group">${rows.map(d => `
           <button class="drug-row" type="button" onclick="openDrugSheet('${esc(d.id)}')">
             <span class="u-main"><span class="u-name">${esc(d.name)}</span>${d.notes ? `<span class="u-sub">${esc(d.notes)}</span>` : ''}</span>
-            <span class="drug-dose">${esc(drugDose(d))}</span>${CHEV}</button>`).join('')}</div>` : `<p class="empty-note">${q ? 'No drug matches your search.' : 'No drugs in the list yet.'}</p>`}
-        <p class="hint">Always check the dose against the unit protocol before ordering.</p>`;
-      if (keepFocus) { const i = document.getElementById('drugSearch'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+            <span class="drug-dose">${esc(drugDose(d))}</span>${CHEV}</button>`).join('')}</div>` : fbEmpty('drugs', 'No drugs in the list yet.'))
+        + '<p class="hint">Always check the dose against the unit protocol before ordering.</p>';
     }
     function drugWeightCalc() {
       const w = parseFloat(document.getElementById('dgW').value), dk = parseFloat(document.getElementById('dgW').dataset.dose);
@@ -3280,6 +3268,9 @@
         .sort((a, b) => String(a.admDate).localeCompare(String(b.admDate)));
       const outcome = p => p.status === 'active' ? 'In the unit' : (p.status === 'died' ? 'Died' : 'Discharged') + (p.archiveDate ? ' ' + p.archiveDate : '');
       const kpi = (v, l) => `<div class="rep-kpi"><b>${v}</b><span>${l}</span></div>`;
+      const avgCensus = babyDays && first <= today ? (babyDays / (daysBetween(first, last) + 1)).toFixed(1) : '0';
+      lastReport = { monthName, kpis: [['Admissions', adm.length], ['Discharged', dis.length], ['Died', died.length], ['Baby-days', babyDays], ['Highest census', peak], ['Average census', avgCensus], ['Average stay (days)', avgStay == null ? '' : avgStay.toFixed(1)], ['Medication orders', orders]],
+        rows: touched.map(p => { const to = p.status === 'active' ? today : (p.archiveDate || today); return [p.name, p.fileNumber, p.admDate || '', p.status === 'active' ? 'In the unit' : (p.status === 'died' ? 'Died' : 'Discharged'), p.archiveDate || '', Math.max(daysBetween(p.admDate, to), 0), p.diagnosis && p.diagnosis !== 'Not specified' ? p.diagnosis : '']; }) };
       box.innerHTML = `
         <div class="page-hdr"><h1>Reports</h1><span class="sub">Monthly census of the unit.</span></div>
         <div class="fld" style="max-width:260px;"><label for="repMonth">Month</label><input id="repMonth" type="month" value="${esc(reportMonth)}" max="${today.slice(0, 7)}" onchange="reportMonth=this.value||todayISO().slice(0,7);renderReports()"></div>
@@ -3296,6 +3287,22 @@
           </tbody></table></div>` : '<p class="empty-note">No babies in the unit this month.</p>'}
           <p class="hint">Baby-days: each day a baby spent in the unit. Average stay counts babies who left this month.</p>
         </div>`;
+    }
+    let lastReport = null;
+    function exportReport() {
+      if (!lastReport) renderReports();
+      const r = lastReport;
+      const cell = v => { const t = String(v ?? ''); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+      const lines = [['Smouha University Hospital NICU - Monthly census', r.monthName], [],
+        ...r.kpis, [],
+        ['Baby', 'MRN', 'Admitted', 'Outcome', 'Left on', 'Days', 'Diagnosis'], ...r.rows];
+      const csv = '\ufeff' + lines.map(l => l.map(cell).join(',')).join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = `NICU-census-${reportMonth}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      showToastMessage('Report downloaded. It opens in Excel.');
     }
     function printReport() {
       document.body.classList.add('print-report');
@@ -3330,7 +3337,7 @@
       if (iso === isoAddDays(t, -1)) return 'Yesterday';
       return new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' });
     }
-    function setAlertsFilter(f) { alertsFilter = f; renderAlerts(); }
+    function setAlertsFilter(f) { fbSet('alerts', f); }
     function actDetail(a) {
       let m = String(a.message || '').trim();
       const by = String(a.by || '').trim();
@@ -3339,14 +3346,22 @@
       return m.charAt(0).toUpperCase() + m.slice(1);
     }
     function renderAlerts() {
-      const box = document.getElementById('alertsContent');
-      if (!box) return;
+      const head = `<div class="page-hdr"><h1>Activity</h1><span class="sub">What the team did, newest first. Updates live.</span></div>`;
+      if (!fbShell('alertsContent', 'alerts', head, 'Search baby, person or order')) return;
+      FB_DRAW.alerts = drawAlerts;
+      drawAlerts();
+    }
+    function drawAlerts() {
+      const list = document.getElementById('flist-alerts');
+      if (!list) return;
+      const st = fb('alerts');
       const open = openAlarms();
       const openIds = new Set(open.map(a => a.id));
-      const all = state.alarms.slice(0, 150);
-      const cnt = f => f === 'all' ? all.length : f === 'open' ? open.length : all.filter(a => alertKind(a.message).g === f).length;
-      const list = alertsFilter === 'open' ? open : alertsFilter === 'all' ? all : all.filter(a => alertKind(a.message).g === alertsFilter);
       const ptOf = id => state.patients.find(x => x.id === id);
+      const found = state.alarms.slice(0, 150).filter(a => { const p = ptOf(a.patientId); return fbMatch('alerts', a.message, a.by, p && p.name, p && p.fileNumber, alertKind(a.message).t); });
+      const of = f => f === 'all' ? found : f === 'open' ? found.filter(a => openIds.has(a.id)) : found.filter(a => alertKind(a.message).g === f);
+      fbChips('alerts', [['all', 'All', found.length], ['open', 'To acknowledge', of('open').length], ['meds', 'Meds', of('meds').length], ['feeding', 'Feeding', of('feeding').length], ['tpn', 'TPN', of('tpn').length], ['babies', 'Babies', of('babies').length]]);
+      const rows = of(st.f);
       const item = a => {
         const k = alertKind(a.message), p = ptOf(a.patientId), isOpen = openIds.has(a.id);
         return `<div class="act ${isOpen ? 'open' : ''}">
@@ -3363,19 +3378,72 @@
         </div>`;
       };
       let body = '', lastDay = '';
-      list.forEach(a => {
+      rows.forEach(a => {
         if (a.date !== lastDay) { body += `${lastDay ? '</div>' : ''}<h2 class="act-day">${esc(dayLabel(a.date))}</h2><div class="act-list">`; lastDay = a.date; }
         body += item(a);
       });
       if (lastDay) body += '</div>';
-      const chips = [['all', 'All'], ['open', 'To acknowledge'], ['meds', 'Meds'], ['feeding', 'Feeding'], ['tpn', 'TPN'], ['babies', 'Babies']]
-        .filter(([k]) => k === 'all' || k === 'open' || cnt(k) > 0)
-        .map(([k, t]) => `<button type="button" class="act-chip ${alertsFilter === k ? 'on' : ''}" aria-pressed="${alertsFilter === k}" onclick="setAlertsFilter('${k}')">${t}<span class="n">${cnt(k)}</span></button>`).join('');
-      box.innerHTML = `
-        <div class="page-hdr"><h1>Activity</h1><span class="sub">What the team did, newest first. Updates live.</span></div>
-        ${open.length ? `<div class="ack-bar"><span><strong>${open.length}</strong> alert${open.length > 1 ? 's' : ''} not acknowledged yet</span><button class="btn btn-primary" type="button" onclick="ackFromHome()">Acknowledge all</button></div>` : ''}
-        <div class="act-chips" role="group" aria-label="Filter activity">${chips}</div>
-        ${body || `<p class="empty-note">${alertsFilter === 'open' ? 'Nothing to acknowledge. All caught up.' : 'Nothing here yet.'}</p>`}`;
+      list.innerHTML = `${open.length ? `<div class="ack-bar"><span><strong>${open.length}</strong> alert${open.length > 1 ? 's' : ''} not acknowledged yet</span><button class="btn btn-primary" type="button" onclick="ackFromHome()">Acknowledge all</button></div>` : ''}
+        ${body || fbEmpty('alerts', 'Nothing here yet. Orders, changes and alerts from the team show up here.')}`;
+    }
+
+    // ================= SEARCH + FILTER BAR (same on every list page) =================
+    const FB = {}, FB_DRAW = {};
+    function fb(k, def = 'all') { return FB[k] || (FB[k] = { q: '', f: def, def }); }
+    function fbMatch(k, ...fields) {
+      const q = fb(k).q.trim().toLowerCase();
+      if (!q) return true;
+      const hay = fields.map(x => String(x == null ? '' : x).toLowerCase()).join(' ');
+      return q.split(/\s+/).every(w => hay.includes(w));
+    }
+    function fbHtml(k, placeholder, label) {
+      const st = fb(k);
+      return `<div class="fbar" id="fbar-${k}">
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="search" id="fq-${k}" placeholder="${esc(placeholder)}" aria-label="${esc(label || placeholder)}" value="${esc(st.q)}" autocomplete="off" oninput="fbInput('${k}', this.value)" onkeydown="if(event.key==='Escape'&&this.value){event.stopPropagation();fbClear('${k}')}">
+          <button type="button" class="search-x" id="fx-${k}" aria-label="Clear search" ${st.q ? '' : 'hidden'} onclick="fbClear('${k}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </label>
+        <div class="act-chips" role="group" aria-label="Filter" id="fc-${k}"></div>
+      </div>`;
+    }
+    // chips: [[key, label, count]]; counts already reflect the search
+    function fbChips(k, chips) {
+      const st = fb(k), box = document.getElementById('fc-' + k);
+      if (!box) return;
+      if (!chips.some(c => c[0] === st.f)) st.f = st.def;
+      box.hidden = chips.length < 2;
+      box.innerHTML = chips.map(([key, label, n]) => {
+        const on = st.f === key;
+        return `<button type="button" class="act-chip ${on ? 'on' : ''}" aria-pressed="${on}" ${!on && n === 0 && key !== st.def ? 'disabled' : ''} onclick="fbSet('${k}','${esc(key)}')">${esc(label)}<span class="n">${n}</span></button>`;
+      }).join('');
+    }
+    function fbInput(k, v) {
+      fb(k).q = v;
+      const x = document.getElementById('fx-' + k); if (x) x.hidden = !v;
+      if (FB_DRAW[k]) FB_DRAW[k]();
+    }
+    function fbSet(k, f) { fb(k).f = f; if (FB_DRAW[k]) FB_DRAW[k](); }
+    function fbClear(k, all) {
+      const st = fb(k); st.q = ''; if (all) st.f = st.def;
+      const i = document.getElementById('fq-' + k); if (i) { i.value = ''; i.focus(); }
+      const x = document.getElementById('fx-' + k); if (x) x.hidden = true;
+      if (FB_DRAW[k]) FB_DRAW[k]();
+    }
+    function fbEmpty(k, emptyText) {
+      const st = fb(k);
+      if (!st.q && st.f === st.def) return `<p class="empty-note">${esc(emptyText)}</p>`;
+      return `<div class="f-empty">${st.q ? `Nothing matches “${esc(st.q)}”` : 'Nothing in this filter'}.<br><button class="btn btn-secondary" type="button" onclick="fbClear('${k}', true)">Clear search and filter</button></div>`;
+    }
+    // Build the page once; later calls only redraw the list (keeps typing focus, no flicker)
+    function fbShell(boxId, k, headHtml, placeholder) {
+      const box = document.getElementById(boxId);
+      if (!box) return null;
+      if (!document.getElementById('flist-' + k) || !box.contains(document.getElementById('flist-' + k))) {
+        box.innerHTML = `<div id="fhead-${k}">${headHtml}</div>${fbHtml(k, placeholder)}<div id="flist-${k}"></div>`;
+      } else {
+        document.getElementById('fhead-' + k).innerHTML = headHtml;
+      }
+      return document.getElementById('flist-' + k);
     }
 
     // --- SHARED HELPERS FOR HOME & DASHBOARD ---
@@ -3589,7 +3657,7 @@
     });
 
     // --- NAVIGATION ---
-    const TABS = ['home', 'handover', 'archive', 'drugs', 'calc', 'reports', 'dashboard', 'alerts', 'files', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
+    const TABS = ['home', 'handover', 'archive', 'drugs', 'calc', 'reports', 'dashboard', 'alerts', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
     const BABY_TABS = ['meds', 'feeding', 'tpn', 'info'];
     function switchTab(tab) {
       if (!TABS.includes(tab)) tab = 'home';
@@ -3618,7 +3686,6 @@
       if (tab === 'alerts') renderAlerts();
       if (tab === 'account') { renderAccount(); renderImportBox(); refreshPushStatus(); }
       if (tab === 'users') renderUsers();
-      if (tab === 'files') renderDailyFiles();
       if (tab === 'handover') renderHandover();
       if (tab === 'archive') renderArchive();
       if (tab === 'drugs') renderDrugs();
@@ -3636,7 +3703,7 @@
     function openModal(id) {
       if (id === 'alarmsModal') return switchTab('alerts');
       if (id === 'teamSyncModal') return switchTab('account');
-      if (id === 'dailyFilesModal') return switchTab('files');
+      if (id === 'dailyFilesModal') return switchTab('reports');
       const el = document.getElementById(id);
       if (!el) return;
       el._returnFocus = document.activeElement;
@@ -4753,7 +4820,6 @@
       renderTpnHistory();
       recalcFeeding();
       renderFeedingHistory();
-      if (state.tab === 'files') renderDailyFiles();
       renderHome();
       renderAlarmLine();
       if (state.tab === 'dashboard') renderDashboard();
@@ -4768,7 +4834,7 @@
     // Initialize: show login, then load data from Supabase
     document.getElementById('ptDob').value = todayISO();
     document.getElementById('ptAdmDate').value = todayISO();
-    document.getElementById('dailyFileDate').value = todayISO();
+    // (daily files page removed)
     loadPrefs();
     switchTab(state.tab || 'home');
     renderAll();
