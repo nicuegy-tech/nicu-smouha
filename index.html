@@ -2604,6 +2604,8 @@
       if (error || !row) { intro.innerHTML = '<span style="color:var(--danger);font-weight:600;">This invite link is not valid.</span> Ask an admin for a new link.'; btn.disabled = true; return; }
       if (!row.valid) { intro.innerHTML = '<span style="color:var(--danger);font-weight:600;">This invite link was already used or has expired.</span> Ask an admin for a new link.'; btn.disabled = true; return; }
       btn.disabled = false;
+      const { data: adm } = await sb.rpc('invite_access', { p_token: inviteToken() });
+      row.is_admin = adm === true;
       intro.innerHTML = `You're invited to join the NICU team as <strong>${esc(ROLE_LABEL[row.role] || row.role)}${row.is_admin ? ' (admin)' : ''}</strong>. Fill in your details. The link works once.`;
     }
     async function submitInvite() {

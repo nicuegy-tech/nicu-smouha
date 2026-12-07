@@ -15,12 +15,9 @@ update public.profiles set is_admin = true where role = 'admin';
 update public.profiles set role = 'pharmacist' where role = 'admin';
 update public.invites  set is_admin = true, role = 'pharmacist' where role = 'admin';
 
-alter table public.profiles drop constraint if exists profiles_title_check;
 alter table public.profiles add constraint profiles_title_check check (role in ('doctor', 'pharmacist'));
-alter table public.invites drop constraint if exists invites_title_check;
 alter table public.invites add constraint invites_title_check check (role in ('doctor', 'pharmacist'));
 
-alter table public.profiles drop constraint if exists profiles_pages_check;
 alter table public.profiles add constraint profiles_pages_check check (
   pages is null or pages <@ array['dashboard','alerts','meds','feeding','tpn','files']::text[]);
 
@@ -57,16 +54,12 @@ revoke execute on function public.is_admin(), public.has_page(text) from anon, p
 grant  execute on function public.is_admin(), public.has_page(text) to authenticated;
 
 -- 3) Admin policies use the access flag
-drop policy if exists "admin manages profiles" on public.profiles;
-create policy "admin manages profiles" on public.profiles for update to authenticated
+alter policy "admin manages profiles" on public.profiles
   using (public.is_admin()) with check (public.is_admin());
 
-drop policy if exists "admin reads invites"   on public.invites;
-drop policy if exists "admin creates invites" on public.invites;
-drop policy if exists "admin updates invites" on public.invites;
-create policy "admin reads invites"   on public.invites for select to authenticated using (public.is_admin());
-create policy "admin creates invites" on public.invites for insert to authenticated with check (public.is_admin());
-create policy "admin updates invites" on public.invites for update to authenticated using (public.is_admin()) with check (public.is_admin());
+alter policy "admin reads invites"   on public.invites using (public.is_admin());
+alter policy "admin creates invites" on public.invites with check (public.is_admin());
+alter policy "admin updates invites" on public.invites using (public.is_admin()) with check (public.is_admin());
 
 -- An admin cannot lock themselves out; full_name follows first/last name
 create or replace function public.profiles_guard()
@@ -81,42 +74,28 @@ begin
   end if;
   return new;
 end $$;
-drop trigger if exists profiles_guard on public.profiles;
-create trigger profiles_guard before update on public.profiles
+create or replace trigger profiles_guard before update on public.profiles
   for each row execute function public.profiles_guard();
 revoke execute on function public.profiles_guard() from anon, authenticated, public;
 
 -- 4) Writing orders needs access to that page
-drop policy if exists "staff insert" on public.med_orders;
-drop policy if exists "staff update" on public.med_orders;
-create policy "staff insert" on public.med_orders for insert to authenticated with check (public.is_staff() and public.has_page('meds'));
-create policy "staff update" on public.med_orders for update to authenticated using (public.is_staff() and public.has_page('meds')) with check (public.is_staff() and public.has_page('meds'));
-
-drop policy if exists "staff insert" on public.feeding_orders;
-create policy "staff insert" on public.feeding_orders for insert to authenticated with check (public.is_staff() and public.has_page('feeding'));
-
-drop policy if exists "staff insert" on public.tpn_orders;
-create policy "staff insert" on public.tpn_orders for insert to authenticated with check (public.is_staff() and public.has_page('tpn'));
-
-drop policy if exists "staff insert" on public.daily_files;
-drop policy if exists "staff update" on public.daily_files;
-create policy "staff insert" on public.daily_files for insert to authenticated with check (public.is_staff() and public.has_page('files'));
-create policy "staff update" on public.daily_files for update to authenticated using (public.is_staff() and public.has_page('files')) with check (public.is_staff() and public.has_page('files'));
+alter policy "staff insert" on public.med_orders with check (public.is_staff() and public.has_page('meds'));
+alter policy "staff update" on public.med_orders using (public.is_staff() and public.has_page('meds')) with check (public.is_staff() and public.has_page('meds'));
+alter policy "staff insert" on public.feeding_orders with check (public.is_staff() and public.has_page('feeding'));
+alter policy "staff insert" on public.tpn_orders with check (public.is_staff() and public.has_page('tpn'));
+alter policy "staff insert" on public.daily_files with check (public.is_staff() and public.has_page('files'));
+alter policy "staff update" on public.daily_files using (public.is_staff() and public.has_page('files')) with check (public.is_staff() and public.has_page('files'));
 
 -- 5) Audit log stays admin-only
-drop policy if exists "admin reads audit" on public.audit_log;
-create policy "admin reads audit" on public.audit_log for select to authenticated using (public.is_admin());
+alter policy "admin reads audit" on public.audit_log using (public.is_admin());
 
--- 6) Invite info also says whether the link gives admin access
-drop function if exists public.invite_info(uuid);
-create function public.invite_info(p_token uuid)
-returns table (valid boolean, role public.staff_role, is_admin boolean)
-language sql stable security definer set search_path = '' as $$
-  select (i.used_at is null and i.revoked_at is null and i.expires_at > now()), i.role, i.is_admin
-    from public.invites i where i.token = p_token;
+-- 6) Whether an invite link gives admin access (invite_info keeps its shape)
+create or replace function public.invite_access(p_token uuid)
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce((select i.is_admin from public.invites i where i.token = p_token), false);
 $$;
-revoke execute on function public.invite_info(uuid) from public;
-grant execute on function public.invite_info(uuid) to anon, authenticated;
+revoke execute on function public.invite_access(uuid) from public;
+grant execute on function public.invite_access(uuid) to anon, authenticated;
 
 grant select, update on public.profiles to service_role;
 grant select, update on public.invites to service_role;
