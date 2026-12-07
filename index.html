@@ -953,6 +953,43 @@
     .act-baby { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 10px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); font-weight: 600; font-size: 12px; border: 0; cursor: pointer; font-family: inherit; }
     .act-ack { margin-left: auto; min-height: 32px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
 
+    /* ---- round 8: handover, archive, drugs, calculators, reports ---- */
+    .ho-list { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .ho { padding: 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .ho:last-child { border-bottom: 0; }
+    .ho.imp { background: #fffbeb; box-shadow: inset 3px 0 0 #d97706; }
+    .ho-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+    .ho-top b { color: var(--text); font-size: 14px; }
+    .ho-note { font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ho-shift { font-size: 13px; font-weight: 700; color: var(--muted); margin: 16px 2px 8px; display: flex; justify-content: space-between; }
+    textarea.ta { width: 100%; min-height: 140px; font: inherit; font-size: 16px; line-height: 1.5; padding: 12px; border: 1px solid var(--border); border-radius: 12px; resize: vertical; }
+    .drug-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: #fff; border: 0; border-bottom: 1px solid var(--border); text-align: left; cursor: pointer; font: inherit; color: inherit; min-height: 60px; }
+    .drug-row:last-child { border-bottom: 0; }
+    .drug-row:hover { background: #f9fafb; }
+    .drug-dose { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--primary-dark); white-space: nowrap; }
+    .calc-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+    .calc-res { background: var(--primary-light); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; }
+    .calc-res b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary-dark); }
+    .calc-res span { font-size: 13px; color: var(--muted); }
+    .calc-res.warn { background: var(--warning-light); } .calc-res.warn b { color: #92400e; }
+    .rep-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 720px) { .rep-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .rep-kpi { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; }
+    .rep-kpi b { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .rep-kpi span { font-size: 13px; color: var(--muted); }
+    .rep-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+    .rep-table th, .rep-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .rep-table th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    .rep-table td.num, .rep-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .rep-wrap { border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; background: #fff; }
+    .rep-print-head { display: none; }
+    @media print {
+      body.print-report #reportPrint, body.print-report #reportPrint * { visibility: visible !important; }
+      body.print-report #reportPrint { position: absolute !important; left: 0; top: 0; width: 100%; padding: 10mm; background: #fff; }
+      body.print-report .rep-print-head { display: block; margin-bottom: 8mm; }
+      body.print-report .rep-kpi, body.print-report .rep-wrap { border-color: #999 !important; }
+    }
   </style>
 </head>
 <body>
@@ -1068,10 +1105,16 @@
     </div>
     <div class="sb-section">Ward</div>
     <button class="sb-item" type="button" id="nav-home" onclick="switchTab('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Babies</span><span class="sb-count" id="sbTodoCount"></span></button>
+    <button class="sb-item" type="button" id="nav-handover" onclick="switchTab('handover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Handover</span></button>
     <button class="sb-item" type="button" id="nav-alerts" onclick="switchTab('alerts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span><span class="sb-count" id="sbAlarmCount"></span></button>
+    <button class="sb-item" type="button" id="nav-archive" onclick="switchTab('archive')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8M10 12h4"/></svg><span>Archive</span></button>
     <button class="sb-item" type="button" id="nav-files" onclick="switchTab('files')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Daily files</span></button>
+    <div class="sb-section">Tools</div>
+    <button class="sb-item" type="button" id="nav-drugs" onclick="switchTab('drugs')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg><span>Drug reference</span></button>
+    <button class="sb-item" type="button" id="nav-calc" onclick="switchTab('calc')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/></svg><span>Calculators</span></button>
     <div class="sb-section" id="sbAdminSec" hidden>Admin</div>
     <button class="sb-item" type="button" id="nav-dashboard" hidden onclick="switchTab('dashboard')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboard</span></button>
+    <button class="sb-item" type="button" id="nav-reports" hidden onclick="switchTab('reports')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Reports</span></button>
     <button class="sb-item" type="button" id="nav-users" hidden onclick="switchTab('users')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 15c1.6.6 2.6 2.2 3 5"/></svg><span>Users</span><span class="sb-count" id="sbUsersCount"></span></button>
     <div class="sb-section">You</div>
     <button class="sb-item" type="button" id="nav-account" onclick="switchTab('account')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></button>
@@ -1142,6 +1185,26 @@
       <div id="usersContent"></div>
       <div id="staffList" hidden></div>
       <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="openInvitePanel()">+ Invite by link</button></div>
+    </div>
+
+    <!-- HANDOVER -->
+    <div class="tab-pane" id="pane-handover">
+      <div id="handoverContent"></div>
+      <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="openHandoverSheet()">+ Add handover note</button></div>
+    </div>
+    <!-- ARCHIVE -->
+    <div class="tab-pane" id="pane-archive"><div id="archiveContent"></div></div>
+    <!-- DRUG REFERENCE -->
+    <div class="tab-pane" id="pane-drugs">
+      <div id="drugsContent"></div>
+      <div class="cta-bar" id="drugsCta"><button class="btn btn-primary btn-cta" type="button" onclick="openDrugSheet()">+ Add drug</button></div>
+    </div>
+    <!-- CALCULATORS -->
+    <div class="tab-pane" id="pane-calc"><div id="calcContent"></div></div>
+    <!-- REPORTS -->
+    <div class="tab-pane" id="pane-reports">
+      <div id="reportsContent"></div>
+      <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="printReport()">Print or save as PDF</button></div>
     </div>
 
     <!-- DAILY FILES -->
@@ -1654,14 +1717,14 @@
     }
     function canSee(page) {
       if (!currentProfile) return false;
-      if (page === 'users') return isAdmin();
+      if (page === 'users' || page === 'reports') return isAdmin();
       if (!PAGE_DEFS.some(x => x.k === page)) return true;
       return pagesOf(currentProfile).includes(page);
     }
     function applyAccess() {
       const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
-      ['alerts', 'files', 'dashboard', 'users'].forEach(k => show('nav-' + k, canSee(k)));
-      show('sbAdminSec', canSee('dashboard') || canSee('users'));
+      ['alerts', 'files', 'dashboard', 'users', 'reports'].forEach(k => show('nav-' + k, canSee(k)));
+      show('sbAdminSec', canSee('dashboard') || canSee('users') || canSee('reports'));
       show('umAdmin', isAdmin());
       ['meds', 'feeding', 'tpn'].forEach(k => show('bt-' + k, canSee(k)));
       show('bellBtn', canSee('alerts'));
@@ -1862,6 +1925,7 @@
         state.selectedPatientId = firstActive ? firstActive.id : (state.patients[0] ? state.patients[0].id : null);
       }
       state.updatedAt = Date.now();
+      if (!extrasLoaded) loadExtras();
       lastTpnBudgetKey = '';
       updateSyncBadge('Live', '🟢');
       renderAll();
@@ -1933,6 +1997,7 @@
         }
         if (state.tab === 'users') renderUsers();
       });
+      ['handover_notes', 'drug_refs'].forEach(table => realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table }, () => loadExtras()));
       realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'invites' }, () => {
         if (state.tab === 'users') renderUsers();
       });
@@ -2018,7 +2083,7 @@
         await sb.auth.signOut();
       }
       currentUser = null; currentProfile = null; appBooted = false;
-      state.patients = []; state.alarms = []; state.dailyFiles = {}; lastDataSig = ''; state.updatedAt = 0;
+      state.patients = []; state.alarms = []; state.dailyFiles = {}; state.handover = []; state.drugs = []; extrasLoaded = false; lastDataSig = ''; state.updatedAt = 0;
       closeModal('teamSyncModal');
       showAuthScreen();
       renderAll();
@@ -2396,7 +2461,7 @@
       const alarmsOpen = openAlarms();
       const todo = alarmsOpen.length + pend.length;
       document.getElementById('sbTodoCount').textContent = todo || '';
-      const archive = state.patientFilter === 'archived';
+      const archive = false;
       const q = homeSearch.trim().toLowerCase();
       const match = p => !q || p.name.toLowerCase().includes(q) || String(p.fileNumber).toLowerCase().includes(q);
 
@@ -2431,10 +2496,6 @@
           <div class="hs-date">${esc(today)}</div>
         </div>
         <label class="search">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'}<input id="homeSearch" type="search" aria-label="Search babies" placeholder="Search name or MRN" value="${esc(homeSearch)}" oninput="onHomeSearch(this.value)"></label>
-        <div class="seg" role="tablist">
-          <button type="button" role="tab" aria-selected="${!archive}" class="${archive ? '' : 'on'}" onclick="setHomeFilter('active')">In unit · ${act.length}</button>
-          <button type="button" role="tab" aria-selected="${archive}" class="${archive ? 'on' : ''}" onclick="setHomeFilter('archived')">Archive (discharged / died)</button>
-        </div>
         ${lists}
         <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="switchTab('patients')">+ Add baby</button></div>`;
       if (keepFocus) {
@@ -2485,6 +2546,8 @@
         <div class="group"><div class="row static"><span class="row-txt"><span class="row-main">${esc(p.weight)} kg</span><span class="row-sub">Used for every dose and the TPN</span></span>
           ${active ? `<button class="btn btn-secondary" type="button" onclick="updatePatientWeight('${esc(p.id)}')">Update</button>` : ''}</div></div>
         <p class="hint">Changing the weight recalculates every dose and the TPN.</p>
+        <div class="sec-row"><h2 class="sec">Handover</h2><button class="link-btn" type="button" onclick="openHandoverSheet('${esc(p.id)}')">Add note</button></div>
+        ${babyHandoverHtml(p.id)}
         ${active ? `
           <h2 class="sec">Leaving the unit</h2>
           <div class="two-btn">
@@ -2933,6 +2996,315 @@
       renderUsers();
     }
 
+
+    // ================= ROUND 8: handover, archive, drugs, calculators, reports =================
+    let extrasLoaded = false, extrasSig = '';
+    state.handover = state.handover || []; state.drugs = state.drugs || [];
+    async function loadExtras() {
+      if (!sb || !currentProfile || !currentProfile.approved) return;
+      extrasLoaded = true;
+      const [ho, dr] = await Promise.all([
+        sb.from('handover_notes').select('*').order('created_at', { ascending: false }).limit(300),
+        sb.from('drug_refs').select('*').order('name', { ascending: true })
+      ]);
+      state.extrasMissing = !!(ho.error || dr.error);
+      const sig = JSON.stringify([ho.data, dr.data]);
+      if (sig === extrasSig) return;
+      extrasSig = sig;
+      state.handover = (ho.data || []).map(r => ({
+        id: r.id, patientId: r.patient_id, shift: r.shift, note: r.note, important: r.important,
+        by: nameOnly(r.by_name) || '—', createdAt: new Date(r.created_at).getTime(), date: isoDateOf(r.created_at)
+      }));
+      state.drugs = (dr.data || []);
+      if (state.tab === 'handover') renderHandover();
+      if (state.tab === 'drugs') renderDrugs();
+      if (state.tab === 'info') renderInfo();
+    }
+    const SHIFT_LABEL = { morning: 'Morning shift', evening: 'Evening shift', night: 'Night shift' };
+    function currentShift(d = new Date()) {
+      const h = d.getHours();
+      return h >= 8 && h < 14 ? 'morning' : h >= 14 && h < 20 ? 'evening' : 'night';
+    }
+    function hoItem(n, showBaby = true) {
+      const p = state.patients.find(x => x.id === n.patientId);
+      return `<div class="ho ${n.important ? 'imp' : ''}">
+        <div class="ho-top"><b>${esc(n.by)}</b><span>${esc(timeOf(n.createdAt))}</span>
+          ${n.important ? '<span class="tag warnt">Important</span>' : ''}
+          ${showBaby ? (p ? `<button class="act-baby" type="button" onclick="goPatient('${esc(p.id)}','info')">${esc(p.name)} · #${esc(p.fileNumber)} ›</button>` : '<span class="tag muted">Whole unit</span>') : ''}</div>
+        <div class="ho-note">${esc(n.note)}</div></div>`;
+    }
+    function babyHandoverHtml(pid) {
+      const list = (state.handover || []).filter(n => n.patientId === pid).slice(0, 3);
+      return list.length ? `<div class="ho-list">${list.map(n => hoItem(n, false)).join('')}</div>`
+        : '<p class="hint" style="margin-top:0;">No handover notes for this baby yet.</p>';
+    }
+    let hoFilter = 'all';
+    function setHoFilter(f) { hoFilter = f; renderHandover(); }
+    function renderHandover() {
+      const box = document.getElementById('handoverContent');
+      if (!box) return;
+      if (state.extrasMissing) { box.innerHTML = '<div class="page-hdr"><h1>Handover</h1></div><p class="empty-note">Handover is being set up on the server. Try again in a few minutes.</p>'; return; }
+      const all = state.handover || [];
+      const list = hoFilter === 'imp' ? all.filter(n => n.important) : hoFilter === 'all' ? all : all.filter(n => n.patientId === hoFilter);
+      const babies = activePatients().filter(p => all.some(n => n.patientId === p.id));
+      const chip = (k, t, n) => `<button type="button" class="act-chip ${hoFilter === k ? 'on' : ''}" aria-pressed="${hoFilter === k}" onclick="setHoFilter('${esc(k)}')">${esc(t)}<span class="n">${n}</span></button>`;
+      let body = '', last = '';
+      list.forEach(n => {
+        const key = n.date + n.shift;
+        if (key !== last) { body += `${last ? '</div>' : ''}<div class="ho-shift"><span>${esc(dayLabel(n.date))} · ${esc(SHIFT_LABEL[n.shift] || '')}</span></div><div class="ho-list">`; last = key; }
+        body += hoItem(n);
+      });
+      if (last) body += '</div>';
+      box.innerHTML = `
+        <div class="page-hdr"><h1>Handover</h1><span class="sub">Notes for the next shift. Now: ${esc(SHIFT_LABEL[currentShift()])}.</span></div>
+        <div class="act-chips" role="group" aria-label="Filter notes">${chip('all', 'All', all.length)}${chip('imp', 'Important', all.filter(n => n.important).length)}${babies.map(p => chip(p.id, p.name, all.filter(n => n.patientId === p.id).length)).join('')}</div>
+        ${body || '<p class="empty-note">No handover notes yet. Add the first one for the next shift.</p>'}`;
+    }
+    function openHandoverSheet(pid) {
+      const babies = activePatients();
+      openSheet('Handover note', `
+        <div class="fld"><label>Shift</label>${segHtml('hoShift', [['morning', 'Morning'], ['evening', 'Evening'], ['night', 'Night']], currentShift())}</div>
+        <div class="fld"><label for="hoBaby">Baby</label><select id="hoBaby"><option value="">Whole unit</option>${babies.map(p => `<option value="${esc(p.id)}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)} · #${esc(p.fileNumber)}</option>`).join('')}</select></div>
+        <div class="fld"><label for="hoNote">Note</label><textarea id="hoNote" class="ta" maxlength="4000" placeholder="What the next shift needs to know"></textarea></div>
+        <div class="tgl-list"><label class="tgl"><span class="tgl-txt"><strong>Important</strong><span>Shows highlighted at the top of the shift</span></span><input type="checkbox" id="hoImp"><span class="sw" aria-hidden="true"></span></label></div>`,
+        `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
+         <button class="btn btn-primary" type="button" onclick="saveHandover()">Save note</button>`);
+    }
+    async function saveHandover() {
+      const note = document.getElementById('hoNote').value.trim();
+      if (!note) return showToastMessage('Write the note first.');
+      const row = { shift: pickedGender('hoShift') || currentShift(), patient_id: document.getElementById('hoBaby').value || null, note, important: document.getElementById('hoImp').checked };
+      const { error } = await sb.from('handover_notes').insert(row);
+      if (error) return showToastMessage('Could not save: ' + error.message);
+      closeModal('sheetModal');
+      showToastMessage('Handover note saved.');
+      await loadExtras();
+    }
+
+    // --- ARCHIVE ---
+    let archFilter = 'all', archQuery = '';
+    function setArchFilter(f) { archFilter = f; renderArchive(); }
+    function renderArchive(keepFocus) {
+      const box = document.getElementById('archiveContent');
+      if (!box) return;
+      if (document.activeElement && document.activeElement.id === 'archSearch') keepFocus = true;
+      const all = state.patients.filter(p => p.status !== 'active');
+      const q = archQuery.trim().toLowerCase();
+      const list = all.filter(p => archFilter === 'all' || p.status === archFilter)
+        .filter(p => !q || p.name.toLowerCase().includes(q) || String(p.fileNumber).toLowerCase().includes(q))
+        .sort((a, b) => String(b.archiveDate || '').localeCompare(String(a.archiveDate || '')));
+      const n = f => all.filter(p => f === 'all' || p.status === f).length;
+      const chip = (k, t) => `<button type="button" class="act-chip ${archFilter === k ? 'on' : ''}" aria-pressed="${archFilter === k}" onclick="setArchFilter('${k}')">${t}<span class="n">${n(k)}</span></button>`;
+      let body = '', last = '';
+      list.forEach(p => {
+        const m = p.archiveDate ? new Date(p.archiveDate + 'T00:00:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : 'No date';
+        if (m !== last) { body += `${last ? '</div>' : ''}<h2 class="sec">${esc(m)}</h2><div class="group">`; last = m; }
+        body += babyRow(p);
+      });
+      if (last) body += '</div>';
+      box.innerHTML = `
+        <div class="page-hdr"><h1>Archive</h1><span class="sub">Babies who left the unit. All their orders are kept.</span></div>
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="archSearch" type="search" aria-label="Search archive" placeholder="Search name or MRN" value="${esc(archQuery)}" oninput="archQuery=this.value;renderArchive(true)"></label>
+        <div class="act-chips" role="group" aria-label="Filter archive">${chip('all', 'All')}${chip('discharged', 'Discharged')}${chip('died', 'Died')}</div>
+        ${body || `<p class="empty-note">${q ? 'No baby matches your search.' : 'No babies in the archive yet.'}</p>`}`;
+      if (keepFocus) { const i = document.getElementById('archSearch'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    }
+
+    // --- DRUG REFERENCE ---
+    let drugQuery = '';
+    function canEditDrugs() { return isAdmin() || (currentProfile && currentProfile.role === 'pharmacist'); }
+    function drugDose(d) { return [d.dose_kg != null ? `${Number(d.dose_kg)} ${d.unit || ''}`.trim() : '', d.route, d.freq].filter(Boolean).join(' · '); }
+    function renderDrugs(keepFocus) {
+      const box = document.getElementById('drugsContent');
+      if (!box) return;
+      document.getElementById('drugsCta').hidden = !canEditDrugs();
+      if (state.extrasMissing) { box.innerHTML = '<div class="page-hdr"><h1>Drug reference</h1></div><p class="empty-note">The drug list is being set up on the server. Try again in a few minutes.</p>'; return; }
+      if (document.activeElement && document.activeElement.id === 'drugSearch') keepFocus = true;
+      const q = drugQuery.trim().toLowerCase();
+      const list = (state.drugs || []).filter(d => d.active !== false).filter(d => !q || d.name.toLowerCase().includes(q));
+      box.innerHTML = `
+        <div class="page-hdr"><h1>Drug reference</h1><span class="sub">The unit’s own dose list${canEditDrugs() ? '. Tap a drug to edit it.' : ', kept by the pharmacists.'}</span></div>
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="drugSearch" type="search" aria-label="Search drugs" placeholder="Search drug" value="${esc(drugQuery)}" oninput="drugQuery=this.value;renderDrugs(true)"></label>
+        ${list.length ? `<div class="group">${list.map(d => `
+          <button class="drug-row" type="button" onclick="openDrugSheet('${esc(d.id)}')">
+            <span class="u-main"><span class="u-name">${esc(d.name)}</span>${d.notes ? `<span class="u-sub">${esc(d.notes)}</span>` : ''}</span>
+            <span class="drug-dose">${esc(drugDose(d))}</span>${CHEV}</button>`).join('')}</div>` : `<p class="empty-note">${q ? 'No drug matches your search.' : 'No drugs in the list yet.'}</p>`}
+        <p class="hint">Always check the dose against the unit protocol before ordering.</p>`;
+      if (keepFocus) { const i = document.getElementById('drugSearch'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    }
+    function drugWeightCalc() {
+      const w = parseFloat(document.getElementById('dgW').value), dk = parseFloat(document.getElementById('dgW').dataset.dose);
+      const out = document.getElementById('dgOut');
+      out.textContent = w > 0 && dk >= 0 ? `${+(dk * w).toFixed(3)} ${(document.getElementById('dgW').dataset.unit || '').split('/')[0]} per dose` : '';
+    }
+    function openDrugSheet(id) {
+      const d = id ? (state.drugs || []).find(x => x.id === id) : { name: '', dose_kg: null, unit: 'mg/kg', route: '', freq: '', notes: '' };
+      if (!d) return;
+      const edit = canEditDrugs();
+      const pt = getActivePatient();
+      const calc = id && d.dose_kg != null ? `
+        <div class="sheet-sec">Dose for a weight</div>
+        <div class="fld-row"><div class="fld"><label for="dgW">Weight (kg)</label><input id="dgW" type="number" inputmode="decimal" step="0.001" value="${pt && pt.status === 'active' ? esc(pt.weight) : ''}" data-dose="${esc(d.dose_kg)}" data-unit="${esc(d.unit || '')}" oninput="drugWeightCalc()"></div>
+        <div class="fld"><label>Total</label><div class="calc-res" style="min-height:46px;justify-content:center;"><b id="dgOut" style="font-size:17px;"></b></div></div></div>` : '';
+      if (!edit) {
+        openSheet(d.name, `<div class="group">${infoRow('Dose', d.dose_kg != null ? `${Number(d.dose_kg)} ${d.unit || ''}` : '')}${infoRow('Route', d.route)}${infoRow('Frequency', d.freq)}${infoRow('Notes', d.notes)}</div>${calc}`, '');
+        drugWeightCalc && document.getElementById('dgW') && drugWeightCalc();
+        return;
+      }
+      openSheet(id ? 'Edit drug' : 'Add drug', `
+        <div class="fld"><label for="dgName">Drug name *</label><input id="dgName" type="text" value="${esc(d.name)}"></div>
+        <div class="fld-row">
+          <div class="fld"><label for="dgDose">Dose per kg</label><input id="dgDose" type="number" inputmode="decimal" step="0.01" value="${d.dose_kg != null ? esc(d.dose_kg) : ''}"></div>
+          <div class="fld"><label for="dgUnit">Unit</label><select id="dgUnit">${['mg/kg', 'mcg/kg', 'units/kg', 'mEq/kg', 'mL/kg', 'mg/kg/hr', 'mcg/kg/min'].map(u => `<option ${d.unit === u ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
+        </div>
+        <div class="fld-row">
+          <div class="fld"><label for="dgRoute">Route</label><input id="dgRoute" type="text" value="${esc(d.route || '')}"></div>
+          <div class="fld"><label for="dgFreq">Frequency</label><input id="dgFreq" type="text" value="${esc(d.freq || '')}"></div>
+        </div>
+        <div class="fld"><label for="dgNotes">Notes</label><textarea id="dgNotes" class="ta" style="min-height:90px;" maxlength="2000" placeholder="Dilution, rate, monitoring…">${esc(d.notes || '')}</textarea></div>
+        ${d.updated_by_name ? `<p class="hint">Last change by ${esc(nameOnly(d.updated_by_name))} · ${esc(new Date(d.updated_at).toLocaleDateString())}</p>` : ''}
+        ${calc}
+        ${id ? `<div class="danger-zone"><button class="btn btn-ghost-danger" type="button" onclick="hideDrug('${esc(id)}')">Remove from the list</button></div>` : ''}`,
+        `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
+         <button class="btn btn-primary" type="button" onclick="saveDrug(${id ? `'${esc(id)}'` : ''})">Save</button>`);
+      if (document.getElementById('dgW')) drugWeightCalc();
+    }
+    async function saveDrug(id) {
+      const v = k => document.getElementById(k).value.trim();
+      const name = v('dgName');
+      if (!name) return showToastMessage('Enter the drug name.');
+      const dose = parseFloat(v('dgDose'));
+      const row = { name, dose_kg: isFinite(dose) ? dose : null, unit: v('dgUnit'), route: v('dgRoute') || null, freq: v('dgFreq') || null, notes: v('dgNotes') || null };
+      const { error } = id ? await sb.from('drug_refs').update(row).eq('id', id) : await sb.from('drug_refs').insert(row);
+      if (error) return showToastMessage('Could not save: ' + error.message);
+      closeModal('sheetModal'); showToastMessage('Saved.');
+      await loadExtras(); renderDrugs();
+    }
+    async function hideDrug(id) {
+      const d = (state.drugs || []).find(x => x.id === id);
+      if (!(await uiConfirm(`Remove ${d ? d.name : 'this drug'}?`, 'It disappears from the drug list. Past orders are not affected.', 'Remove', true))) return;
+      const { error } = await sb.from('drug_refs').update({ active: false }).eq('id', id);
+      if (error) return showToastMessage('Could not remove: ' + error.message);
+      closeModal('sheetModal'); await loadExtras(); renderDrugs();
+    }
+
+    // --- CALCULATORS ---
+    let calcMode = 'dose';
+    const calcVals = { baby: '', w: '', dk: '', conc: '', mlkg: '', feeds: '8', dex: '', rate: '', gir: '' };
+    function setCalcMode(m) { calcMode = m; renderCalc(); }
+    function calcInput(id, label, key, extra = '') {
+      return `<div class="fld"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(calcVals[key])}" oninput="calcVals['${key}']=this.value;calcUpdate()" ${extra}></div>`;
+    }
+    function renderCalc() {
+      const box = document.getElementById('calcContent');
+      if (!box) return;
+      const babies = activePatients();
+      const modes = [['dose', 'Dose'], ['fluids', 'Fluids'], ['gir', 'GIR']];
+      let form = '';
+      if (calcMode === 'dose') form = `<div class="fld-row">${calcInput('cDk', 'Dose per kg', 'dk')}${calcInput('cConc', 'Concentration (per mL)', 'conc', 'placeholder="optional"')}</div>`;
+      if (calcMode === 'fluids') form = `<div class="fld-row">${calcInput('cMl', 'mL/kg/day', 'mlkg')}<div class="fld"><label for="cFeeds">Feeds per day</label><select id="cFeeds" onchange="calcVals.feeds=this.value;calcUpdate()">${[['12', 'q2h · 12'], ['8', 'q3h · 8'], ['6', 'q4h · 6']].map(([v, t]) => `<option value="${v}" ${calcVals.feeds === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>`;
+      if (calcMode === 'gir') form = `<div class="fld-row">${calcInput('cDex', 'Dextrose %', 'dex')}${calcInput('cRate', 'Rate (mL/hr)', 'rate')}</div>${calcInput('cGir', 'Target GIR (mg/kg/min), to find the dextrose %', 'gir', 'placeholder="optional"')}`;
+      box.innerHTML = `
+        <div class="page-hdr"><h1>Calculators</h1><span class="sub">Quick bedside maths. Nothing here is saved or sent.</span></div>
+        <div class="seg seg-3" role="tablist" style="margin-bottom:12px;">${modes.map(([k, t]) => `<button type="button" role="tab" aria-selected="${calcMode === k}" class="${calcMode === k ? 'on' : ''}" onclick="setCalcMode('${k}')">${t}</button>`).join('')}</div>
+        <div class="calc-card">
+          <div class="fld-row">
+            <div class="fld"><label for="cBaby">Baby</label><select id="cBaby" onchange="calcVals.baby=this.value;const p=state.patients.find(x=>x.id===this.value);if(p){calcVals.w=String(p.weight);document.getElementById('cW').value=p.weight;}calcUpdate()"><option value="">Any weight</option>${babies.map(p => `<option value="${esc(p.id)}" ${calcVals.baby === p.id ? 'selected' : ''}>${esc(p.name)} · ${esc(p.weight)} kg</option>`).join('')}</select></div>
+            ${calcInput('cW', 'Weight (kg)', 'w')}
+          </div>
+          ${form}
+          <div class="calc-out" id="calcOut"></div>
+        </div>
+        <p class="hint">${calcMode === 'gir' ? 'GIR = dextrose % × rate (mL/hr) ÷ (6 × weight).' : calcMode === 'fluids' ? 'mL/day = mL/kg/day × weight. mL/hr = mL/day ÷ 24.' : 'Dose = dose per kg × weight. Volume = dose ÷ concentration.'}</p>`;
+      calcUpdate();
+    }
+    function calcUpdate() {
+      const out = document.getElementById('calcOut');
+      if (!out) return;
+      const n = k => parseFloat(calcVals[k]);
+      const w = n('w');
+      const res = (v, l, warn) => `<div class="calc-res ${warn ? 'warn' : ''}"><b>${v}</b><span>${l}</span></div>`;
+      const f = (x, d = 2) => isFinite(x) ? String(+x.toFixed(d)) : '—';
+      let html = '';
+      if (!(w > 0)) { out.innerHTML = '<p class="hint" style="margin:0;">Enter the weight or choose a baby.</p>'; return; }
+      if (calcMode === 'dose') {
+        const dose = n('dk') * w;
+        html = res(f(dose, 3), 'per dose (same unit as the dose per kg)');
+        if (n('conc') > 0) html += res(f(dose / n('conc'), 2) + ' mL', 'volume per dose');
+      }
+      if (calcMode === 'fluids') {
+        const day = n('mlkg') * w;
+        html = res(f(day, 1) + ' mL', 'per day') + res(f(day / 24, 2) + ' mL/hr', 'continuous rate') + res(f(day / n('feeds'), 1) + ' mL', 'per feed');
+      }
+      if (calcMode === 'gir') {
+        const gir = n('dex') * n('rate') / (6 * w);
+        html = res(f(gir, 2), 'GIR mg/kg/min', isFinite(gir) && (gir > 12 || gir < 4));
+        if (n('gir') > 0 && n('rate') > 0) {
+          const need = n('gir') * 6 * w / n('rate');
+          html += res(f(need, 1) + ' %', 'dextrose needed for the target GIR', need > 12.5);
+        }
+      }
+      out.innerHTML = html;
+    }
+
+    // --- REPORTS (admin) ---
+    let reportMonth = '';
+    function daysBetween(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5); }
+    function renderReports() {
+      const box = document.getElementById('reportsContent');
+      if (!box) return;
+      const today = todayISO();
+      if (!reportMonth) reportMonth = today.slice(0, 7);
+      const first = reportMonth + '-01';
+      const lastDay = new Date(Number(reportMonth.slice(0, 4)), Number(reportMonth.slice(5, 7)), 0).getDate();
+      let last = `${reportMonth}-${String(lastDay).padStart(2, '0')}`;
+      if (last > today) last = today;
+      const inMonth = d => d && d >= first && d <= last;
+      const pts = state.patients;
+      const adm = pts.filter(p => inMonth(p.admDate));
+      const dis = pts.filter(p => p.status === 'discharged' && inMonth(p.archiveDate));
+      const died = pts.filter(p => p.status === 'died' && inMonth(p.archiveDate));
+      let babyDays = 0, peak = 0;
+      const stays = pts.map(p => ({ p, from: p.admDate, to: p.status === 'active' ? today : (p.archiveDate || today) })).filter(x => x.from);
+      if (first <= today) {
+        for (let d = first; d <= last; d = isoAddDays(d, 1)) {
+          const c = stays.filter(x => x.from <= d && x.to >= d).length;
+          babyDays += c; if (c > peak) peak = c;
+        }
+      }
+      const left = dis.concat(died);
+      const avgStay = left.length ? left.reduce((s, p) => s + Math.max(daysBetween(p.admDate, p.archiveDate), 0), 0) / left.length : null;
+      const orders = pts.reduce((s, p) => s + p.meds.filter(m => m.createdAt && isoDateOf(new Date(m.createdAt).toISOString()) >= first && isoDateOf(new Date(m.createdAt).toISOString()) <= last).length, 0);
+      const monthName = new Date(first + 'T00:00:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      const touched = pts.filter(p => p.admDate && p.admDate <= last && (p.status === 'active' || !p.archiveDate || p.archiveDate >= first))
+        .sort((a, b) => String(a.admDate).localeCompare(String(b.admDate)));
+      const outcome = p => p.status === 'active' ? 'In the unit' : (p.status === 'died' ? 'Died' : 'Discharged') + (p.archiveDate ? ' ' + p.archiveDate : '');
+      const kpi = (v, l) => `<div class="rep-kpi"><b>${v}</b><span>${l}</span></div>`;
+      box.innerHTML = `
+        <div class="page-hdr"><h1>Reports</h1><span class="sub">Monthly census of the unit.</span></div>
+        <div class="fld" style="max-width:260px;"><label for="repMonth">Month</label><input id="repMonth" type="month" value="${esc(reportMonth)}" max="${today.slice(0, 7)}" onchange="reportMonth=this.value||todayISO().slice(0,7);renderReports()"></div>
+        <div id="reportPrint">
+          <div class="rep-print-head"><h2 style="margin:0;">Smouha University Hospital · NICU</h2><div>Monthly census · ${esc(monthName)} · printed ${esc(new Date().toLocaleString())}</div></div>
+          <h2 class="sec">${esc(monthName)}${last < `${reportMonth}-${String(lastDay).padStart(2, '0')}` ? ' · so far' : ''}</h2>
+          <div class="rep-kpis">
+            ${kpi(adm.length, 'Admissions')}${kpi(dis.length, 'Discharged')}${kpi(died.length, 'Died')}${kpi(babyDays, 'Baby-days')}
+            ${kpi(peak, 'Highest census')}${kpi(babyDays && first <= today ? (babyDays / (daysBetween(first, last) + 1)).toFixed(1) : '0', 'Average census')}${kpi(avgStay == null ? '—' : avgStay.toFixed(1), 'Average stay (days)')}${kpi(orders, 'Medication orders')}
+          </div>
+          <h2 class="sec">Babies in the unit this month · ${touched.length}</h2>
+          ${touched.length ? `<div class="rep-wrap"><table class="rep-table"><thead><tr><th>Baby</th><th>MRN</th><th>Admitted</th><th>Outcome</th><th class="num">Days</th></tr></thead><tbody>
+            ${touched.map(p => { const to = p.status === 'active' ? today : (p.archiveDate || today); return `<tr><td>${esc(p.name)}</td><td>${esc(p.fileNumber)}</td><td>${esc(p.admDate || '')}</td><td>${esc(outcome(p))}</td><td class="num">${Math.max(daysBetween(p.admDate, to), 0)}</td></tr>`; }).join('')}
+          </tbody></table></div>` : '<p class="empty-note">No babies in the unit this month.</p>'}
+          <p class="hint">Baby-days: each day a baby spent in the unit. Average stay counts babies who left this month.</p>
+        </div>`;
+    }
+    function printReport() {
+      document.body.classList.add('print-report');
+      const done = () => { document.body.classList.remove('print-report'); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      window.print();
+      setTimeout(done, 1500);
+    }
+
     // --- ACTIVITY (recent activity + alerts) ---
     let alertsFilter = 'all';
     function alertKind(msg) {
@@ -3217,7 +3589,7 @@
     });
 
     // --- NAVIGATION ---
-    const TABS = ['home', 'dashboard', 'alerts', 'files', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
+    const TABS = ['home', 'handover', 'archive', 'drugs', 'calc', 'reports', 'dashboard', 'alerts', 'files', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
     const BABY_TABS = ['meds', 'feeding', 'tpn', 'info'];
     function switchTab(tab) {
       if (!TABS.includes(tab)) tab = 'home';
@@ -3237,7 +3609,7 @@
       const sub = isBaby || tab === 'patients';
       document.getElementById('hdrMenuBtn').style.display = sub ? 'none' : '';
       document.getElementById('hdrBackBtn').style.display = sub ? '' : 'none';
-      document.getElementById('hdrTitle').textContent = { home: 'Babies', dashboard: 'Dashboard', alerts: 'Activity', files: 'Daily files', account: 'Account', users: 'Users', patients: 'Add baby' }[tab] || '';
+      document.getElementById('hdrTitle').textContent = { home: 'Babies', handover: 'Handover', archive: 'Archive', drugs: 'Drug reference', calc: 'Calculators', reports: 'Reports', dashboard: 'Dashboard', alerts: 'Activity', files: 'Daily files', account: 'Account', users: 'Users', patients: 'Add baby' }[tab] || '';
       document.body.dataset.tab = tab;
       toggleSidebar(false);
       saveState();
@@ -3247,6 +3619,11 @@
       if (tab === 'account') { renderAccount(); renderImportBox(); refreshPushStatus(); }
       if (tab === 'users') renderUsers();
       if (tab === 'files') renderDailyFiles();
+      if (tab === 'handover') renderHandover();
+      if (tab === 'archive') renderArchive();
+      if (tab === 'drugs') renderDrugs();
+      if (tab === 'calc') renderCalc();
+      if (tab === 'reports') renderReports();
       if (isBaby) renderBabyHead();
       if (tab === 'info') renderInfo();
       try { window.scrollTo(0, 0); } catch (e) {}
