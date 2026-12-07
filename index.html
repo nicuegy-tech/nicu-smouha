@@ -1307,6 +1307,14 @@
       .lbl-sum-row b { font-size: 13px; }
       .lbl-times i { font-size: 11px; padding: 1px 6px; }
     }
+
+    /* iPhone notch / status bar: keep the top bar below it */
+    :root { --sat: env(safe-area-inset-top, 0px); --hdr-h: calc(56px + var(--sat)); }
+    header#appHeader { padding-top: var(--sat); box-sizing: border-box; }
+    .sidebar { padding-top: calc(18px + var(--sat)); }
+    #ringScreen { padding-top: calc(28px + var(--sat)); }
+    #authScreen { padding-top: calc(16px + var(--sat)) !important; }
+    .modal-backdrop { padding-top: calc(24px + var(--sat)); }
   </style>
 </head>
 <body>
@@ -2644,7 +2652,7 @@
       const tone = tag ? (tag.includes('crit') ? 'crit' : 'warn') : (p.status === 'active' ? 'ok' : 'off');
       return `<button class="row brow" type="button" onclick="goPatient('${esc(p.id)}','${p.status === 'active' ? 'meds' : 'info'}')">
         <span class="av av-${tone}">${esc(initialsOf(p.name))}</span>
-        <span class="row-txt"><span class="row-main">${esc(p.name)} <span class="mrn">#${esc(p.fileNumber)}</span></span><span class="mchips">${chips}${p.diagnosis ? `<span class="mdx">${esc(p.diagnosis)}</span>` : ''}${out ? `<span class="mchip">${esc(out)}</span>` : ''}</span></span>
+        <span class="row-txt"><span class="row-main"><bdi>${esc(p.name)}</bdi> <span class="mrn"><bdi>#${esc(p.fileNumber)}</bdi></span></span><span class="mchips">${chips}${p.diagnosis ? `<span class="mdx">${esc(p.diagnosis)}</span>` : ''}${out ? `<span class="mchip">${esc(out)}</span>` : ''}</span></span>
         ${tag || ''}<span class="chev" aria-hidden="true">›</span></button>`;
     }
     function renderHome() {
@@ -2706,7 +2714,7 @@
       if (!p) return;
       document.getElementById('bhAv').textContent = initialsOf(p.name);
       document.getElementById('bhName').textContent = p.name;
-      document.getElementById('bhMeta').innerHTML = babyMeta(p).split(' · ').map(x => `<span class="mchip">${esc(x)}</span>`).join('');
+      document.getElementById('bhMeta').innerHTML = babyMeta(p).split(' · ').map(x => `<span class="mchip"><bdi>${esc(x)}</bdi></span>`).join('');
       const pendMeds = p.meds.filter(m => m.status === 'active' && !m.acceptedByDoctor).length;
       const pendFeed = p.feedings[0] && p.feedings[0].acceptedByDoctor === false ? 1 : 0;
       const pendTpn = p.tpns[0] && p.tpns[0].acceptedByDoctor === false ? 1 : 0;
