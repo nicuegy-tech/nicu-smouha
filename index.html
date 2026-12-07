@@ -1278,6 +1278,8 @@
     .lbl-grid b { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
     .lbl-note { margin-top: 10px; font-size: 13px; color: #334155; background: #f8fafc; border-radius: 8px; padding: 6px 10px; }
     @media (max-width: 520px) { .lbl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .ring-row button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   </style>
 </head>
 <body>
@@ -1368,7 +1370,7 @@
     <button class="ring-open" type="button" onclick="openRingingAlarm()">Open</button>
     <div class="ring-row">
       <button type="button" onclick="acknowledgeBanner()">Acknowledge</button>
-      <button type="button" onclick="playAlarmTone()">Replay tone</button>
+      <button type="button" onclick="muteRinging()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>Mute</button>
     </div>
   </div>
 
@@ -2502,6 +2504,12 @@
       ring();
       alarmLoopTimer = setInterval(ring, 3000);
     }
+    const mutedAlarmIds = new Set();
+    function muteRinging() {
+      openAlarms().forEach(a => mutedAlarmIds.add(a.id));
+      stopRingingAlarm();
+      showToastMessage('Muted on this phone. The alarm stays open until someone acknowledges it.');
+    }
     function stopRingingAlarm() {
       if (alarmLoopTimer) { clearInterval(alarmLoopTimer); alarmLoopTimer = null; }
       document.getElementById('ringScreen').style.display = 'none';
@@ -2513,10 +2521,10 @@
     function checkOpenAlarms() {
       if (!currentUser) return;
       const cutoff = Date.now() - 15 * 60 * 1000;
-      const open = state.alarms.filter(a => !a.acknowledgedAt && a.createdAt >= cutoff &&
+      const open = state.alarms.filter(a => !a.acknowledgedAt && a.createdAt >= cutoff && !mutedAlarmIds.has(a.id) &&
         !(myPushEndpoint && a.originEndpoint === myPushEndpoint) && (a.createdBy !== currentUser.id || a.originEndpoint));
       if (open.length) startRingingAlarm(open.length > 1 ? `${open[0].message}  (+${open.length - 1} more)` : open[0].message);
-      else if (alarmLoopTimer) { stopRingingAlarm(); acknowledgeBanner(true); }
+      else if (alarmLoopTimer) { stopRingingAlarm(); if (!state.alarms.some(a => mutedAlarmIds.has(a.id) && !a.acknowledgedAt)) acknowledgeBanner(true); }
     }
 
     // Saves an alarm on the server; every other signed-in phone gets it live (banner + tone + notification)
@@ -2572,13 +2580,15 @@
       const open = openAlarms().filter(a => a.createdBy !== mine);
       if (!open.length || alarmLoopTimer) { line.style.display = 'none'; return; }
       document.getElementById('alarmBannerMsg').innerHTML =
-        `<strong>${open.length > 1 ? open.length + ' open' : 'Open'}</strong> · ${esc(open[0].message)}`;
+        `<strong>${open.length > 1 ? open.length + ' open' : 'Open'}</strong> · ${esc(bidi(open[0].message))}`;
       line.style.display = 'flex';
     }
+    // Wrap Arabic runs and Arabic digits so mixed Arabic/English lines keep their order
+    function bidi(str) { return String(str == null ? '' : str).replace(/[\u0600-\u06FF](?:[\u0600-\u06FF\s]*[\u0600-\u06FF])?/g, m => '\u2068' + m + '\u2069'); }
     function showRingScreen(msg) {
       const open = openAlarms();
       const a = open[0];
-      document.getElementById('ringMsg').textContent = msg;
+      document.getElementById('ringMsg').textContent = bidi(msg);
       document.getElementById('ringMeta').textContent = a ? `${a.by} · ${a.time}` : '';
       document.getElementById('ringCount').textContent = open.length > 1 ? `${open.length} open` : '';
       document.getElementById('ringScreen').style.display = 'flex';
@@ -3722,7 +3732,7 @@
           <span class="act-av" aria-hidden="true">${esc(initialsOf(String(a.by || '?').replace(/^Dr\.\s*/, '')))}<i class="${k.c}">${k.i}</i></span>
           <div class="act-main">
             <span class="act-line"><b>${esc(a.by)}</b> ${esc(k.t)}</span>
-            <span class="act-what">${esc(actDetail(a))}</span>
+            <span class="act-what">${esc(bidi(actDetail(a)))}</span>
             <span class="act-meta">
               <span>${esc(timeOf(a.createdAt))}</span>
               ${p ? `<button class="act-baby" type="button" onclick="goPatient('${esc(p.id)}','${k.g === 'feeding' || k.g === 'tpn' ? k.g : (k.g === 'babies' ? 'info' : 'meds')}')">${esc(p.name)} · #${esc(p.fileNumber)} ›</button>` : ''}
