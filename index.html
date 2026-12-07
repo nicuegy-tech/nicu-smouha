@@ -842,6 +842,117 @@
     .ntf-foot .link-btn { margin-left: auto; min-height: 32px; }
 
 
+    /* ---- round 7: sidebar groups, sheets & dialogs, users, activity ---- */
+    .sidebar { overflow-y: auto; }
+    .sb-section { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 14px 14px 4px; }
+    .sb-item { min-height: 46px; }
+    .dr-head { padding-bottom: 14px; }
+    .dr-tags { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+    .tag.adm { background: #ecfdf5; color: var(--primary-dark); border: 1px solid #a7f3d0; }
+    @media (min-width: 1100px) {
+      .container { margin-left: max(calc(var(--sb-w) + 24px), calc(var(--sb-w) + (100vw - var(--sb-w) - 760px) / 2)) !important; margin-right: 24px !important; max-width: 760px !important; padding: 0 !important; padding-bottom: 110px !important; }
+      .cta-bar { padding-left: max(16px, calc((100vw - var(--sb-w) - 760px) / 2)); padding-right: max(16px, calc((100vw - var(--sb-w) - 760px) / 2)); }
+      .btn-cta { max-width: 760px; }
+    }
+
+    /* Sheets & dialogs (all popups) */
+    .modal-backdrop { z-index: 2500; background: rgba(17,24,39,.5); padding: 24px; align-items: center; justify-content: center; }
+    .modal-card { position: relative; max-width: 560px; border-radius: 18px; padding: 0; max-height: min(86vh, 820px); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,.3); }
+    .modal-hdr { display: flex; align-items: center; gap: 10px; margin: 0; padding: 16px 16px 12px 20px; border-bottom: 1px solid var(--border); flex: none; background: #fff; position: static !important; top: auto !important; }
+    .modal-hdr h3 { flex: 1; font-size: 17px; font-weight: 700; margin: 0; }
+    .modal-hdr .sub { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .modal-x { width: 40px; height: 40px; flex: none; border: 0; border-radius: 12px; background: var(--bg); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .modal-x:hover { background: #e5e7eb; }
+    .modal-x:focus-visible { outline: 3px solid #5eead4; outline-offset: 1px; }
+    .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; min-height: 0; }
+    .modal-foot { display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: #fff; flex: none; }
+    .modal-foot .btn { flex: 1; min-height: 48px; font-size: 15px; font-weight: 600; border-radius: 12px; }
+    .modal-card.dialog { max-width: 400px; }
+    .modal-card.dialog .modal-hdr { border-bottom: 0; padding: 20px 20px 4px; }
+    .modal-card.dialog .modal-body { padding: 4px 20px 16px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .modal-card.dialog .modal-foot { border-top: 0; padding-top: 4px; }
+    .modal-card.dialog input { margin-top: 10px; font-size: 17px; }
+    .btn-danger-solid { background: #b91c1c; color: #fff; border: 0; }
+    .btn-danger-solid:hover { background: #991b1b; }
+    .sheet-grab { display: none; }
+    @media (max-width: 720px) {
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal-card { max-width: none !important; width: 100%; height: auto !important; max-height: 92vh !important; border-radius: 20px 20px 0 0 !important; padding: 0 !important; }
+      .modal-card.dialog { margin: 0; }
+      .sheet-grab { display: block; width: 40px; height: 5px; border-radius: 3px; background: #d1d5db; margin: 8px auto 0; flex: none; }
+      .modal-hdr { padding-top: 10px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .modal-backdrop.open { animation: mbFade .16s ease-out; }
+      .modal-backdrop.open .modal-card { animation: mcUp .2s cubic-bezier(.2,.8,.2,1); }
+      @keyframes mbFade { from { opacity: 0; } }
+      @keyframes mcUp { from { transform: translateY(24px); opacity: .6; } }
+    }
+    body.modal-open { overflow: hidden; }
+
+    .fld { margin-bottom: 12px; }
+    .fld > label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .fld .hint { margin: 6px 0 0; }
+    .fld-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sheet-sec { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+    .sheet-sec:first-child { margin-top: 0; }
+    .tgl-list { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .tgl { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 52px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .tgl:last-child { border-bottom: 0; }
+    .tgl-txt { flex: 1; display: flex; flex-direction: column; }
+    .tgl-txt strong { font-size: 15px; font-weight: 600; }
+    .tgl-txt span { font-size: 12px; color: var(--muted); }
+    .tgl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .tgl .sw { width: 44px; height: 26px; flex: none; border-radius: 13px; background: #d1d5db; position: relative; transition: background .15s; }
+    .tgl .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+    .tgl input:checked + .sw { background: var(--primary); }
+    .tgl input:checked + .sw::after { transform: translateX(18px); }
+    .tgl input:focus-visible + .sw { outline: 3px solid #5eead4; outline-offset: 2px; }
+    .tgl.off { opacity: .55; cursor: default; }
+    .danger-zone { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .danger-zone .btn { min-height: 46px; border-radius: 12px; }
+    .btn-ghost-danger { background: #fff; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-ghost-danger:hover { background: #fef2f2; }
+
+    /* Users page */
+    .u-tools { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .u-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: #fff; border: 0; border-bottom: 1px solid var(--border); text-align: left; cursor: pointer; font: inherit; color: inherit; min-height: 64px; }
+    .u-row:last-child { border-bottom: 0; }
+    .u-row:hover { background: #f9fafb; }
+    .u-row:focus-visible { outline: 3px solid #5eead4; outline-offset: -3px; }
+    .u-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .u-name { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .u-sub { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .u-chev { color: #9ca3af; flex: none; }
+    .u-pend { display: flex; gap: 8px; flex: none; }
+    .u-pend .btn { min-height: 38px; padding: 0 14px; border-radius: 10px; }
+    .tag.muted { background: #f3f4f6; color: #6b7280; }
+    .tag.warnt { background: var(--warning-light); color: #92400e; }
+    .inv-link { display: flex; gap: 8px; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; word-break: break-all; }
+
+    /* Activity page */
+    .act-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .act-chips::-webkit-scrollbar { display: none; }
+    .act-chip { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font: inherit; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; }
+    .act-chip.on { background: var(--text); border-color: var(--text); color: #fff; }
+    .act-chip .n { margin-left: 4px; font-weight: 700; }
+    .act-day { font-size: 13px; font-weight: 700; color: var(--muted); margin: 16px 2px 8px; }
+    .act-list { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .act { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px; border-bottom: 1px solid var(--border); position: relative; }
+    .act:last-child { border-bottom: 0; }
+    .act.open { background: #fff8f8; }
+    .act.open::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--danger); }
+    .act-av { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; background: #f3f4f6; color: #374151; position: relative; }
+    .act-av i { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; font-style: normal; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #fff; background: #6b7280; }
+    .act-av i.ok { background: var(--success); } .act-av i.warn { background: #d97706; } .act-av i.crit { background: var(--danger); } .act-av i.info { background: var(--primary); }
+    .act-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .act-line { font-size: 15px; line-height: 1.35; }
+    .act-line b { font-weight: 700; }
+    .act-what { font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+    .act-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .act-baby { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 10px; border-radius: 999px; background: var(--primary-light); color: var(--primary-dark); font-weight: 600; font-size: 12px; border: 0; cursor: pointer; font-family: inherit; }
+    .act-ack { margin-left: auto; min-height: 32px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
+
   </style>
 </head>
 <body>
@@ -916,7 +1027,7 @@
     <button class="hdr-icon" id="hdrMenuBtn" type="button" onclick="toggleSidebar()" aria-label="Open menu" aria-controls="sidebar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="hdr-back" id="hdrBackBtn" type="button" onclick="switchTab('home')" style="display:none;">‹ Babies</button>
     <span class="hdr-title" id="hdrTitle">Babies</span>
-    <button class="hdr-icon" id="bellBtn" type="button" onclick="switchTab('alerts')" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="bell-count" id="alarmCountBadge" style="display:none;">0</span></button>
+    <button class="hdr-icon" id="bellBtn" type="button" onclick="switchTab('alerts')" aria-label="Activity"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="bell-count" id="alarmCountBadge" style="display:none;">0</span></button>
   </header>
 
   <!-- Open alarms: one red line under the header -->
@@ -952,15 +1063,18 @@
       <button class="dr-who" type="button" onclick="switchTab('account')" aria-label="Open account">
         <strong id="umName">—</strong>
         <span id="umRole"></span>
-        <span class="dr-sync" id="syncStatusBadge">Connecting…</span>
+        <span class="dr-tags"><span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></span>
       </button>
     </div>
+    <div class="sb-section">Ward</div>
     <button class="sb-item" type="button" id="nav-home" onclick="switchTab('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Babies</span><span class="sb-count" id="sbTodoCount"></span></button>
-    <button class="sb-item" type="button" id="nav-dashboard" onclick="switchTab('dashboard')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboard</span></button>
-    <button class="sb-item" type="button" id="nav-alerts" onclick="switchTab('alerts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span>Notifications</span><span class="sb-count" id="sbAlarmCount"></span></button>
-    <button class="sb-item" type="button" onclick="toggleSidebar(false);openModal('dailyFilesModal')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Daily files</span></button>
-    <button class="sb-item" type="button" id="nav-users" style="display:none;" onclick="switchTab('users')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 15c1.6.6 2.6 2.2 3 5"/></svg><span>Users</span><span class="sb-count" id="sbUsersCount"></span></button>
-    <button class="sb-item" type="button" id="nav-account" onclick="switchTab('account')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Account</span></button>
+    <button class="sb-item" type="button" id="nav-alerts" onclick="switchTab('alerts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span><span class="sb-count" id="sbAlarmCount"></span></button>
+    <button class="sb-item" type="button" id="nav-files" onclick="switchTab('files')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Daily files</span></button>
+    <div class="sb-section" id="sbAdminSec" hidden>Admin</div>
+    <button class="sb-item" type="button" id="nav-dashboard" hidden onclick="switchTab('dashboard')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboard</span></button>
+    <button class="sb-item" type="button" id="nav-users" hidden onclick="switchTab('users')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 15c1.6.6 2.6 2.2 3 5"/></svg><span>Users</span><span class="sb-count" id="sbUsersCount"></span></button>
+    <div class="sb-section">You</div>
+    <button class="sb-item" type="button" id="nav-account" onclick="switchTab('account')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></button>
     <span style="flex:1;"></span>
     <div class="dr-date"><span id="todayDateBadge">--</span> · <span id="currentUserBadge">—</span></div>
     <button class="sb-item danger" type="button" onclick="toggleSidebar(false);signOut()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><span>Sign out</span></button>
@@ -1028,6 +1142,17 @@
       <div id="usersContent"></div>
       <div id="staffList" hidden></div>
       <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="openInvitePanel()">+ Invite by link</button></div>
+    </div>
+
+    <!-- DAILY FILES -->
+    <div class="tab-pane" id="pane-files">
+      <div class="page-hdr"><h1>Daily files</h1><span class="sub">A saved copy of the unit for each day: babies, orders and alerts.</span></div>
+      <div class="metric-grid" id="dailyActiveCountsGrid" style="margin-bottom:14px;"></div>
+      <div class="card">
+        <div class="fld"><label for="dailyFileDate">Day</label><input type="date" id="dailyFileDate" onchange="renderDailyFiles()" /></div>
+        <div id="dailyFilesList"></div>
+      </div>
+      <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="saveDailyFile()">Save file for this day</button></div>
     </div>
 
     <!-- NOTIFICATIONS -->
@@ -1330,80 +1455,30 @@
     </div>
   </div>
 
-  <!-- MODAL: EDIT PATIENT -->
-  <div class="modal-backdrop" id="editPatientModal">
+  <!-- POPUP: EDIT BABY -->
+  <div class="modal-backdrop" id="editPatientModal" role="dialog" aria-modal="true" aria-labelledby="editPtTitle">
     <div class="modal-card">
-      <div class="modal-hdr">
-        <h3>✏️ Edit Patient Data</h3>
-        <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('editPatientModal')">✕</button>
+      <span class="sheet-grab"></span>
+      <div class="modal-hdr"><h3 id="editPtTitle">Edit baby details</h3><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('editPatientModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="editPtId" />
+        <div class="fld"><label for="editPtName">Baby name *</label><input type="text" id="editPtName" /></div>
+        <div class="fld-row">
+          <div class="fld"><label for="editPtFile">MRN *</label><input type="text" id="editPtFile" /></div>
+          <div class="fld"><label for="editPtWeight">Weight (kg) *</label><input type="number" step="0.001" inputmode="decimal" id="editPtWeight" /></div>
+        </div>
+        <div class="fld-row">
+          <div class="fld"><label for="editPtGa">Gestational age</label><input type="text" id="editPtGa" placeholder="e.g. 32+4" /></div>
+          <div class="fld"><label for="editPtDob">Date of birth</label><input type="date" id="editPtDob" /></div>
+        </div>
+        <div class="fld"><label for="editPtAdmDate">Admission date</label><input type="date" id="editPtAdmDate" /></div>
+        <div class="fld"><label for="editPtDiagnosis">Diagnosis</label><input type="text" id="editPtDiagnosis" /></div>
+        <div class="fld" style="margin-bottom:0;"><label for="editPtMaternal">Maternal data</label><input type="text" id="editPtMaternal" /></div>
       </div>
-      <input type="hidden" id="editPtId" />
-      <div class="grid-2">
-        <div>
-          <label>Baby name *</label>
-          <input type="text" id="editPtName" />
-        </div>
-        <div>
-          <label>File number (MRN) *</label>
-          <input type="text" id="editPtFile" />
-        </div>
-        <div>
-          <label>Weight (kg) *</label>
-          <input type="number" step="0.001" id="editPtWeight" />
-        </div>
-        <div>
-          <label>Gestational Age (weeks)</label>
-          <input type="text" id="editPtGa" />
-        </div>
-        <div>
-          <label>Date of Birth (DOB)</label>
-          <input type="date" id="editPtDob" />
-        </div>
-        <div>
-          <label>Admission Date</label>
-          <input type="date" id="editPtAdmDate" />
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:10px;">
-        <div>
-          <label>Diagnosis</label>
-          <input type="text" id="editPtDiagnosis" />
-        </div>
-        <div>
-          <label>Maternal Data</label>
-          <input type="text" id="editPtMaternal" />
-        </div>
-      </div>
-      <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
+      <div class="modal-foot">
         <button class="btn btn-secondary" type="button" onclick="closeModal('editPatientModal')">Cancel</button>
-        <button class="btn btn-primary" type="button" onclick="saveEditedPatient()">💾 Save Changes & Alert Mobiles</button>
+        <button class="btn btn-primary" type="button" onclick="saveEditedPatient()">Save changes</button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: DAILY FILES -->
-  <div class="modal-backdrop" id="dailyFilesModal">
-    <div class="modal-card">
-      <div class="modal-hdr">
-        <h3>📁 Daily Clinical Files</h3>
-        <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('dailyFilesModal')">✕</button>
-      </div>
-      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:10px;">
-        Calculates the number of active files every day and saves daily snapshots of patients, medications, feeding, TPN, and alarms.
-      </p>
-      <div class="calc-box" style="margin-top:0;margin-bottom:12px;">
-        <div class="metric-grid" id="dailyActiveCountsGrid"></div>
-      </div>
-      <div class="grid-2" style="align-items:end;margin-bottom:12px;">
-        <div>
-          <label>Select Date</label>
-          <input type="date" id="dailyFileDate" onchange="renderDailyFiles()" />
-        </div>
-        <div>
-          <button class="btn btn-primary" type="button" style="width:100%;" onclick="saveDailyFile()">💾 Save File for Selected Date</button>
-        </div>
-      </div>
-      <div id="dailyFilesList"></div>
     </div>
   </div>
 
@@ -1421,28 +1496,45 @@
     </div>
   </div>
 
-  <!-- MODAL: PRINT MEDICATION LABEL -->
-  <div class="modal-backdrop" id="medLabelModal">
+  <!-- POPUP: MEDICATION LABEL -->
+  <div class="modal-backdrop" id="medLabelModal" role="dialog" aria-modal="true" aria-labelledby="medLabelTitle">
     <div class="modal-card">
-      <div class="modal-hdr">
-        <h3>🏷️ Medication Label Preview</h3>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm btn-primary" type="button" onclick="window.print()">🖨️ Print Label</button>
-          <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('medLabelModal')">✕</button>
+      <span class="sheet-grab"></span>
+      <div class="modal-hdr"><h3 id="medLabelTitle">Medication label</h3><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('medLabelModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="modal-body">
+        <div class="fld-row">
+          <div class="fld"><label for="labelDateInput">Label date</label><input type="date" id="labelDateInput" onchange="refreshMedLabelPreview()" /></div>
+          <div class="fld"><label for="labelTimeInput">First dose time</label><input type="text" id="labelTimeInput" value="11:00 AM" oninput="refreshMedLabelPreview()" /></div>
         </div>
+        <div id="labelScheduleSummary" class="hint" style="margin:0 0 10px;font-weight:600;color:var(--primary-dark);"></div>
+        <div id="printLabelArea"></div>
       </div>
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div>
-          <label>Label Date</label>
-          <input type="date" id="labelDateInput" onchange="refreshMedLabelPreview()" />
-        </div>
-        <div>
-          <label>First Dose / Administration Time</label>
-          <input type="text" id="labelTimeInput" value="11:00 AM" oninput="refreshMedLabelPreview()" />
-        </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" onclick="closeModal('medLabelModal')">Close</button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">Print label</button>
       </div>
-      <div id="labelScheduleSummary" style="font-size:0.82rem;color:var(--primary-dark);font-weight:700;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:8px 11px;margin-bottom:10px;"></div>
-      <div id="printLabelArea"></div>
+    </div>
+  </div>
+
+  <!-- POPUP: generic sheet (users, invites) -->
+  <div class="modal-backdrop" id="sheetModal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="modal-card">
+      <span class="sheet-grab"></span>
+      <div class="modal-hdr"><h3 id="sheetTitle"></h3><button class="modal-x" type="button" aria-label="Close" onclick="closeModal('sheetModal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="modal-body" id="sheetBody"></div>
+      <div class="modal-foot" id="sheetFoot"></div>
+    </div>
+  </div>
+
+  <!-- POPUP: confirm / ask -->
+  <div class="modal-backdrop" id="dialogModal" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgBody">
+    <div class="modal-card dialog">
+      <div class="modal-hdr"><h3 id="dlgTitle"></h3></div>
+      <div class="modal-body"><div id="dlgBody"></div><input type="text" id="dlgInput" hidden /></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" id="dlgCancel">Cancel</button>
+        <button class="btn btn-primary" type="button" id="dlgOk">OK</button>
+      </div>
     </div>
   </div>
 
@@ -1544,6 +1636,36 @@
     function isDoctor() {
       return currentProfile && currentProfile.role === 'doctor';
     }
+    // Admin (access) is separate from the title (doctor / clinical pharmacist)
+    function isAdminP(p) { return !!p && (p.is_admin === true || p.role === 'admin'); }
+    function isAdmin() { return isAdminP(currentProfile); }
+    const PAGE_DEFS = [
+      { k: 'alerts', t: 'Activity', d: 'Everything the team did, and alerts to acknowledge' },
+      { k: 'meds', t: 'Medications', d: 'Write and change medication orders' },
+      { k: 'feeding', t: 'Feeding', d: 'Write feeding orders' },
+      { k: 'tpn', t: 'TPN', d: 'Write TPN orders' },
+      { k: 'files', t: 'Daily files', d: 'Daily copies of the unit' },
+      { k: 'dashboard', t: 'Dashboard', d: 'Unit numbers and charts' }
+    ];
+    function pagesOf(p) {
+      if (isAdminP(p)) return PAGE_DEFS.map(x => x.k);
+      if (p && Array.isArray(p.pages)) return p.pages;
+      return PAGE_DEFS.map(x => x.k).filter(k => k !== 'dashboard');
+    }
+    function canSee(page) {
+      if (!currentProfile) return false;
+      if (page === 'users') return isAdmin();
+      if (!PAGE_DEFS.some(x => x.k === page)) return true;
+      return pagesOf(currentProfile).includes(page);
+    }
+    function applyAccess() {
+      const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
+      ['alerts', 'files', 'dashboard', 'users'].forEach(k => show('nav-' + k, canSee(k)));
+      show('sbAdminSec', canSee('dashboard') || canSee('users'));
+      show('umAdmin', isAdmin());
+      ['meds', 'feeding', 'tpn'].forEach(k => show('bt-' + k, canSee(k)));
+      show('bellBtn', canSee('alerts'));
+    }
 
     function calcDolLabel(dobStr) {
       if (!dobStr) return '';
@@ -1590,7 +1712,7 @@
     async function importOldLocalData() {
       const old = oldLocalData();
       if (!old) return;
-      if (!confirm(`Upload ${old.patients.length} patient file(s) saved on this phone to the server? Files whose MRN already exists on the server are skipped.`)) return;
+      if (!(await uiConfirm('Upload old files?', `Upload ${old.patients.length} patient file(s) saved on this phone to the server? Files whose MRN already exists on the server are skipped.`, 'Upload'))) return;
       let added = 0, skipped = 0, failed = 0;
       const toNum = v => (isFinite(parseFloat(v)) ? parseFloat(v) : null);
       for (const op of old.patients) {
@@ -1803,8 +1925,10 @@
         const row = payload.new || {};
         if (currentProfile && row.id === currentProfile.id) {
           currentProfile = Object.assign({}, currentProfile, row);
-          if (!currentProfile.approved) return signOut();
+          if (!currentProfile.approved || currentProfile.removed_at) return signOut();
           fillUserMenu();
+          applyAccess();
+          if (!canSee(state.tab)) switchTab(state.tab);
           if (state.tab === 'account') renderAccount();
         }
         if (state.tab === 'users') renderUsers();
@@ -1924,16 +2048,16 @@
       currentProfile = prof;
       if (!prof.approved) return showAuthScreen(true);
 
-      state.role = prof.role === 'doctor' ? 'Doctor' : (prof.role === 'admin' ? 'Admin' : 'Clinical Pharmacist');
+      state.role = prof.role === 'doctor' ? 'Doctor' : 'Clinical Pharmacist';
       state.doctorName = prof.role === 'doctor' ? prof.full_name : '';
       document.getElementById('authScreen').style.display = 'none';
-      const roleIcon = prof.role === 'doctor' ? '🩺' : (prof.role === 'admin' ? '🛡️' : '💊');
+      const roleIcon = prof.role === 'doctor' ? '🩺' : '💊';
       document.getElementById('currentUserBadge').textContent = `${roleIcon} ${myDisplayName()}`;
       document.getElementById('acctInfo').textContent = `${myDisplayName()} (${state.role}) • ${currentUser.email}`;
-      document.getElementById('adminPanel').style.display = prof.role === 'admin' ? 'block' : 'none';
+      document.getElementById('adminPanel').style.display = 'none';
       fillUserMenu(roleIcon);
-      document.getElementById('nav-users').style.display = prof.role === 'admin' ? '' : 'none';
-      if (prof.role === 'admin') refreshPendingCount();
+      applyAccess();
+      if (isAdmin()) refreshPendingCount();
       if (!appBooted) {
         appBooted = true;
         connectRealtime();
@@ -1947,7 +2071,7 @@
     async function renderStaffList() { return renderUsers(); }
     async function renderStaffListOld() {
       const box = document.getElementById('staffList');
-      if (!box || !currentProfile || currentProfile.role !== 'admin') return;
+      if (!box || !isAdmin()) return;
       const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
       if (error) { box.textContent = error.message; return; }
       box.innerHTML = data.map(p => `
@@ -2433,7 +2557,7 @@
     }
 
     // --- NAMES & MENU HEAD ---
-    const ROLE_LABEL = { doctor: 'Doctor', pharmacist: 'Clinical pharmacist', admin: 'Admin' };
+    const ROLE_LABEL = { doctor: 'Doctor', pharmacist: 'Clinical pharmacist', admin: 'Clinical pharmacist' };
     function fillUserMenu() {
       if (!currentProfile) return;
       document.getElementById('avatarInitials').textContent = initialsOf(personName(currentProfile));
@@ -2445,6 +2569,7 @@
       const r = ROLE_LABEL[p.role] || '';
       return p.position && p.position.toLowerCase() !== r.toLowerCase() ? `${p.position} · ${r}` : r;
     }
+    function titleLabel(p) { return ROLE_LABEL[p && p.role] || 'Clinical pharmacist'; }
     function loginName(p) {
       if (!p) return '';
       if (p.username) return '@' + p.username;
@@ -2479,7 +2604,7 @@
       if (error || !row) { intro.innerHTML = '<span style="color:var(--danger);font-weight:600;">This invite link is not valid.</span> Ask an admin for a new link.'; btn.disabled = true; return; }
       if (!row.valid) { intro.innerHTML = '<span style="color:var(--danger);font-weight:600;">This invite link was already used or has expired.</span> Ask an admin for a new link.'; btn.disabled = true; return; }
       btn.disabled = false;
-      intro.innerHTML = `You're invited to join the NICU team as <strong>${esc(ROLE_LABEL[row.role] || row.role)}</strong>. Fill in your details. The link works once.`;
+      intro.innerHTML = `You're invited to join the NICU team as <strong>${esc(ROLE_LABEL[row.role] || row.role)}${row.is_admin ? ' (admin)' : ''}</strong>. Fill in your details. The link works once.`;
     }
     async function submitInvite() {
       const msg = document.getElementById('authMsg');
@@ -2575,124 +2700,255 @@
     }
 
     // --- USERS PAGE (admin) ---
-    let usersCache = [], invitesCache = [], invitePanel = false, lastInviteUrl = '';
+    let usersCache = [], invitesCache = [], usersFilter = 'all', usersQuery = '', lastInviteUrl = '';
+    const CHEV = '<svg class="u-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    const POSITIONS = ['Consultant', 'Lecturer / Specialist', 'Assistant lecturer', 'Resident', 'Intern', 'Clinical pharmacist', 'Nurse', 'Other'];
+    const liveUsers = () => usersCache.filter(u => !u.removed_at);
     async function refreshPendingCount() {
-      if (!sb || !currentProfile || currentProfile.role !== 'admin') return;
+      if (!sb || !isAdmin()) return;
       const { data } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
       usersCache = data || [];
-      const n = usersCache.filter(u => !u.approved && !u.blocked_at).length;
+      const n = liveUsers().filter(u => !u.approved).length;
       document.getElementById('sbUsersCount').textContent = n || '';
     }
-    function userRow(u, pending) {
-      const me = currentProfile && u.id === currentProfile.id;
-      const sub = [u.position, loginName(u)].filter(Boolean).join(' · ');
-      const roleSel = `<select class="mini-select" aria-label="Role of ${esc(personName(u))}" onchange="updateStaff('${esc(u.id)}', { role: this.value })" ${me ? 'disabled' : ''}>
-          <option value="doctor" ${u.role === 'doctor' ? 'selected' : ''}>Doctor</option>
-          <option value="pharmacist" ${u.role === 'pharmacist' ? 'selected' : ''}>Pharmacist</option>
-          <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
-        </select>`;
-      return `<div class="row static user-row">
-          <span class="av">${esc(initialsOf(personName(u)))}</span>
-          <span class="row-txt"><span class="row-main">${esc(personName(u))}${me ? ' <span class="tag">You</span>' : ''}</span><span class="row-sub">${esc(sub)}</span></span>
-          <span class="user-ctl">${roleSel}
-            ${me ? '' : (pending
-              ? `<button class="btn btn-primary" type="button" onclick="updateStaff('${esc(u.id)}', { approved: true })">Approve</button>`
-              : `<button class="link-btn danger" type="button" onclick="if(confirm('Block ${esc(personName(u)).replace(/'/g, '')}? They will not be able to open the app.')) updateStaff('${esc(u.id)}', { approved: false })">Block</button>`)}
-          </span>
-        </div>`;
+    function userSub(u) {
+      const t = titleLabel(u);
+      const pos = u.position && u.position.toLowerCase() !== t.toLowerCase() ? u.position : '';
+      return [t, pos, loginName(u)].filter(Boolean).join(' · ');
     }
+    function userRow(u) {
+      const me = currentProfile && u.id === currentProfile.id;
+      const tags = `${isAdminP(u) ? '<span class="tag adm">Admin</span>' : ''}${me ? '<span class="tag muted">You</span>' : ''}${Array.isArray(u.pages) && !isAdminP(u) ? '<span class="tag muted">Custom pages</span>' : ''}`;
+      if (!u.approved) {
+        return `<div class="u-row" style="cursor:default;">
+          <span class="av">${esc(initialsOf(personName(u)))}</span>
+          <span class="u-main"><span class="u-name">${esc(personName(u))}</span><span class="u-sub">${esc(userSub(u))}</span></span>
+          <span class="u-pend">
+            <button class="btn btn-secondary" type="button" onclick="openUserSheet('${esc(u.id)}')">Edit</button>
+            <button class="btn btn-primary" type="button" onclick="updateStaff('${esc(u.id)}', { approved: true })">Approve</button>
+          </span></div>`;
+      }
+      return `<button class="u-row" type="button" onclick="openUserSheet('${esc(u.id)}')">
+          <span class="av">${esc(initialsOf(personName(u)))}</span>
+          <span class="u-main"><span class="u-name">${esc(personName(u))} ${tags}</span><span class="u-sub">${esc(userSub(u))}</span></span>
+          ${CHEV}</button>`;
+    }
+    function filteredUsers() {
+      const q = usersQuery.trim().toLowerCase();
+      return liveUsers().filter(u => u.approved)
+        .filter(u => usersFilter === 'all' || (usersFilter === 'admin' ? isAdminP(u) : u.role === usersFilter))
+        .filter(u => !q || [personName(u), u.username, u.email, u.position].some(x => String(x || '').toLowerCase().includes(q)))
+        .sort((a, b) => personName(a).localeCompare(personName(b)));
+    }
+    function drawUserList() {
+      const box = document.getElementById('uList');
+      if (!box) return;
+      const list = filteredUsers();
+      box.innerHTML = list.length ? `<div class="group">${list.map(userRow).join('')}</div>`
+        : `<p class="empty-note">${usersQuery ? 'No one matches this search.' : 'No one here yet.'}</p>`;
+    }
+    function setUsersFilter(f) { usersFilter = f; drawUsers(); }
     async function renderUsers() {
       const box = document.getElementById('usersContent');
-      if (!box || !sb || !currentProfile || currentProfile.role !== 'admin') return;
+      if (!box || !sb || !isAdmin()) return;
       const [{ data: users, error }, { data: invites }] = await Promise.all([
         sb.from('profiles').select('*').order('created_at', { ascending: false }),
         sb.from('invites').select('*').order('created_at', { ascending: false }).limit(30)
       ]);
       if (error) { box.innerHTML = `<p class="empty-note">${esc(error.message)}</p>`; return; }
       usersCache = users || []; invitesCache = invites || [];
-      const pending = usersCache.filter(u => !u.approved);
-      const active = usersCache.filter(u => u.approved);
+      drawUsers();
+    }
+    function drawUsers() {
+      const box = document.getElementById('usersContent');
+      if (!box) return;
+      const live = liveUsers();
+      const pending = live.filter(u => !u.approved);
+      const active = live.filter(u => u.approved);
       document.getElementById('sbUsersCount').textContent = pending.length || '';
-      const byRole = r => active.filter(u => u.role === r);
+      const n = f => active.filter(u => f === 'all' || (f === 'admin' ? isAdminP(u) : u.role === f)).length;
       const openInv = invitesCache.filter(i => !i.used_at && !i.revoked_at && new Date(i.expires_at) > new Date());
-      const group = (title, list) => list.length ? `<h2 class="sec">${title} · ${list.length}</h2><div class="group">${list.map(u => userRow(u, false)).join('')}</div>` : '';
+      const chip = (k, t) => `<button type="button" class="act-chip ${usersFilter === k ? 'on' : ''}" aria-pressed="${usersFilter === k}" onclick="setUsersFilter('${k}')">${t}<span class="n">${n(k)}</span></button>`;
+      const hadFocus = document.activeElement && document.activeElement.id === 'uSearch';
       box.innerHTML = `
-        <div class="page-hdr"><h1>Users</h1><span class="sub">${active.length} active${pending.length ? ` · ${pending.length} waiting for approval` : ''}</span></div>
-        ${invitePanel ? `
-          <div class="card invite-card">
-            <div class="card-title"><span>Invite by link</span><button class="link-btn" type="button" onclick="invitePanel=false;lastInviteUrl='';renderUsers()">Close</button></div>
-            ${lastInviteUrl ? `
-              <p class="hint" style="margin:0 0 8px;">Send this link to one person. It works once and expires in 7 days.</p>
-              <input type="text" id="inviteUrl" readonly value="${esc(lastInviteUrl)}" onclick="this.select()">
-              <div class="two-btn" style="margin-top:10px;">
-                <button class="btn btn-secondary btn-lg" type="button" onclick="copyInvite()">Copy link</button>
-                ${navigator.share ? '<button class="btn btn-primary btn-lg" type="button" onclick="shareInvite()">Share…</button>' : ''}
-              </div>
-              <button class="link-btn" type="button" style="margin-top:6px;" onclick="lastInviteUrl='';renderUsers()">Make another link</button>`
-            : `
-              <label>The new person joins as</label>
-              <div class="seg seg-3" id="invRole" role="radiogroup">
-                <button type="button" role="radio" data-v="doctor" aria-checked="false" onclick="pickGender(this)">Doctor</button>
-                <button type="button" role="radio" data-v="pharmacist" class="on" aria-checked="true" onclick="pickGender(this)">Pharmacist</button>
-                <button type="button" role="radio" data-v="admin" aria-checked="false" onclick="pickGender(this)">Admin</button>
-              </div>
-              <p class="hint">They fill in their first and last name, position, gender, username and password. No approval needed.</p>
-              <button class="btn btn-primary btn-cta" type="button" style="width:100%;margin-top:10px;" onclick="createInvite()">Create link</button>`}
-          </div>` : ''}
-        ${pending.length ? `<h2 class="sec">Waiting for approval · ${pending.length}</h2><div class="group">${pending.map(u => userRow(u, true)).join('')}</div>` : ''}
-        ${group('Doctors', byRole('doctor'))}
-        ${group('Pharmacists', byRole('pharmacist'))}
-        ${group('Admins', byRole('admin'))}
-        ${openInv.length ? `<h2 class="sec">Open invite links · ${openInv.length}</h2><div class="group">${openInv.map(i => `
-          <div class="row static"><span class="row-txt"><span class="row-main">${esc(ROLE_LABEL[i.role] || i.role)}</span><span class="row-sub">Made ${esc(new Date(i.created_at).toLocaleDateString())} · expires ${esc(new Date(i.expires_at).toLocaleDateString())}</span></span>
+        <div class="page-hdr"><h1>Users</h1><span class="sub">${active.length} active${pending.length ? ` · ${pending.length} need approval` : ''}</span></div>
+        ${pending.length ? `<h2 class="sec">Need approval · ${pending.length}</h2><div class="group">${pending.map(userRow).join('')}</div>` : ''}
+        <div class="u-tools">
+          <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="uSearch" placeholder="Search name or username" aria-label="Search users" value="${esc(usersQuery)}" oninput="usersQuery=this.value;drawUserList()"></div>
+          <div class="act-chips" role="group" aria-label="Filter users">${chip('all', 'All')}${chip('admin', 'Admins')}${chip('doctor', 'Doctors')}${chip('pharmacist', 'Pharmacists')}</div>
+        </div>
+        <div id="uList"></div>
+        ${openInv.length ? `<h2 class="sec">Invite links not used yet · ${openInv.length}</h2><div class="group">${openInv.map(i => `
+          <div class="row static"><span class="row-txt"><span class="row-main">${esc(ROLE_LABEL[i.role] || i.role)}${i.is_admin ? ' · Admin' : ''}</span><span class="row-sub">Expires ${esc(new Date(i.expires_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))}</span></span>
             <button class="link-btn" type="button" onclick="copyInvite('${esc(i.token)}')">Copy</button>
             <button class="link-btn danger" type="button" onclick="revokeInvite('${esc(i.id)}')">Cancel</button></div>`).join('')}</div>` : ''}`;
+      drawUserList();
+      if (hadFocus) { const f = document.getElementById('uSearch'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
     }
-    function openInvitePanel() {
-      invitePanel = true; lastInviteUrl = '';
-      renderUsers();
-      try { window.scrollTo(0, 0); } catch (e) {}
+    async function updateStaff(id, patch) {
+      const { error } = await sb.from('profiles').update(patch).eq('id', id);
+      if (error) { showToastMessage('Could not update: ' + error.message); return false; }
+      await renderUsers();
+      return true;
+    }
+    function segHtml(id, items, value, disabled) {
+      return `<div class="seg" id="${id}" role="radiogroup">${items.map(([v, t]) =>
+        `<button type="button" role="radio" data-v="${v}" class="${v === value ? 'on' : ''}" aria-checked="${v === value}" ${disabled ? 'disabled' : ''} onclick="pickGender(this);syncPageToggles()">${t}</button>`).join('')}</div>`;
+    }
+    function pageToggles(u) {
+      const on = pagesOf(u);
+      return `<div class="tgl-list" id="usPages">${PAGE_DEFS.map(x => `
+        <label class="tgl"><span class="tgl-txt"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span></span>
+          <input type="checkbox" data-k="${x.k}" ${on.includes(x.k) ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label>`).join('')}</div>
+        <p class="hint" id="usPagesHint"></p>`;
+    }
+    function syncPageToggles() {
+      const box = document.getElementById('usPages');
+      if (!box) return;
+      const admin = pickedGender('usAccess') === 'admin';
+      box.querySelectorAll('input').forEach(c => {
+        if (admin) { c.dataset.was = c.dataset.was ?? (c.checked ? '1' : '0'); c.checked = true; }
+        else if (c.dataset.was !== undefined) { c.checked = c.dataset.was === '1'; delete c.dataset.was; }
+        c.disabled = admin;
+        c.closest('.tgl').classList.toggle('off', admin);
+      });
+      document.getElementById('usPagesHint').textContent = admin ? 'Admins see every page, plus Users.' : 'Babies and Account are always on. Pages that are off are hidden from the menu.';
+    }
+    function openUserSheet(id) {
+      const u = usersCache.find(x => x.id === id);
+      if (!u) return;
+      const me = u.id === currentProfile.id;
+      const nm = personName(u).split(/\s+/);
+      const fFirst = u.first_name || nm[0] || '', fLast = u.last_name || (u.first_name ? '' : nm.slice(1).join(' '));
+      const body = `
+        <div class="profile-card" style="margin-bottom:16px;"><span class="av av-solid av-lg">${esc(initialsOf(personName(u)))}</span>
+          <div class="row-txt"><span class="pc-name">${esc(personName(u))}</span><span class="row-sub">${esc(loginName(u) || '')}</span>
+          <span class="row-sub">${u.approved ? 'Active' : 'Not approved'}</span></div></div>
+        <div class="sheet-sec">Details</div>
+        <div class="fld-row">
+          <div class="fld"><label for="usFirst">First name</label><input id="usFirst" type="text" value="${esc(fFirst)}"></div>
+          <div class="fld"><label for="usLast">Last name</label><input id="usLast" type="text" value="${esc(fLast)}"></div>
+        </div>
+        <div class="fld"><label for="usPos">Position</label><select id="usPos"><option value="">Choose…</option>${POSITIONS.map(x => `<option ${u.position === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+        <div class="fld"><label>Gender</label>${segHtml('usGender', [['female', 'Female'], ['male', 'Male']], u.gender)}</div>
+        <div class="sheet-sec">Title</div>
+        ${segHtml('usTitle', [['doctor', 'Doctor'], ['pharmacist', 'Clinical pharmacist']], u.role === 'doctor' ? 'doctor' : 'pharmacist')}
+        <p class="hint">Only a doctor can accept medication orders.</p>
+        <div class="sheet-sec">Access</div>
+        ${segHtml('usAccess', [['user', 'User'], ['admin', 'Admin']], isAdminP(u) ? 'admin' : 'user', me)}
+        ${me ? '<p class="hint">You can’t remove your own admin access.</p>' : ''}
+        <div class="sheet-sec">Pages this person sees</div>
+        ${pageToggles(u)}
+        ${me ? '' : `<div class="danger-zone">
+          ${u.approved
+            ? `<button class="btn btn-ghost-danger" type="button" onclick="blockUser('${esc(u.id)}')">Block (can’t sign in)</button>`
+            : `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal');updateStaff('${esc(u.id)}', { approved: true })">Approve</button>`}
+          <button class="btn btn-ghost-danger" type="button" onclick="removeUser('${esc(u.id)}')">Remove user</button>
+        </div>`}`;
+      openSheet('Edit user', body, `
+        <button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
+        <button class="btn btn-primary" type="button" onclick="saveUser('${esc(u.id)}')">Save</button>`);
+      syncPageToggles();
+    }
+    async function saveUser(id) {
+      const u = usersCache.find(x => x.id === id);
+      const v = k => document.getElementById(k).value.trim();
+      const first = v('usFirst'), last = v('usLast');
+      if (!first) return showToastMessage('Enter the first name.');
+      const admin = pickedGender('usAccess') === 'admin';
+      const checked = [...document.querySelectorAll('#usPages input')].filter(c => c.checked).map(c => c.dataset.k);
+      const def = pagesOf({}).slice().sort().join();
+      const patch = {
+        first_name: first, last_name: last || null, full_name: `${first} ${last}`.trim(),
+        position: v('usPos') || null, gender: pickedGender('usGender') || null,
+        role: pickedGender('usTitle') || 'pharmacist', is_admin: admin,
+        pages: admin || checked.slice().sort().join() === def ? null : checked
+      };
+      if (u && u.id === currentProfile.id) delete patch.is_admin;
+      if (await updateStaff(id, patch)) {
+        closeModal('sheetModal');
+        showToastMessage('Saved.');
+        if (id === currentProfile.id) { Object.assign(currentProfile, patch); fillUserMenu(); applyAccess(); }
+      }
+    }
+    async function blockUser(id) {
+      const u = usersCache.find(x => x.id === id);
+      if (!(await uiConfirm(`Block ${personName(u)}?`, 'They can’t open the app until you approve them again. Their orders stay.', 'Block', true))) return;
+      if (await updateStaff(id, { approved: false })) closeModal('sheetModal');
+    }
+    async function removeUser(id) {
+      const u = usersCache.find(x => x.id === id);
+      if (!(await uiConfirm(`Remove ${personName(u)}?`, 'They lose access and leave the users list. Orders and history they made stay with their name.', 'Remove user', true))) return;
+      if (await updateStaff(id, { removed_at: new Date().toISOString(), approved: false })) { closeModal('sheetModal'); showToastMessage('User removed.'); }
+    }
+
+    // Invite by link (sheet)
+    function openInvitePanel() { lastInviteUrl = ''; drawInviteSheet(); }
+    function drawInviteSheet() {
+      if (lastInviteUrl) {
+        openSheet('Invite link ready', `
+          <p class="hint" style="margin:0 0 10px;">Send this link to one person. It works once and expires in 7 days.</p>
+          <div class="inv-link"><span id="inviteUrlTxt" style="flex:1;">${esc(lastInviteUrl)}</span></div>
+          <input type="text" id="inviteUrl" value="${esc(lastInviteUrl)}" hidden readonly>`,
+          `<button class="btn btn-secondary" type="button" onclick="copyInvite()">Copy link</button>
+           ${navigator.share ? '<button class="btn btn-primary" type="button" onclick="shareInvite()">Share…</button>' : '<button class="btn btn-primary" type="button" onclick="closeModal(\'sheetModal\')">Done</button>'}`);
+        return;
+      }
+      openSheet('Invite by link', `
+        <div class="sheet-sec">Title</div>
+        ${segHtml('invRole', [['doctor', 'Doctor'], ['pharmacist', 'Clinical pharmacist']], 'pharmacist')}
+        <div class="sheet-sec">Access</div>
+        ${segHtml('invAccess', [['user', 'User'], ['admin', 'Admin']], 'user')}
+        <p class="hint" style="margin-top:14px;">They fill in their first and last name, position, gender, username and password. No approval needed.</p>`,
+        `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
+         <button class="btn btn-primary" type="button" onclick="createInvite()">Create link</button>`);
     }
     function inviteUrlFor(token) { return `${location.origin}${location.pathname}?invite=${token}`; }
     async function createInvite() {
       const role = pickedGender('invRole') || 'pharmacist';
       const token = crypto.randomUUID();
-      const { error } = await sb.from('invites').insert({ token, role });
+      const row = { token, role };
+      if (pickedGender('invAccess') === 'admin') row.is_admin = true;
+      const { error } = await sb.from('invites').insert(row);
       if (error) return showToastMessage('Could not make the link: ' + error.message);
       lastInviteUrl = inviteUrlFor(token);
+      drawInviteSheet();
       renderUsers();
     }
     async function copyInvite(token) {
       const url = token ? inviteUrlFor(token) : lastInviteUrl;
       try { await navigator.clipboard.writeText(url); showToastMessage('Link copied.'); }
-      catch (e) { const f = document.getElementById('inviteUrl'); if (f) { f.select(); } showToastMessage('Select the link and copy it.'); }
+      catch (e) { showToastMessage('Select the link and copy it.'); }
     }
     async function shareInvite() {
       try { await navigator.share({ title: 'NICU Smouha', text: 'Create your account for the NICU app:', url: lastInviteUrl }); } catch (e) {}
     }
     async function revokeInvite(id) {
-      if (!confirm('Cancel this invite link? Nobody will be able to use it.')) return;
+      if (!(await uiConfirm('Cancel this invite link?', 'Nobody will be able to use it.', 'Cancel link', true))) return;
       const { error } = await sb.from('invites').update({ revoked_at: new Date().toISOString() }).eq('id', id);
       if (error) showToastMessage('Could not cancel: ' + error.message);
       renderUsers();
     }
 
-    // --- NOTIFICATIONS ---
+    // --- ACTIVITY (recent activity + alerts) ---
     let alertsFilter = 'all';
     function alertKind(msg) {
       const m = String(msg || '').toLowerCase();
-      if (m.includes(' accepted ')) return { t: 'Order accepted', c: 'ok', i: '✓' };
-      if (m.includes(' edited ')) return { t: 'Order changed', c: 'warn', i: '✎' };
-      if (m.includes(' stopped ')) return { t: 'Order stopped', c: 'mute', i: '■' };
-      if (m.includes(' added ')) return { t: 'New medication order', c: 'crit', i: '+' };
-      if (m.includes('feeding')) return { t: 'Feeding changed', c: 'info', i: 'F' };
-      if (m.includes('tpn')) return { t: 'TPN saved', c: 'info', i: 'T' };
-      if (m.includes('weight')) return { t: 'Weight updated', c: 'warn', i: 'kg' };
-      if (m.includes(' admitted ')) return { t: 'New baby admitted', c: 'info', i: '+' };
-      if (m.includes('archive')) return { t: 'Moved to archive', c: 'mute', i: '↓' };
-      if (m.includes('restored')) return { t: 'Back in the unit', c: 'info', i: '↑' };
-      if (m.includes('test alert')) return { t: 'Test alert', c: 'mute', i: '!' };
-      return { t: 'Update', c: 'mute', i: '•' };
+      if (m.includes(' accepted ')) return { t: 'accepted an order', c: 'ok', i: '✓', g: 'meds' };
+      if (m.includes(' unaccepted ')) return { t: 'unaccepted an order', c: 'warn', i: '!', g: 'meds' };
+      if (m.includes(' edited ')) return { t: 'changed an order', c: 'warn', i: '✎', g: 'meds' };
+      if (m.includes(' stopped ')) return { t: 'stopped an order', c: 'mute', i: '■', g: 'meds' };
+      if (m.includes(' added ')) return { t: 'wrote a new order', c: 'crit', i: '+', g: 'meds' };
+      if (m.includes('feeding')) return { t: 'changed feeding', c: 'info', i: 'F', g: 'feeding' };
+      if (m.includes('tpn')) return { t: 'saved TPN', c: 'info', i: 'T', g: 'tpn' };
+      if (m.includes('weight')) return { t: 'updated weight', c: 'warn', i: 'kg', g: 'babies' };
+      if (m.includes(' admitted ')) return { t: 'admitted a baby', c: 'info', i: '+', g: 'babies' };
+      if (m.includes('archive')) return { t: 'moved a baby to archive', c: 'mute', i: '↓', g: 'babies' };
+      if (m.includes('restored')) return { t: 'returned a baby to the unit', c: 'info', i: '↑', g: 'babies' };
+      if (m.includes('patient data')) return { t: 'edited baby details', c: 'info', i: '✎', g: 'babies' };
+      if (m.includes('test alert')) return { t: 'sent a test alert', c: 'mute', i: '!', g: 'other' };
+      return { t: 'made a change', c: 'mute', i: '•', g: 'other' };
     }
     function dayLabel(iso) {
       const t = todayISO();
@@ -2701,47 +2957,51 @@
       return new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' });
     }
     function setAlertsFilter(f) { alertsFilter = f; renderAlerts(); }
+    function actDetail(a) {
+      let m = String(a.message || '').trim();
+      const by = String(a.by || '').trim();
+      if (by && m.startsWith(by)) m = m.slice(by.length).trim();
+      m = m.replace(/\s+by\s+(Dr\.\s+)?[^—]+?(?=( — |$))/, '').trim();
+      return m.charAt(0).toUpperCase() + m.slice(1);
+    }
     function renderAlerts() {
       const box = document.getElementById('alertsContent');
       if (!box) return;
       const open = openAlarms();
       const openIds = new Set(open.map(a => a.id));
-      const list = alertsFilter === 'open' ? open : state.alarms.slice(0, 100);
+      const all = state.alarms.slice(0, 150);
+      const cnt = f => f === 'all' ? all.length : f === 'open' ? open.length : all.filter(a => alertKind(a.message).g === f).length;
+      const list = alertsFilter === 'open' ? open : alertsFilter === 'all' ? all : all.filter(a => alertKind(a.message).g === alertsFilter);
       const ptOf = id => state.patients.find(x => x.id === id);
       const item = a => {
         const k = alertKind(a.message), p = ptOf(a.patientId), isOpen = openIds.has(a.id);
-        return `<div class="ntf ${isOpen ? 'open' : ''}">
-          <span class="ntf-ico ${k.c}" aria-hidden="true">${k.i}</span>
-          <div class="ntf-body">
-            <div class="ntf-top"><span class="ntf-title">${esc(k.t)}</span><span class="ntf-time">${esc(timeOf(a.createdAt))}</span></div>
-            ${p ? `<span class="ntf-baby">${esc(p.name)} · #${esc(p.fileNumber)}</span>` : ''}
-            <span class="ntf-msg">${esc(a.message)}</span>
-            <div class="ntf-foot">
-              <span class="ntf-by">by ${esc(a.by)}</span>
-              ${isOpen ? '<span class="tag crit">Open</span>' : (a.acknowledgedAt ? `<span class="tag ok">✓ ${esc(a.acknowledgedName || 'Seen')}</span>` : '<span class="tag">Not acknowledged</span>')}
-              ${p ? `<button class="link-btn" type="button" onclick="goPatient('${esc(p.id)}','meds')">Open baby ›</button>` : ''}
-            </div>
+        return `<div class="act ${isOpen ? 'open' : ''}">
+          <span class="act-av" aria-hidden="true">${esc(initialsOf(String(a.by || '?').replace(/^Dr\.\s*/, '')))}<i class="${k.c}">${k.i}</i></span>
+          <div class="act-main">
+            <span class="act-line"><b>${esc(a.by)}</b> ${esc(k.t)}</span>
+            <span class="act-what">${esc(actDetail(a))}</span>
+            <span class="act-meta">
+              <span>${esc(timeOf(a.createdAt))}</span>
+              ${p ? `<button class="act-baby" type="button" onclick="goPatient('${esc(p.id)}','${k.g === 'feeding' || k.g === 'tpn' ? k.g : (k.g === 'babies' ? 'info' : 'meds')}')">${esc(p.name)} · #${esc(p.fileNumber)} ›</button>` : ''}
+              ${isOpen ? '<span class="tag crit">Needs acknowledge</span>' : (a.acknowledgedAt ? `<span>✓ Seen by ${esc(a.acknowledgedName || 'team')}</span>` : '')}
+            </span>
           </div>
         </div>`;
       };
       let body = '', lastDay = '';
       list.forEach(a => {
-        if (a.date !== lastDay) { body += `${lastDay ? '</div>' : ''}<h2 class="sec">${esc(dayLabel(a.date))}</h2><div class="ntf-list">`; lastDay = a.date; }
+        if (a.date !== lastDay) { body += `${lastDay ? '</div>' : ''}<h2 class="act-day">${esc(dayLabel(a.date))}</h2><div class="act-list">`; lastDay = a.date; }
         body += item(a);
       });
       if (lastDay) body += '</div>';
+      const chips = [['all', 'All'], ['open', 'To acknowledge'], ['meds', 'Meds'], ['feeding', 'Feeding'], ['tpn', 'TPN'], ['babies', 'Babies']]
+        .filter(([k]) => k === 'all' || k === 'open' || cnt(k) > 0)
+        .map(([k, t]) => `<button type="button" class="act-chip ${alertsFilter === k ? 'on' : ''}" aria-pressed="${alertsFilter === k}" onclick="setAlertsFilter('${k}')">${t}<span class="n">${cnt(k)}</span></button>`).join('');
       box.innerHTML = `
-        <div class="page-hdr"><h1>Notifications</h1><span class="sub">Orders, changes and alarms from the whole team</span></div>
-        ${open.length ? `<div class="ack-bar"><span><strong>${open.length}</strong> open · not acknowledged yet</span><button class="btn btn-primary" type="button" onclick="ackFromHome()">Acknowledge all</button></div>` : ''}
-        <div class="seg">
-          <button type="button" class="${alertsFilter === 'all' ? 'on' : ''}" onclick="setAlertsFilter('all')">All</button>
-          <button type="button" class="${alertsFilter === 'open' ? 'on' : ''}" onclick="setAlertsFilter('open')">Open · ${open.length}</button>
-        </div>
-        ${body || `<p class="empty-note">${alertsFilter === 'open' ? 'Nothing open. Everything has been acknowledged.' : 'No notifications yet.'}</p>`}
-        <div class="two-btn" style="margin-top:16px;">
-          <button class="btn btn-secondary btn-lg" type="button" onclick="playAlarmTone()">Test tone</button>
-          <button class="btn btn-secondary btn-lg" type="button" onclick="switchTab('account')">Phone alert settings</button>
-        </div>`;
+        <div class="page-hdr"><h1>Activity</h1><span class="sub">What the team did, newest first. Updates live.</span></div>
+        ${open.length ? `<div class="ack-bar"><span><strong>${open.length}</strong> alert${open.length > 1 ? 's' : ''} not acknowledged yet</span><button class="btn btn-primary" type="button" onclick="ackFromHome()">Acknowledge all</button></div>` : ''}
+        <div class="act-chips" role="group" aria-label="Filter activity">${chips}</div>
+        ${body || `<p class="empty-note">${alertsFilter === 'open' ? 'Nothing to acknowledge. All caught up.' : 'Nothing here yet.'}</p>`}`;
     }
 
     // --- SHARED HELPERS FOR HOME & DASHBOARD ---
@@ -2955,11 +3215,13 @@
     });
 
     // --- NAVIGATION ---
-    const TABS = ['home', 'dashboard', 'alerts', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
+    const TABS = ['home', 'dashboard', 'alerts', 'files', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
     const BABY_TABS = ['meds', 'feeding', 'tpn', 'info'];
     function switchTab(tab) {
       if (!TABS.includes(tab)) tab = 'home';
       if (BABY_TABS.includes(tab) && !getActivePatient()) tab = 'home';
+      if (BABY_TABS.includes(tab) && !canSee(tab)) tab = ['meds', 'feeding', 'tpn'].find(canSee) || 'info';
+      if (!canSee(tab)) tab = 'home';
       if (state.tab === 'meds' && tab !== 'meds') closeMedForm(true);
       state.tab = tab;
       TABS.forEach(t => {
@@ -2973,8 +3235,7 @@
       const sub = isBaby || tab === 'patients';
       document.getElementById('hdrMenuBtn').style.display = sub ? 'none' : '';
       document.getElementById('hdrBackBtn').style.display = sub ? '' : 'none';
-      if (tab === 'users' && !(currentProfile && currentProfile.role === 'admin')) return switchTab('home');
-      document.getElementById('hdrTitle').textContent = { home: 'Babies', dashboard: 'Dashboard', alerts: 'Notifications', account: 'Account', users: 'Users', patients: 'Add baby' }[tab] || '';
+      document.getElementById('hdrTitle').textContent = { home: 'Babies', dashboard: 'Dashboard', alerts: 'Activity', files: 'Daily files', account: 'Account', users: 'Users', patients: 'Add baby' }[tab] || '';
       document.body.dataset.tab = tab;
       toggleSidebar(false);
       saveState();
@@ -2983,6 +3244,7 @@
       if (tab === 'alerts') renderAlerts();
       if (tab === 'account') { renderAccount(); renderImportBox(); refreshPushStatus(); }
       if (tab === 'users') renderUsers();
+      if (tab === 'files') renderDailyFiles();
       if (isBaby) renderBabyHead();
       if (tab === 'info') renderInfo();
       try { window.scrollTo(0, 0); } catch (e) {}
@@ -2995,14 +3257,59 @@
     function openModal(id) {
       if (id === 'alarmsModal') return switchTab('alerts');
       if (id === 'teamSyncModal') return switchTab('account');
-      document.getElementById(id).classList.add('open');
-      if (id === 'dailyFilesModal') renderDailyFiles();
-      if (id === 'alarmsModal') renderAlarmsLog();
-      if (id === 'teamSyncModal') { renderStaffList(); renderImportBox(); refreshPushStatus(); }
+      if (id === 'dailyFilesModal') return switchTab('files');
+      const el = document.getElementById(id);
+      if (!el) return;
+      el._returnFocus = document.activeElement;
+      el.classList.add('open');
+      document.body.classList.add('modal-open');
+      setTimeout(() => { const f = el.querySelector('.modal-x'); if (f && id !== 'dialogModal') try { f.focus({ preventScroll: true }); } catch (e) {} }, 30);
     }
     function closeModal(id) {
       const el = document.getElementById(id);
-      if (el) el.classList.remove('open');
+      if (!el || !el.classList.contains('open')) return;
+      el.classList.remove('open');
+      if (!document.querySelector('.modal-backdrop.open')) document.body.classList.remove('modal-open');
+      if (el._onClose) { const f = el._onClose; el._onClose = null; f(); }
+      if (el._returnFocus && el._returnFocus.focus) try { el._returnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    document.addEventListener('click', e => {
+      if (e.target.classList && e.target.classList.contains('modal-backdrop') && e.target.id !== 'dialogModal') closeModal(e.target.id);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const open = [...document.querySelectorAll('.modal-backdrop.open')].pop();
+      if (open) { e.preventDefault(); closeModal(open.id); }
+    });
+    // In-app replacement for confirm() / prompt()
+    function uiDialog({ title, body = '', ok = 'OK', cancel = 'Cancel', danger = false, input = null }) {
+      return new Promise(resolve => {
+        const m = document.getElementById('dialogModal');
+        document.getElementById('dlgTitle').textContent = title;
+        document.getElementById('dlgBody').textContent = body;
+        const inp = document.getElementById('dlgInput');
+        inp.hidden = !input;
+        if (input) { inp.type = input.type || 'text'; inp.value = input.value ?? ''; inp.setAttribute('inputmode', input.inputmode || 'text'); inp.setAttribute('aria-label', input.label || title); }
+        const okB = document.getElementById('dlgOk'), noB = document.getElementById('dlgCancel');
+        okB.textContent = ok; noB.textContent = cancel;
+        okB.className = 'btn ' + (danger ? 'btn-danger-solid' : 'btn-primary');
+        let done = false;
+        const finish = v => { if (done) return; done = true; m._onClose = null; closeModal('dialogModal'); resolve(v); };
+        okB.onclick = () => finish(input ? inp.value : true);
+        noB.onclick = () => finish(input ? null : false);
+        inp.onkeydown = e => { if (e.key === 'Enter') finish(inp.value); };
+        m._onClose = () => { if (!done) { done = true; resolve(input ? null : false); } };
+        openModal('dialogModal');
+        setTimeout(() => { try { (input ? inp : okB).focus(); if (input) inp.select(); } catch (e) {} }, 40);
+      });
+    }
+    function uiConfirm(title, body, ok = 'Confirm', danger = false) { return uiDialog({ title, body, ok, danger }); }
+    function openSheet(title, bodyHtml, footHtml) {
+      document.getElementById('sheetTitle').textContent = title;
+      document.getElementById('sheetBody').innerHTML = bodyHtml;
+      const f = document.getElementById('sheetFoot');
+      f.innerHTML = footHtml || ''; f.hidden = !footHtml;
+      openModal('sheetModal');
     }
 
     function getActivePatient() {
@@ -3141,7 +3448,7 @@
     async function updatePatientWeight(id) {
       const pt = state.patients.find(p => p.id === id);
       if (!pt) return;
-      const val = prompt(`Update daily weight (kg) for ${pt.name}:`, pt.weight);
+      const val = await uiDialog({ title: 'Update weight', body: `Today's weight in kg for ${pt.name}.`, ok: 'Update', input: { type: 'number', value: pt.weight, inputmode: 'decimal', label: 'Weight in kg' } });
       if (val === null) return;
       const w = parseFloat(val);
       if (isNaN(w) || w <= 0) return showToastMessage('Invalid weight.');
@@ -3164,7 +3471,7 @@
       const pt = state.patients.find(p => p.id === id);
       if (!pt) return;
       const label = outcome === 'died' ? 'Died' : 'Discharged';
-      if (!confirm(`Move ${pt.name} (#${pt.fileNumber}) to Archive as "${label}"?`)) return;
+      if (!(await uiConfirm(`Mark as ${label.toLowerCase()}?`, `${pt.name} (#${pt.fileNumber}) moves to the archive.`, `Mark ${label.toLowerCase()}`, true))) return;
       pt.status = outcome;
       pt.archiveDate = todayISO();
       renderAll();
@@ -3345,7 +3652,7 @@
       if (!pt) return;
       const m = pt.meds.find(x => x.id === medId);
       if (!m) return;
-      if (!confirm(`Stop ${m.name} (${m.totalDose}) for ${pt.name}?`)) return;
+      if (!(await uiConfirm(`Stop ${m.name}?`, `${m.name} ${m.totalDose} for ${pt.name} will be stopped. The team gets an alert.`, 'Stop order', true))) return;
       m.status = 'stopped';
       lastTpnBudgetKey = '';
       renderAll();
@@ -4067,7 +4374,7 @@
       renderTpnHistory();
       recalcFeeding();
       renderFeedingHistory();
-      if (document.getElementById('dailyFilesModal').classList.contains('open')) renderDailyFiles();
+      if (state.tab === 'files') renderDailyFiles();
       renderHome();
       renderAlarmLine();
       if (state.tab === 'dashboard') renderDashboard();

@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   const { data: inv, error: claimErr } = await db.from("invites")
     .update({ used_at: now })
     .eq("token", token).is("used_at", null).is("revoked_at", null).gt("expires_at", now)
-    .select("id, role").maybeSingle();
+    .select("id, role, is_admin").maybeSingle();
   if (claimErr) return json({ error: "Could not check the invite. Try again." }, 500);
   if (!inv) return json({ error: "This invite link was already used or has expired. Ask an admin for a new one." }, 410);
 
@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
   const uid = created.user.id;
   const { error: profErr } = await db.from("profiles").update({
     first_name: first, last_name: last, full_name: `${first} ${last}`,
-    position, gender, username, role: inv.role, approved: true,
+    position, gender, username, role: inv.role, is_admin: inv.is_admin === true, approved: true,
   }).eq("id", uid);
   if (profErr) {
     await db.auth.admin.deleteUser(uid);
