@@ -3178,7 +3178,7 @@
 
     // --- CALCULATORS ---
     let calcMode = 'dose';
-    const calcVals = { baby: '', w: '', dk: '', conc: '', mlkg: '', feeds: '8', dex: '', rate: '', gir: '' };
+    const calcVals = { baby: '', tf: '', feed: '', medml: '', aa: '', natype: 'Na3%', na: '', k: '', ca: '', ph: '', tgir: '', line: 'Central Line', w: '', dk: '', conc: '', mlkg: '', feeds: '8', dex: '', rate: '', gir: '' };
     function setCalcMode(m) { calcMode = m; renderCalc(); }
     function calcInput(id, label, key, extra = '') {
       return `<div class="fld"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(calcVals[key])}" oninput="calcVals['${key}']=this.value;calcUpdate()" ${extra}></div>`;
@@ -3187,23 +3187,31 @@
       const box = document.getElementById('calcContent');
       if (!box) return;
       const babies = activePatients();
-      const modes = [['dose', 'Dose'], ['fluids', 'Fluids'], ['gir', 'GIR']];
+      const modes = [['dose', 'Dose'], ['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN']];
       let form = '';
       if (calcMode === 'dose') form = `<div class="fld-row">${calcInput('cDk', 'Dose per kg', 'dk')}${calcInput('cConc', 'Concentration (per mL)', 'conc', 'placeholder="optional"')}</div>`;
       if (calcMode === 'fluids') form = `<div class="fld-row">${calcInput('cMl', 'mL/kg/day', 'mlkg')}<div class="fld"><label for="cFeeds">Feeds per day</label><select id="cFeeds" onchange="calcVals.feeds=this.value;calcUpdate()">${[['12', 'q2h · 12'], ['8', 'q3h · 8'], ['6', 'q4h · 6']].map(([v, t]) => `<option value="${v}" ${calcVals.feeds === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>`;
+      if (calcMode === 'tpn') form = `
+          <div class="fld"><label for="cLine">Line</label><select id="cLine" onchange="calcVals.line=this.value;calcUpdate()">${['Central Line', 'Peripheral Line'].map(v => `<option ${calcVals.line === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+          <div class="fld-row">${calcInput('cTf', 'Total fluids (mL/kg/day)', 'tf')}${calcInput('cFeed', 'Feeds (mL/kg/day)', 'feed')}</div>
+          <div class="fld-row">${calcInput('cMedMl', 'Meds volume (mL/day)', 'medml')}${calcInput('cTgir', 'Target GIR (mg/kg/min)', 'tgir')}</div>
+          <div class="sheet-sec" style="margin-top:6px;">Additives (mL per day)</div>
+          <div class="fld-row">${calcInput('cAa', 'Amino acids 10%', 'aa')}<div class="fld"><label for="cNa">Sodium</label><div style="display:flex;gap:6px;"><select id="cNaType" style="flex:0 0 96px;padding-right:24px;font-size:14px;" onchange="calcVals.natype=this.value;calcUpdate()">${[['Na3%', 'Na 3%'], ['NS', 'NS']].map(([v, t]) => `<option value="${v}" ${calcVals.natype === v ? 'selected' : ''}>${t}</option>`).join('')}</select><input id="cNa" style="min-width:0;flex:1;" type="number" inputmode="decimal" step="any" value="${esc(calcVals.na)}" oninput="calcVals.na=this.value;calcUpdate()"></div></div></div>
+          <div class="fld-row">${calcInput('cK', 'KCl', 'k')}${calcInput('cCa', 'Calcium', 'ca')}</div>
+          <div class="fld-row">${calcInput('cPh', 'Phosphate', 'ph')}<div></div></div>`;
       if (calcMode === 'gir') form = `<div class="fld-row">${calcInput('cDex', 'Dextrose %', 'dex')}${calcInput('cRate', 'Rate (mL/hr)', 'rate')}</div>${calcInput('cGir', 'Target GIR (mg/kg/min), to find the dextrose %', 'gir', 'placeholder="optional"')}`;
       box.innerHTML = `
         <div class="page-hdr"><h1>Calculators</h1><span class="sub">Quick bedside maths. Nothing here is saved or sent.</span></div>
-        <div class="seg seg-3" role="tablist" style="margin-bottom:12px;">${modes.map(([k, t]) => `<button type="button" role="tab" aria-selected="${calcMode === k}" class="${calcMode === k ? 'on' : ''}" onclick="setCalcMode('${k}')">${t}</button>`).join('')}</div>
+        <div class="seg" role="tablist" style="margin-bottom:12px;grid-template-columns:repeat(4,minmax(0,1fr));">${modes.map(([k, t]) => `<button type="button" role="tab" aria-selected="${calcMode === k}" class="${calcMode === k ? 'on' : ''}" onclick="setCalcMode('${k}')">${t}</button>`).join('')}</div>
         <div class="calc-card">
           <div class="fld-row">
-            <div class="fld"><label for="cBaby">Baby</label><select id="cBaby" onchange="calcVals.baby=this.value;const p=state.patients.find(x=>x.id===this.value);if(p){calcVals.w=String(p.weight);document.getElementById('cW').value=p.weight;}calcUpdate()"><option value="">Any weight</option>${babies.map(p => `<option value="${esc(p.id)}" ${calcVals.baby === p.id ? 'selected' : ''}>${esc(p.name)} · ${esc(p.weight)} kg</option>`).join('')}</select></div>
+            <div class="fld"><label for="cBaby">Baby</label><select id="cBaby" onchange="calcVals.baby=this.value;const p=state.patients.find(x=>x.id===this.value);if(p){calcVals.w=String(p.weight);document.getElementById('cW').value=p.weight;calcVals.feed=String(getCurrentFeedingMlKgDay(p)||'');const f=document.getElementById('cFeed');if(f)f.value=calcVals.feed;}calcUpdate()"><option value="">Any weight</option>${babies.map(p => `<option value="${esc(p.id)}" ${calcVals.baby === p.id ? 'selected' : ''}>${esc(p.name)} · ${esc(p.weight)} kg</option>`).join('')}</select></div>
             ${calcInput('cW', 'Weight (kg)', 'w')}
           </div>
           ${form}
           <div class="calc-out" id="calcOut"></div>
         </div>
-        <p class="hint">${calcMode === 'gir' ? 'GIR = dextrose % × rate (mL/hr) ÷ (6 × weight).' : calcMode === 'fluids' ? 'mL/day = mL/kg/day × weight. mL/hr = mL/day ÷ 24.' : 'Dose = dose per kg × weight. Volume = dose ÷ concentration.'}</p>`;
+        <p class="hint">${calcMode === 'tpn' ? 'Same maths as the TPN tab: fluids − feeds − meds = TPN volume. Additives come out of it, the rest is glucose. Glucose is mixed from G5 / G10 / G25 to reach the target GIR.' : calcMode === 'gir' ? 'GIR = dextrose % × rate (mL/hr) ÷ (6 × weight).' : calcMode === 'fluids' ? 'mL/day = mL/kg/day × weight. mL/hr = mL/day ÷ 24.' : 'Dose = dose per kg × weight. Volume = dose ÷ concentration.'}</p>`;
       calcUpdate();
     }
     function calcUpdate() {
@@ -3223,6 +3231,41 @@
       if (calcMode === 'fluids') {
         const day = n('mlkg') * w;
         html = res(f(day, 1) + ' mL', 'per day') + res(f(day / 24, 2) + ' mL/hr', 'continuous rate') + res(f(day / n('feeds'), 1) + ' mL', 'per feed');
+      }
+      if (calcMode === 'tpn') {
+        const v0 = k => (isFinite(n(k)) ? n(k) : 0);
+        const tpnMl = Math.max(0, (v0('tf') - v0('feed')) * w - v0('medml'));
+        const addMl = v0('aa') + v0('na') + v0('k') + v0('ca') + v0('ph');
+        const gluMl = Math.max(0, tpnMl - addMl);
+        // Glucose mix: grams needed for the target GIR, split between two stock bags
+        const stocks = [['G5', 0.05], ['G10', 0.10], ['G25', 0.25]];
+        let mix = [], grams = 0, mixNote = '';
+        if (gluMl > 0 && v0('tgir') > 0) {
+          const need = v0('tgir') * w * 1440 / 1000;
+          const pct = need / gluMl;
+          if (pct > 0.25) { mix = [['G25', gluMl]]; grams = gluMl * 0.25; mixNote = 'Target GIR is too high for this glucose volume. Shown with G25 only.'; }
+          else if (pct < 0.05) { mix = [['G5', gluMl]]; grams = gluMl * 0.05; mixNote = 'Target GIR is lower than G5 alone gives.'; }
+          else {
+            const [lo, hi] = pct <= 0.10 ? [stocks[0], stocks[1]] : [stocks[1], stocks[2]];
+            const hiMl = (need - lo[1] * gluMl) / (hi[1] - lo[1]);
+            mix = [[hi[0], hiMl], [lo[0], gluMl - hiMl]].filter(x => x[1] > 0.05);
+            grams = need;
+          }
+        } else if (gluMl > 0) { mix = [['G10', gluMl]]; grams = gluMl * 0.10; mixNote = 'No target GIR: shown with G10.'; }
+        const totalVol = gluMl + addMl;
+        const gir = grams * 1000 / (w * 1440);
+        const dexPct = totalVol > 0 ? grams / totalVol * 100 : 0;
+        const naVal = v0('na') * (calcVals.natype === 'Na3%' ? 0.513 : 0.154);
+        const osm = totalVol > 0 ? ((grams * 5) + v0('aa') + 2 * (naVal + v0('k') * 2.0)) * 1000 / totalVol : 0;
+        const kcal = ((grams * 3.4) + (v0('aa') * 0.1 * 4)) / w;
+        const periph = calcVals.line === 'Peripheral Line';
+        html = res(f(totalVol, 1) + ' mL', 'TPN volume per day') + res(f(totalVol / 24, 2) + ' mL/hr', 'TPN rate')
+          + res(f(gluMl, 1) + ' mL', 'glucose volume') + res(mix.length ? mix.map(([t, ml]) => `${f(ml, 1)} ${t}`).join(' + ') : '—', 'glucose mix (mL)')
+          + res(f(gir, 2), 'GIR mg/kg/min', gir > 12 || (gir > 0 && gir < 4)) + res(f(dexPct, 1) + ' %', 'final dextrose', periph && dexPct > 12.5)
+          + res(Math.round(osm) + '', 'osmolarity mOsm/L', periph && osm > 900) + res(f(kcal, 0), 'kcal/kg/day (glucose + AA)');
+        if (addMl > tpnMl && tpnMl > 0) html += `<p class="hint" style="grid-column:1/-1;margin:0;color:var(--danger);font-weight:600;">Additives (${f(addMl, 1)} mL) are more than the TPN volume (${f(tpnMl, 1)} mL).</p>`;
+        if (periph && (dexPct > 12.5 || osm > 900)) html += `<p class="hint" style="grid-column:1/-1;margin:0;color:var(--danger);font-weight:600;">Peripheral line: dextrose above 12.5% or osmolarity above 900.</p>`;
+        if (mixNote) html += `<p class="hint" style="grid-column:1/-1;margin:0;">${esc(mixNote)}</p>`;
       }
       if (calcMode === 'gir') {
         const gir = n('dex') * n('rate') / (6 * w);
