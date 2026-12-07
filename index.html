@@ -1280,6 +1280,9 @@
     @media (max-width: 520px) { .lbl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .ring-row button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+    .bh-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .bt-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
   </style>
 </head>
 <body>
@@ -2680,6 +2683,13 @@
       document.getElementById('bhAv').textContent = initialsOf(p.name);
       document.getElementById('bhName').textContent = p.name;
       document.getElementById('bhMeta').innerHTML = babyMeta(p).split(' · ').map(x => `<span class="mchip">${esc(x)}</span>`).join('');
+      const pendMeds = p.meds.filter(m => m.status === 'active' && !m.acceptedByDoctor).length;
+      const pendFeed = p.feedings[0] && p.feedings[0].acceptedByDoctor === false ? 1 : 0;
+      const pendTpn = p.tpns[0] && p.tpns[0].acceptedByDoctor === false ? 1 : 0;
+      [['meds', 'Meds', pendMeds], ['feeding', 'Feeding', pendFeed], ['tpn', 'TPN', pendTpn]].forEach(([k, t, n]) => {
+        const b = document.getElementById('bt-' + k);
+        if (b) { b.innerHTML = `${t}${n ? `<span class="bt-badge" aria-label="${n} waiting for a doctor">${n}</span>` : ''}`; b.title = n ? `${n} waiting for a doctor` : ''; }
+      });
       document.getElementById('bhStatus').innerHTML = p.status === 'active' ? ''
         : `<span class="tag">${p.status === 'died' ? 'Died' : 'Discharged'}</span>`;
     }
