@@ -737,19 +737,23 @@
     #pane-meds.composing .med-list { display: none; }
     #pane-meds:not(.composing) .med-form { display: none; }
     .sticky-cta { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 5; min-height: 52px; }
-    /* add buttons: floating pill on phones, in the top bar on tablet and web */
-    .cta-add .btn-cta, .cta-top .btn-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    /* main action: floating pill on phones, next to the page title on tablet and web */
+    .cta-add .btn-cta, .cta-top .btn-cta, .hdr-act .btn-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .cta-bar { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
     @media (max-width: 767px) {
-      .cta-bar.cta-add { left: auto !important; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); padding: 0; background: transparent; border: 0; z-index: 1300; }
+      .cta-bar.cta-add { left: auto !important; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); padding: 0; background: transparent; border: 0; z-index: 1300; }
       .cta-add .btn-cta { flex: none; min-height: 52px; padding: 0 20px 0 16px; border-radius: 999px; font-size: 15px; box-shadow: 0 6px 18px rgba(15, 118, 110, .32), 0 1px 3px rgba(15, 23, 42, .15); }
+      .container { padding-bottom: calc(120px + env(safe-area-inset-bottom)) !important; }
+      .hdr-act { display: none; }
     }
-    @media (min-width: 768px) {
-      .cta-bar.cta-add, .cta-bar.cta-top { position: fixed; top: calc((var(--hdr-h) - 40px) / 2); bottom: auto; left: auto !important; right: 58px; padding: 0 !important; background: transparent; border: 0; z-index: 1440; gap: 8px; }
-      .cta-add .btn-cta, .cta-top .btn-cta { flex: none; min-height: 40px; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; max-width: none; }
-      .cta-add .btn-cta { padding-left: 12px; }
-      .cta-add .btn-cta svg { width: 16px; height: 16px; }
-      header#appHeader .hdr-title { padding-right: 260px; }
-    }
+    .page-hdr.has-act { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
+    .page-hdr.has-act > :not(.hdr-act) { grid-column: 1; }
+    .page-hdr.has-act > .hdr-act { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; align-items: center; }
+    .hdr-act .btn-cta { flex: none; min-height: 40px; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; max-width: none; width: auto; }
+    .hdr-act .btn-cta svg { width: 16px; height: 16px; margin-left: -4px; }
+    @media (min-width: 768px) { .cta-bar.docked { display: none !important; } }
+    .page-hdr.sub-hdr { margin-top: 4px; }
+    .page-hdr.sub-hdr h2 { font-size: 18px; }
 
     /* baby header + tabs */
     #babyHead { background: #fff; margin: 0 -16px; padding: 12px 16px 0; border-bottom: 1px solid var(--border); position: sticky; top: var(--hdr-h); z-index: 1200; }
@@ -864,9 +868,9 @@
     .dr-tags { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
     .tag.adm { background: #ecfdf5; color: var(--primary-dark); border: 1px solid #a7f3d0; }
     @media (min-width: 1100px) {
-      .container { margin-left: max(calc(var(--sb-w) + 24px), calc(var(--sb-w) + (100vw - var(--sb-w) - 760px) / 2)) !important; margin-right: 24px !important; max-width: 760px !important; padding: 0 !important; padding-bottom: 110px !important; }
-      .cta-bar { padding-left: max(16px, calc((100vw - var(--sb-w) - 760px) / 2)); padding-right: max(16px, calc((100vw - var(--sb-w) - 760px) / 2)); }
-      .btn-cta { max-width: 760px; }
+      .container { margin-left: max(calc(var(--sb-w) + 40px), calc(var(--sb-w) + (100vw - var(--sb-w) - 1000px) / 2)) !important; margin-right: 40px !important; max-width: 1000px !important; padding: 8px 0 0 !important; padding-bottom: 110px !important; }
+      .cta-bar { padding-left: max(40px, calc((100vw - var(--sb-w) - 1000px) / 2)); padding-right: max(40px, calc((100vw - var(--sb-w) - 1000px) / 2)); }
+      .btn-cta { max-width: 1000px; }
     }
 
     /* Sheets & dialogs (all popups) */
@@ -2501,10 +2505,10 @@
       document.getElementById('sbTodoCount').textContent = todo || '';
       const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
       const head = `
+        <div class="page-hdr"><h1>Babies</h1><span class="sub">${esc(today)}</span></div>
         <div class="home-sum">
           <div class="hs-item"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Baby' : 'Babies'} in the unit</span></div>
           <div class="hs-item ${todo ? 'warn' : ''}"><span class="hs-num">${todo}</span><span class="hs-lbl">Need${todo === 1 ? 's' : ''} you now</span></div>
-          <div class="hs-date">${esc(today)}</div>
         </div>`;
       if (!fbShell('homeContent', 'home', head, 'Search name, MRN or diagnosis')) return;
       const box = document.getElementById('homeContent');
@@ -2640,12 +2644,12 @@
       const pending = active.filter(m => !m.acceptedByDoctor);
       const accepted = active.filter(m => m.acceptedByDoctor);
       const stopped = p.meds.filter(m => m.status === 'stopped');
-      let html = '';
+      let html = `<div class="page-hdr sub-hdr"><h2>Medication orders</h2><span class="sub">${active.length} active${pending.length ? ` · ${pending.length} waiting for a doctor` : ''}</span></div>`;
       if (pending.length) html += `<h2 class="sec">Waiting for doctor · ${pending.length}</h2>${pending.map(m => medRow(p, m)).join('')}`;
       if (accepted.length) html += `<div class="sec-row"><h2 class="sec">Active · ${accepted.length}</h2>${active.length ? '<button class="link-btn" type="button" onclick="openMedLabelModal()">Print all labels</button>' : ''}</div>${accepted.map(m => medRow(p, m)).join('')}`;
       else if (active.length) html += `<div class="sec-row"><span></span><button class="link-btn" type="button" onclick="openMedLabelModal()">Print all labels</button></div>`;
       if (stopped.length) html += `<h2 class="sec">Stopped · ${stopped.length}</h2>${stopped.map(m => medRow(p, m)).join('')}`;
-      if (!html) html = '<p class="empty-note">No medication orders for this baby yet.</p>';
+      if (!pending.length && !accepted.length && !stopped.length && !active.length) html += '<p class="empty-note">No medication orders for this baby yet.</p>';
       html += `<p class="hint">${isDoctor() ? 'Accept new orders after checking the dose.' : 'Only a doctor can accept an order.'}</p>`;
       box.innerHTML = html;
       document.getElementById('newMedBar').style.display = p.status === 'active' ? '' : 'none';
@@ -3428,6 +3432,27 @@
       }
       out.innerHTML = html;
     }
+
+    // --- MAIN ACTION NEXT TO THE PAGE TITLE (tablet and web) ---
+    function dockCtas() {
+      const wide = window.matchMedia('(min-width: 768px)').matches;
+      document.querySelectorAll('.cta-bar.cta-add, .cta-bar.cta-top').forEach(bar => {
+        const pane = bar.closest('.tab-pane');
+        const hdr = pane && pane.querySelector('.page-hdr');
+        const html = wide && hdr && !bar.hidden && bar.style.display !== 'none' ? bar.innerHTML : '';
+        if (bar.classList.contains('docked') !== !!html) bar.classList.toggle('docked', !!html);
+        if (!hdr) return;
+        let slot = hdr.querySelector(':scope > .hdr-act');
+        if (!slot && !html) return;
+        if (!slot) { slot = document.createElement('div'); slot.className = 'hdr-act'; hdr.appendChild(slot); }
+        if (slot.dataset.src !== html) { slot.innerHTML = html; slot.dataset.src = html; }
+        if (hdr.classList.contains('has-act') !== !!html) hdr.classList.toggle('has-act', !!html);
+      });
+    }
+    let dockQueued = false;
+    function queueDock() { if (dockQueued) return; dockQueued = true; requestAnimationFrame(() => { dockQueued = false; dockCtas(); }); }
+    new MutationObserver(queueDock).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style'] });
+    window.addEventListener('resize', queueDock);
 
     // --- REPORTS (admin) ---
     let reportMonth = '';
