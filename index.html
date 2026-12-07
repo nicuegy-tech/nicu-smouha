@@ -787,6 +787,60 @@
       .modal-hdr { position: sticky; top: -16px; background: #fff; z-index: 2; padding-top: 12px; }
     }
     #authScreen .card { border-radius: 14px; }
+    /* ---- round 6: account, users, notifications, menu head ---- */
+    .dr-who { border: 0; background: transparent; text-align: left; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+    .dr-who strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; display: block; }
+    .dr-who > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+    .dr-sync { display: inline-flex !important; align-items: center; gap: 6px; font-size: 12px !important; margin-top: 2px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; background: #9ca3af; }
+    .live-dot.ok { background: #16a34a; }
+    .live-dot.wait { background: #f59e0b; }
+    .live-dot.bad { background: #dc2626; }
+    .js-live { display: inline-flex; align-items: center; }
+
+    .home-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .hs-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; }
+    .hs-item.warn { border-color: #fcd34d; background: #fffbeb; }
+    .hs-num { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .hs-lbl { font-size: 13px; color: var(--muted); }
+    .hs-date { grid-column: 1 / -1; font-size: 13px; color: var(--muted); padding: 0 4px; }
+
+    .profile-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    .av-lg { width: 56px; height: 56px; font-size: 20px; border-radius: 14px; }
+    .pc-name { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+    .notice.warn { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+    .row-btns { flex-wrap: wrap; gap: 8px; }
+    .row-btns .btn { flex: 1 1 auto; }
+
+    .user-row { flex-wrap: wrap; }
+    .user-ctl { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .mini-select { min-height: 38px; width: auto; padding: 6px 30px 6px 10px; font-size: 14px; }
+    .link-btn.danger { color: #b91c1c; }
+    .seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .seg button[aria-checked="true"], .seg button.on { background: #fff; color: var(--text); font-weight: 600; }
+    .invite-card { border-color: #99d5cc; }
+    #inviteUrl { font-size: 13px; }
+
+    .ack-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff5f5; border: 1px solid #fecaca; color: #991b1b; border-radius: 12px; padding: 8px 8px 8px 14px; margin-bottom: 10px; font-size: 14px; }
+    .ntf-list { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .ntf { display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    .ntf:last-child { border-bottom: 0; }
+    .ntf.open { background: #fffafa; box-shadow: inset 3px 0 0 var(--danger); }
+    .ntf-ico { width: 34px; height: 34px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #f3f4f6; color: #374151; }
+    .ntf-ico.ok { background: var(--success-light); color: var(--success); }
+    .ntf-ico.warn { background: var(--warning-light); color: #92400e; }
+    .ntf-ico.crit { background: var(--danger-light); color: #991b1b; }
+    .ntf-ico.info { background: var(--primary-light); color: var(--primary); }
+    .ntf-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .ntf-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .ntf-title { font-size: 15px; font-weight: 600; }
+    .ntf-time { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ntf-baby { font-size: 13px; font-weight: 600; color: var(--primary-dark); overflow-wrap: anywhere; }
+    .ntf-msg { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ntf-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .ntf-by { font-size: 12px; color: var(--muted); }
+    .ntf-foot .link-btn { margin-left: auto; min-height: 32px; }
+
 
   </style>
 </head>
@@ -798,7 +852,7 @@
       <div style="text-align:center;margin-bottom:12px;">
         <div style="font-size:2rem;">🏥</div>
         <h2 style="font-size:1.15rem;">Smouha University Hospital — NICU</h2>
-        <div style="font-size:0.82rem;color:var(--muted);">Sign in with your staff account</div>
+        <div style="font-size:0.82rem;color:var(--muted);" id="authSubtitle">Sign in with your staff account</div>
       </div>
       <div id="authConfigWarning" class="alert-box alert-danger" style="display:none;margin-bottom:10px;">
         Supabase is not configured yet. Open this file and set <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> at the top of the script.
@@ -818,14 +872,40 @@
             <option value="pharmacist" selected>💊 Clinical Pharmacist</option>
           </select>
         </div>
-        <label style="margin-top:8px;">Email *</label>
-        <input type="email" id="authEmail" autocomplete="username" />
+        <label style="margin-top:8px;">Email or username *</label>
+        <input type="text" id="authEmail" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" />
         <label style="margin-top:8px;">Password *</label>
         <input type="password" id="authPassword" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuth()" />
         <button class="btn btn-primary" type="button" id="authSubmitBtn" style="width:100%;margin-top:12px;" onclick="submitAuth()">🔐 Sign in</button>
         <div style="text-align:center;margin-top:10px;font-size:0.84rem;">
           <a href="#" id="authToggleLink" onclick="toggleAuthMode();return false;">New staff member? Create an account</a>
         </div>
+      </div>
+      <div id="inviteForm" style="display:none;">
+        <div id="inviteIntro" class="hint" style="margin:0 0 12px;"></div>
+        <div class="grid-2">
+          <div><label for="invFirst">First name *</label><input type="text" id="invFirst" autocomplete="given-name" /></div>
+          <div><label for="invLast">Last name *</label><input type="text" id="invLast" autocomplete="family-name" /></div>
+        </div>
+        <label for="invPosition" style="margin-top:10px;">Position *</label>
+        <select id="invPosition">
+          <option value="">Choose…</option>
+          <option>Consultant</option><option>Lecturer / Specialist</option><option>Assistant lecturer</option>
+          <option>Resident</option><option>Intern</option><option>Clinical pharmacist</option><option>Nurse</option><option>Other</option>
+        </select>
+        <label style="margin-top:10px;">Gender *</label>
+        <div class="seg" id="invGender" role="radiogroup">
+          <button type="button" role="radio" aria-checked="false" data-v="female" onclick="pickGender(this)">Female</button>
+          <button type="button" role="radio" aria-checked="false" data-v="male" onclick="pickGender(this)">Male</button>
+        </div>
+        <label for="invUsername" style="margin-top:10px;">Username *</label>
+        <input type="text" id="invUsername" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. nora.radwan" />
+        <div class="hint" style="margin:4px 0 0;">Letters, numbers, dot, dash or underscore. You sign in with it.</div>
+        <label for="invPassword" style="margin-top:10px;">Password *</label>
+        <input type="password" id="invPassword" autocomplete="new-password" />
+        <label for="invPassword2" style="margin-top:10px;">Repeat password *</label>
+        <input type="password" id="invPassword2" autocomplete="new-password" onkeydown="if(event.key==='Enter') submitInvite()" />
+        <button class="btn btn-primary btn-cta" type="button" id="invSubmitBtn" style="width:100%;margin-top:14px;" onclick="submitInvite()">Create my account</button>
       </div>
       <div id="authMsg" style="margin-top:10px;font-size:0.84rem;color:var(--danger);font-weight:600;"></div>
     </div>
@@ -869,18 +949,18 @@
   <nav class="sidebar" id="sidebar" aria-label="Main menu">
     <div class="dr-head">
       <span class="dr-av" id="avatarInitials">—</span>
-      <div class="dr-who">
+      <button class="dr-who" type="button" onclick="switchTab('account')" aria-label="Open account">
         <strong id="umName">—</strong>
         <span id="umRole"></span>
-        <span class="dr-sync"><span id="syncStatusBadge" onclick="openModal('teamSyncModal')">Connecting…</span></span>
-      </div>
+        <span class="dr-sync" id="syncStatusBadge">Connecting…</span>
+      </button>
     </div>
     <button class="sb-item" type="button" id="nav-home" onclick="switchTab('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Babies</span><span class="sb-count" id="sbTodoCount"></span></button>
     <button class="sb-item" type="button" id="nav-dashboard" onclick="switchTab('dashboard')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboard</span></button>
     <button class="sb-item" type="button" id="nav-alerts" onclick="switchTab('alerts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span>Notifications</span><span class="sb-count" id="sbAlarmCount"></span></button>
     <button class="sb-item" type="button" onclick="toggleSidebar(false);openModal('dailyFilesModal')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Daily files</span></button>
-    <button class="sb-item" type="button" id="navStaff" style="display:none;" onclick="toggleSidebar(false);openStaff()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 15c1.6.6 2.6 2.2 3 5"/></svg><span>Staff approvals</span></button>
-    <button class="sb-item" type="button" onclick="toggleSidebar(false);openModal('teamSyncModal')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Account &amp; phone alerts</span></button>
+    <button class="sb-item" type="button" id="nav-users" style="display:none;" onclick="switchTab('users')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 15c1.6.6 2.6 2.2 3 5"/></svg><span>Users</span><span class="sb-count" id="sbUsersCount"></span></button>
+    <button class="sb-item" type="button" id="nav-account" onclick="switchTab('account')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Account</span></button>
     <span style="flex:1;"></span>
     <div class="dr-date"><span id="todayDateBadge">--</span> · <span id="currentUserBadge">—</span></div>
     <button class="sb-item danger" type="button" onclick="toggleSidebar(false);signOut()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><span>Sign out</span></button>
@@ -916,6 +996,39 @@
 
     <!-- DASHBOARD -->
     <div class="tab-pane" id="pane-dashboard"><div id="dashContent"></div></div>
+
+    <!-- ACCOUNT -->
+    <div class="tab-pane" id="pane-account">
+      <div id="accountContent"></div>
+      <h2 class="sec">Phone alerts</h2>
+      <div class="group">
+        <div class="row static"><span class="row-txt"><span class="row-main" id="pushStatusBox">Checking…</span><span class="row-sub">Alerts ring on this phone even when the app is closed.</span></span></div>
+        <div class="row static row-btns">
+          <button class="btn btn-primary" type="button" onclick="enableBrowserNotifications()">Turn on alerts</button>
+          <button class="btn btn-secondary" type="button" onclick="sendTestMobileAlert()">Test on all phones</button>
+          <button class="btn btn-secondary" type="button" onclick="playAlarmTone()">Test tone</button>
+        </div>
+      </div>
+      <p class="hint">iPhone: open the app from the Home Screen icon (Share → Add to Home Screen), then turn on alerts.</p>
+      <h2 class="sec">Data</h2>
+      <div class="group">
+        <div class="row static"><span class="row-txt"><span class="row-main js-live">Live</span><span class="row-sub">Saved on the hospital database and updated live on every phone.</span></span>
+          <button class="btn btn-secondary" type="button" onclick="lastDataSig='';reloadAll()">Refresh</button></div>
+      </div>
+      <div id="importOldBox" class="alert-box" style="display:none;background:var(--warning-light);border:1px solid #fcd34d;">
+        This phone has <strong id="importOldCount">0</strong> patient file(s) from the old version of the app (saved only on this phone).
+        <div style="margin-top:8px;"><button class="btn btn-sm btn-primary" type="button" onclick="importOldLocalData()">Upload them to the server</button></div>
+      </div>
+      <div class="two-btn" style="margin-top:18px;"><button class="btn btn-outline-danger btn-lg" type="button" onclick="signOut()">Sign out</button></div>
+      <div hidden><span id="acctInfo"></span><span id="syncDiagnosticBox"></span><div id="adminPanel"></div></div>
+    </div>
+
+    <!-- USERS (admin) -->
+    <div class="tab-pane" id="pane-users">
+      <div id="usersContent"></div>
+      <div id="staffList" hidden></div>
+      <div class="cta-bar"><button class="btn btn-primary btn-cta" type="button" onclick="openInvitePanel()">+ Invite by link</button></div>
+    </div>
 
     <!-- NOTIFICATIONS -->
     <div class="tab-pane" id="pane-alerts"><div id="alertsContent"></div></div>
@@ -1268,43 +1381,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ACCOUNT, LIVE SYNC & NOTIFICATIONS -->
-  <div class="modal-backdrop" id="teamSyncModal">
-    <div class="modal-card">
-      <div class="modal-hdr">
-        <h3>⚙️ Account, Live Sync & Alerts</h3>
-        <button class="btn btn-sm btn-secondary" type="button" onclick="closeModal('teamSyncModal')">✕</button>
-      </div>
-      <div style="font-size:0.84rem;display:grid;gap:12px;">
-        <div style="background:#f0fdfa;border:1px solid #99f6e4;padding:10px 12px;border-radius:10px;">
-          <strong>Signed in as:</strong> <span id="acctInfo">—</span><br/>
-          • All data is saved on the hospital's Supabase database, not on this phone.<br/>
-          • Every signed-in phone gets changes live and plays the alarm when another team member saves an order.<br/>
-          • Tap <strong>Enable Phone Alerts</strong> once on each phone: alerts then arrive even when the app is closed or the screen is locked.<br/>
-          • <strong>iPhone:</strong> first tap Share → <em>Add to Home Screen</em>, open the app from that icon, then enable alerts.
-        </div>
-        <div id="pushStatusBox" class="alert-box" style="margin-top:0;background:#f8fafc;border:1px solid var(--border);color:var(--text);">
-          Phone alerts: checking…
-        </div>
-        <div id="syncDiagnosticBox" style="font-size:0.8rem;color:var(--muted);"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-warning" type="button" onclick="enableBrowserNotifications()">🔔 Enable Phone Alerts</button>
-          <button class="btn btn-secondary" type="button" onclick="sendTestMobileAlert()">📣 Test Alert on All Phones</button>
-          <button class="btn btn-secondary" type="button" onclick="reloadAll()">↻ Reload Data</button>
-          <button class="btn btn-danger" type="button" onclick="signOut()">🚪 Sign out</button>
-        </div>
-        <div id="importOldBox" class="alert-box" style="display:none;background:var(--warning-light);border:1px solid #fcd34d;">
-          📦 This phone has <strong id="importOldCount">0</strong> patient file(s) from the old version of the app (saved only on this phone).
-          <div style="margin-top:8px;"><button class="btn btn-sm btn-primary" type="button" onclick="importOldLocalData()">⬆ Upload them to the server</button></div>
-        </div>
-        <div id="adminPanel" style="display:none;">
-          <div class="card-title" style="margin-top:6px;"><span>👥 Staff Accounts (Admin)</span></div>
-          <div id="staffList"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL: DAILY FILES -->
   <div class="modal-backdrop" id="dailyFilesModal">
     <div class="modal-card">
@@ -1452,9 +1528,18 @@
             const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
           });
     }
+    function nameOnly(n) {
+      return String(n || '').replace(/([A-Za-z0-9._%+-]+)@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '$1');
+    }
+    function personName(p) {
+      if (!p) return '';
+      if (p.first_name) return `${p.first_name} ${p.last_name || ''}`.trim();
+      const n = String(p.full_name || p.email || '');
+      return n.includes('@') ? n.split('@')[0] : n;
+    }
     function myDisplayName() {
       if (!currentProfile) return state.role;
-      return currentProfile.role === 'doctor' ? `Dr. ${currentProfile.full_name}` : currentProfile.full_name;
+      return currentProfile.role === 'doctor' ? `Dr. ${personName(currentProfile)}` : personName(currentProfile);
     }
     function isDoctor() {
       return currentProfile && currentProfile.role === 'doctor';
@@ -1576,7 +1661,7 @@
         id: r.id, name: r.name, doseKg: Number(r.dose_kg), unit: r.unit, totalDose: r.total_dose,
         route: r.route, freq: r.freq, notes: r.notes || '', status: r.status,
         acceptedByDoctor: r.accepted_by_doctor, acceptedByDoctorName: r.accepted_by_name || '',
-        acceptedAt: r.accepted_at, by: r.ordered_by_name || '—', time: timeOf(r.updated_at || r.created_at),
+        acceptedAt: r.accepted_at, by: nameOnly(r.ordered_by_name) || '—', time: timeOf(r.updated_at || r.created_at),
         createdAt: r.created_at ? new Date(r.created_at).getTime() : null,
         changedAt: new Date(r.updated_at || r.created_at || Date.now()).getTime()
       };
@@ -1592,19 +1677,19 @@
       return {
         id: r.id, type: r.type, vol: Number(r.vol), freqLabel: r.freq_label, route: r.route,
         notes: r.notes || '', dailyVol: Number(r.daily_vol) || 0, mlKgDay: Number(r.ml_kg_day) || 0,
-        kcalKgDay: Number(r.kcal_kg_day) || 0, by: r.by_name || '—',
+        kcalKgDay: Number(r.kcal_kg_day) || 0, by: nameOnly(r.by_name) || '—',
         time: timeOf(r.created_at), date: isoDateOf(r.created_at)
       };
     }
     function tpnFromRow(r) {
       return Object.assign({}, r.calc || {}, {
-        id: r.id, line: r.line, mixStr: r.mix_str, by: r.by_name || '—',
+        id: r.id, line: r.line, mixStr: r.mix_str, by: nameOnly(r.by_name) || '—',
         time: timeOf(r.created_at), date: isoDateOf(r.created_at)
       });
     }
     function alarmFromRow(r) {
       return {
-        id: r.id, patientId: r.patient_id, message: r.message, by: r.by_name || '—',
+        id: r.id, patientId: r.patient_id, message: r.message, by: nameOnly(r.by_name) || '—',
         createdBy: r.created_by, date: isoDateOf(r.created_at), time: timeOf(r.created_at, true),
         createdAt: new Date(r.created_at).getTime(), originEndpoint: r.origin_endpoint || null,
         acknowledgedAt: r.acknowledged_at, acknowledgedName: r.acknowledged_name || '',
@@ -1615,7 +1700,7 @@
     // --- LOAD EVERYTHING FROM THE SERVER ---
     async function reloadAll() {
       if (!sb || !currentProfile || !currentProfile.approved) return;
-      updateSyncBadge('Loading…', '🟡');
+      if (!state.updatedAt) updateSyncBadge('Loading…', '🟡');
       const [pts, meds, feeds, tpns, alarms, files] = await Promise.all([
         sb.from('patients').select('*').order('created_at', { ascending: false }),
         sb.from('med_orders').select('*').order('created_at', { ascending: false }),
@@ -1625,6 +1710,9 @@
         sb.from('daily_files').select('*').order('file_date', { ascending: false }).limit(60)
       ]);
       const firstErr = [pts, meds, feeds, tpns, alarms, files].find(r => r.error);
+      const sig = firstErr ? '' : JSON.stringify([pts.data, meds.data, feeds.data, tpns.data, alarms.data, files.data]);
+      if (sig && sig === lastDataSig) { updateSyncBadge('Live', '🟢'); checkOpenAlarms(); return; }
+      lastDataSig = sig;
       if (firstErr) {
         updateSyncBadge('Error loading data', '🔴');
         showToastMessage('Could not load data from the server: ' + firstErr.error.message);
@@ -1653,11 +1741,12 @@
       }
       state.updatedAt = Date.now();
       lastTpnBudgetKey = '';
-      updateSyncBadge(`Live • ${myDisplayName()}`, '🟢');
+      updateSyncBadge('Live', '🟢');
       renderAll();
       checkOpenAlarms();
     }
 
+    let lastDataSig = '';
     function scheduleReload(delay = 250) {
       clearTimeout(reloadTimer);
       reloadTimer = setTimeout(reloadAll, delay);
@@ -1696,7 +1785,9 @@
     // --- LIVE SYNC (Supabase Realtime, protected by the same RLS rules) ---
     function updateSyncBadge(statusText, colorEmoji) {
       const badge = document.getElementById('syncStatusBadge');
-      if (badge) badge.textContent = `${colorEmoji} ${statusText}`;
+      const cls = { '🟢': 'ok', '🟡': 'wait', '🟠': 'wait', '🔴': 'bad' }[colorEmoji] || 'wait';
+      if (badge) badge.innerHTML = `<span class="live-dot ${cls}" aria-hidden="true"></span>${esc(statusText)}`;
+      document.querySelectorAll('.js-live').forEach(el => { el.innerHTML = badge ? badge.innerHTML : esc(statusText); });
       const diag = document.getElementById('syncDiagnosticBox');
       if (diag) diag.textContent = `Status: ${statusText}`;
     }
@@ -1707,6 +1798,19 @@
       realtimeChannel = sb.channel('nicu-live');
       ['patients', 'med_orders', 'feeding_orders', 'tpn_orders', 'daily_files'].forEach(table => {
         realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table }, () => scheduleReload());
+      });
+      realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, payload => {
+        const row = payload.new || {};
+        if (currentProfile && row.id === currentProfile.id) {
+          currentProfile = Object.assign({}, currentProfile, row);
+          if (!currentProfile.approved) return signOut();
+          fillUserMenu();
+          if (state.tab === 'account') renderAccount();
+        }
+        if (state.tab === 'users') renderUsers();
+      });
+      realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'invites' }, () => {
+        if (state.tab === 'users') renderUsers();
       });
       realtimeChannel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'alarms' }, payload => {
         const a = payload.new;
@@ -1728,7 +1832,7 @@
         scheduleReload();
       });
       realtimeChannel.subscribe(status => {
-        if (status === 'SUBSCRIBED') { updateSyncBadge(`Live • ${myDisplayName()}`, '🟢'); scheduleReload(0); }
+        if (status === 'SUBSCRIBED') { updateSyncBadge('Live', '🟢'); scheduleReload(0); }
         else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
           updateSyncBadge('Reconnecting…', '🟠');
         }
@@ -1756,9 +1860,10 @@
       const msg = document.getElementById('authMsg');
       msg.style.color = 'var(--danger)';
       if (!sb) { msg.textContent = 'Supabase is not configured in this file.'; return; }
-      const email = document.getElementById('authEmail').value.trim();
+      let email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
-      if (!email || !password) { msg.textContent = 'Enter email and password.'; return; }
+      if (!email || !password) { msg.textContent = 'Enter your email or username and password.'; return; }
+      if (authMode === 'signin' && !email.includes('@')) email = usernameEmail(email);
       msg.textContent = '…';
       if (authMode === 'signup') {
         const fullName = document.getElementById('authFullName').value.trim();
@@ -1789,7 +1894,7 @@
         await sb.auth.signOut();
       }
       currentUser = null; currentProfile = null; appBooted = false;
-      state.patients = []; state.alarms = []; state.dailyFiles = {};
+      state.patients = []; state.alarms = []; state.dailyFiles = {}; lastDataSig = ''; state.updatedAt = 0;
       closeModal('teamSyncModal');
       showAuthScreen();
       renderAll();
@@ -1799,7 +1904,11 @@
       document.getElementById('authScreen').style.display = 'flex';
       document.getElementById('authConfigWarning').style.display = sb ? 'none' : 'block';
       document.getElementById('authPendingBox').style.display = pending ? 'block' : 'none';
-      document.getElementById('authForms').style.display = pending ? 'none' : 'block';
+      const inv = !pending && inviteToken();
+      document.getElementById('authForms').style.display = pending || inv ? 'none' : 'block';
+      document.getElementById('inviteForm').style.display = inv ? 'block' : 'none';
+      document.getElementById('authSubtitle').textContent = inv ? 'Create your staff account' : 'Sign in with your staff account';
+      if (inv) loadInviteInfo();
     }
 
     async function bootAfterLogin() {
@@ -1823,7 +1932,8 @@
       document.getElementById('acctInfo').textContent = `${myDisplayName()} (${state.role}) • ${currentUser.email}`;
       document.getElementById('adminPanel').style.display = prof.role === 'admin' ? 'block' : 'none';
       fillUserMenu(roleIcon);
-      document.getElementById('navStaff').style.display = prof.role === 'admin' ? '' : 'none';
+      document.getElementById('nav-users').style.display = prof.role === 'admin' ? '' : 'none';
+      if (prof.role === 'admin') refreshPendingCount();
       if (!appBooted) {
         appBooted = true;
         connectRealtime();
@@ -1834,7 +1944,8 @@
     }
 
     // --- ADMIN: approve staff & set roles ---
-    async function renderStaffList() {
+    async function renderStaffList() { return renderUsers(); }
+    async function renderStaffListOld() {
       const box = document.getElementById('staffList');
       if (!box || !currentProfile || currentProfile.role !== 'admin') return;
       const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
@@ -1861,7 +1972,7 @@
     async function updateStaff(id, patch) {
       const { error } = await sb.from('profiles').update(patch).eq('id', id);
       if (error) showToastMessage('Could not update account: ' + error.message);
-      renderStaffList();
+      renderUsers();
     }
 
     function sendTestMobileAlert() {
@@ -1897,7 +2008,7 @@
     async function refreshPushStatus() {
       if (!pushSupported) {
         return setPushStatus(isIOS && !isStandalone
-          ? '📱 Phone alerts: on iPhone, tap Share → <strong>Add to Home Screen</strong>, open the app from the new icon, then tap Enable Phone Alerts.'
+          ? '📱 Phone alerts: on iPhone, tap Share → <strong>Add to Home Screen</strong>, open the app from the new icon, then tap Turn on alerts.'
           : '⚠️ Phone alerts are not supported in this browser. Alerts only appear while the app is open.');
       }
       if (Notification.permission === 'denied') return setPushStatus('🔕 Phone alerts are blocked. Allow notifications for this site in the phone settings.');
@@ -1905,7 +2016,7 @@
       const sub = reg && await reg.pushManager.getSubscription();
       setPushStatus(sub && Notification.permission === 'granted'
         ? '✅ Phone alerts are ON for this phone (also when the app is closed).'
-        : '🔔 Phone alerts are OFF for this phone. Tap <strong>Enable Phone Alerts</strong>.');
+        : '🔔 Phone alerts are OFF for this phone. Tap <strong>Turn on alerts</strong>.');
     }
 
     // Subscribes this phone and saves the subscription on the server. silent=true: no messages (used after login).
@@ -1959,7 +2070,7 @@
       if (!pushSupported) {
         refreshPushStatus();
         showToastMessage(isIOS && !isStandalone
-          ? 'On iPhone: tap Share → Add to Home Screen, open the app from the new icon, then tap Enable Phone Alerts.'
+          ? 'On iPhone: tap Share → Add to Home Screen, open the app from the new icon, then tap Turn on alerts.'
           : 'This browser does not support phone alerts. The red banner and alarm sound still work while the app is open.');
         return;
       }
@@ -2100,12 +2211,6 @@
       if (!parts.length) return '—';
       return ((parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
     }
-    function fillUserMenu() {
-      document.getElementById('avatarInitials').textContent = initialsOf(myDisplayName());
-      document.getElementById('umName').textContent = myDisplayName();
-      document.getElementById('umRole').textContent = state.role;
-      document.getElementById('umEmail').textContent = currentUser ? currentUser.email : '';
-    }
     function openStaff() {
       openModal('teamSyncModal');
       setTimeout(() => { const a = document.getElementById('adminPanel'); if (a) a.scrollIntoView({ block: 'start' }); }, 60);
@@ -2160,6 +2265,7 @@
     function renderHome(keepFocus) {
       const box = document.getElementById('homeContent');
       if (!box) return;
+      if (document.activeElement && document.activeElement.id === 'homeSearch') keepFocus = true;
       const act = activePatients();
       const arch = state.patients.filter(p => p.status !== 'active');
       const pend = pendingMeds();
@@ -2193,11 +2299,13 @@
         if (general.length) lists = `<button class="notice" type="button" onclick="switchTab('alerts')"><strong>${general.length} open alarm${general.length > 1 ? 's' : ''}</strong> not linked to a baby · Review ›</button>` + lists;
       }
 
-      const hr = new Date().getHours();
-      const greet = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
-      const who = currentProfile ? myDisplayName() : '';
+      const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
       box.innerHTML = `
-        <div class="page-hdr"><h1>${greet}${who ? ', ' + esc(who) : ''}</h1><span class="sub">${act.length} ${act.length === 1 ? 'baby' : 'babies'} in the unit${todo ? ` · ${todo} need${todo === 1 ? 's' : ''} you now` : ''}</span></div>
+        <div class="home-sum">
+          <div class="hs-item"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Baby' : 'Babies'} in the unit</span></div>
+          <div class="hs-item ${todo ? 'warn' : ''}"><span class="hs-num">${todo}</span><span class="hs-lbl">Need${todo === 1 ? 's' : ''} you now</span></div>
+          <div class="hs-date">${esc(today)}</div>
+        </div>
         <label class="search">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'}<input id="homeSearch" type="search" aria-label="Search babies" placeholder="Search name or MRN" value="${esc(homeSearch)}" oninput="onHomeSearch(this.value)"></label>
         <div class="seg" role="tablist">
           <button type="button" role="tab" aria-selected="${!archive}" class="${archive ? '' : 'on'}" onclick="setHomeFilter('active')">In unit · ${act.length}</button>
@@ -2324,30 +2432,316 @@
       document.getElementById('newMedBar').style.display = p.status === 'active' ? '' : 'none';
     }
 
+    // --- NAMES & MENU HEAD ---
+    const ROLE_LABEL = { doctor: 'Doctor', pharmacist: 'Clinical pharmacist', admin: 'Admin' };
+    function fillUserMenu() {
+      if (!currentProfile) return;
+      document.getElementById('avatarInitials').textContent = initialsOf(personName(currentProfile));
+      document.getElementById('umName').textContent = myDisplayName();
+      document.getElementById('umRole').textContent = roleLine(currentProfile);
+      document.getElementById('umEmail').textContent = currentUser ? currentUser.email : '';
+    }
+    function roleLine(p) {
+      const r = ROLE_LABEL[p.role] || '';
+      return p.position && p.position.toLowerCase() !== r.toLowerCase() ? `${p.position} · ${r}` : r;
+    }
+    function loginName(p) {
+      if (!p) return '';
+      if (p.username) return '@' + p.username;
+      return p.email || '';
+    }
+
+    // --- INVITE LINKS: sign-up ---
+    const USERNAME_DOMAIN = 'staff.nicu-smouha.vercel.app';
+    function usernameEmail(u) { return `${String(u).trim().toLowerCase().replace(/^@/, '')}@${USERNAME_DOMAIN}`; }
+    function inviteToken() {
+      const t = new URLSearchParams(location.search).get('invite');
+      return t && /^[0-9a-f-]{36}$/i.test(t) ? t : null;
+    }
+    function pickGender(btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    function pickedGender(groupId) {
+      const b = document.querySelector(`#${groupId} button.on`);
+      return b ? b.dataset.v : '';
+    }
+    async function loadInviteInfo() {
+      const intro = document.getElementById('inviteIntro');
+      const btn = document.getElementById('invSubmitBtn');
+      intro.textContent = 'Checking your invite…';
+      if (!sb) return;
+      const { data, error } = await sb.rpc('invite_info', { p_token: inviteToken() });
+      const row = Array.isArray(data) ? data[0] : data;
+      if (error || !row) { intro.innerHTML = '<span style="color:var(--danger);font-weight:600;">This invite link is not valid.</span> Ask an admin for a new link.'; btn.disabled = true; return; }
+      if (!row.valid) { intro.innerHTML = '<span style="color:var(--danger);font-weight:600;">This invite link was already used or has expired.</span> Ask an admin for a new link.'; btn.disabled = true; return; }
+      btn.disabled = false;
+      intro.innerHTML = `You're invited to join the NICU team as <strong>${esc(ROLE_LABEL[row.role] || row.role)}</strong>. Fill in your details. The link works once.`;
+    }
+    async function submitInvite() {
+      const msg = document.getElementById('authMsg');
+      msg.style.color = 'var(--danger)';
+      const v = id => document.getElementById(id).value.trim();
+      const body = {
+        token: inviteToken(), first_name: v('invFirst'), last_name: v('invLast'), position: v('invPosition'),
+        gender: pickedGender('invGender'), username: v('invUsername').toLowerCase().replace(/^@/, ''),
+        password: document.getElementById('invPassword').value
+      };
+      if (!body.first_name || !body.last_name) return (msg.textContent = 'Enter your first and last name.');
+      if (!body.position) return (msg.textContent = 'Choose your position.');
+      if (!body.gender) return (msg.textContent = 'Choose a gender.');
+      if (!/^[a-z0-9._-]{3,30}$/.test(body.username)) return (msg.textContent = 'Username: 3–30 letters, numbers, dot, dash or underscore.');
+      if (body.password.length < 8) return (msg.textContent = 'Password must be at least 8 characters.');
+      if (body.password !== document.getElementById('invPassword2').value) return (msg.textContent = 'The two passwords are different.');
+      const btn = document.getElementById('invSubmitBtn');
+      btn.disabled = true; msg.style.color = 'var(--muted)'; msg.textContent = 'Creating your account…';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/accept-invite`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+          body: JSON.stringify(body)
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) { msg.style.color = 'var(--danger)'; msg.textContent = out.error || 'Could not create the account. Try again.'; btn.disabled = false; return; }
+        const { error } = await sb.auth.signInWithPassword({ email: usernameEmail(body.username), password: body.password });
+        history.replaceState(null, '', location.pathname);
+        if (error) { msg.style.color = 'var(--success)'; msg.textContent = 'Account created. Sign in with your username.'; showAuthScreen(); return; }
+        msg.textContent = '';
+        bootAfterLogin();
+      } catch (e) {
+        msg.style.color = 'var(--danger)'; msg.textContent = 'No connection. Check the internet and try again.'; btn.disabled = false;
+      }
+    }
+
+    // --- ACCOUNT PAGE ---
+    let editingProfile = false;
+    function renderAccount() {
+      const box = document.getElementById('accountContent');
+      if (!box || !currentProfile) return;
+      const p = currentProfile;
+      if (editingProfile) {
+        const pos = ['Consultant', 'Lecturer / Specialist', 'Assistant lecturer', 'Resident', 'Intern', 'Clinical pharmacist', 'Nurse', 'Other'];
+        box.innerHTML = `
+          <h2 class="sec">Edit my details</h2>
+          <div class="card">
+            <div class="grid-2">
+              <div><label for="pfFirst">First name *</label><input id="pfFirst" type="text" value="${esc(p.first_name || '')}" autocomplete="given-name"></div>
+              <div><label for="pfLast">Last name *</label><input id="pfLast" type="text" value="${esc(p.last_name || '')}" autocomplete="family-name"></div>
+            </div>
+            <label for="pfPos" style="margin-top:10px;">Position</label>
+            <select id="pfPos"><option value="">Choose…</option>${pos.map(x => `<option ${p.position === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+            <label style="margin-top:10px;">Gender</label>
+            <div class="seg" id="pfGender" role="radiogroup">
+              <button type="button" role="radio" data-v="female" class="${p.gender === 'female' ? 'on' : ''}" aria-checked="${p.gender === 'female'}" onclick="pickGender(this)">Female</button>
+              <button type="button" role="radio" data-v="male" class="${p.gender === 'male' ? 'on' : ''}" aria-checked="${p.gender === 'male'}" onclick="pickGender(this)">Male</button>
+            </div>
+            <div class="two-btn" style="margin-top:14px;">
+              <button class="btn btn-secondary btn-lg" type="button" onclick="editingProfile=false;renderAccount()">Cancel</button>
+              <button class="btn btn-primary btn-lg" type="button" onclick="saveProfile()">Save</button>
+            </div>
+          </div>`;
+        return;
+      }
+      const missing = !p.first_name;
+      box.innerHTML = `
+        <div class="profile-card">
+          <span class="av av-solid av-lg">${esc(initialsOf(personName(p)))}</span>
+          <div class="row-txt">
+            <span class="pc-name">${esc(myDisplayName())}</span>
+            <span class="row-sub">${esc(roleLine(p))}</span>
+            <span class="row-sub">${esc(loginName(p) || (currentUser && currentUser.email) || '')}</span>
+          </div>
+          <button class="btn btn-secondary" type="button" onclick="editingProfile=true;renderAccount()">Edit</button>
+        </div>
+        ${missing ? '<button class="notice warn" type="button" onclick="editingProfile=true;renderAccount()"><strong>Add your first and last name</strong> so the team sees your name instead of your email · Edit ›</button>' : ''}`;
+    }
+    async function saveProfile() {
+      const first = document.getElementById('pfFirst').value.trim();
+      const last = document.getElementById('pfLast').value.trim();
+      if (!first || !last) return showToastMessage('Enter your first and last name.');
+      const position = document.getElementById('pfPos').value;
+      const gender = pickedGender('pfGender') || null;
+      const { error } = await sb.rpc('update_my_profile', { p_first: first, p_last: last, p_position: position, p_gender: gender });
+      if (error) return showToastMessage('Could not save: ' + error.message);
+      Object.assign(currentProfile, { first_name: first, last_name: last, full_name: `${first} ${last}`, position: position || null, gender });
+      editingProfile = false;
+      fillUserMenu();
+      renderAccount();
+      renderHome();
+      showToastMessage('Saved.');
+    }
+
+    // --- USERS PAGE (admin) ---
+    let usersCache = [], invitesCache = [], invitePanel = false, lastInviteUrl = '';
+    async function refreshPendingCount() {
+      if (!sb || !currentProfile || currentProfile.role !== 'admin') return;
+      const { data } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
+      usersCache = data || [];
+      const n = usersCache.filter(u => !u.approved && !u.blocked_at).length;
+      document.getElementById('sbUsersCount').textContent = n || '';
+    }
+    function userRow(u, pending) {
+      const me = currentProfile && u.id === currentProfile.id;
+      const sub = [u.position, loginName(u)].filter(Boolean).join(' · ');
+      const roleSel = `<select class="mini-select" aria-label="Role of ${esc(personName(u))}" onchange="updateStaff('${esc(u.id)}', { role: this.value })" ${me ? 'disabled' : ''}>
+          <option value="doctor" ${u.role === 'doctor' ? 'selected' : ''}>Doctor</option>
+          <option value="pharmacist" ${u.role === 'pharmacist' ? 'selected' : ''}>Pharmacist</option>
+          <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+        </select>`;
+      return `<div class="row static user-row">
+          <span class="av">${esc(initialsOf(personName(u)))}</span>
+          <span class="row-txt"><span class="row-main">${esc(personName(u))}${me ? ' <span class="tag">You</span>' : ''}</span><span class="row-sub">${esc(sub)}</span></span>
+          <span class="user-ctl">${roleSel}
+            ${me ? '' : (pending
+              ? `<button class="btn btn-primary" type="button" onclick="updateStaff('${esc(u.id)}', { approved: true })">Approve</button>`
+              : `<button class="link-btn danger" type="button" onclick="if(confirm('Block ${esc(personName(u)).replace(/'/g, '')}? They will not be able to open the app.')) updateStaff('${esc(u.id)}', { approved: false })">Block</button>`)}
+          </span>
+        </div>`;
+    }
+    async function renderUsers() {
+      const box = document.getElementById('usersContent');
+      if (!box || !sb || !currentProfile || currentProfile.role !== 'admin') return;
+      const [{ data: users, error }, { data: invites }] = await Promise.all([
+        sb.from('profiles').select('*').order('created_at', { ascending: false }),
+        sb.from('invites').select('*').order('created_at', { ascending: false }).limit(30)
+      ]);
+      if (error) { box.innerHTML = `<p class="empty-note">${esc(error.message)}</p>`; return; }
+      usersCache = users || []; invitesCache = invites || [];
+      const pending = usersCache.filter(u => !u.approved);
+      const active = usersCache.filter(u => u.approved);
+      document.getElementById('sbUsersCount').textContent = pending.length || '';
+      const byRole = r => active.filter(u => u.role === r);
+      const openInv = invitesCache.filter(i => !i.used_at && !i.revoked_at && new Date(i.expires_at) > new Date());
+      const group = (title, list) => list.length ? `<h2 class="sec">${title} · ${list.length}</h2><div class="group">${list.map(u => userRow(u, false)).join('')}</div>` : '';
+      box.innerHTML = `
+        <div class="page-hdr"><h1>Users</h1><span class="sub">${active.length} active${pending.length ? ` · ${pending.length} waiting for approval` : ''}</span></div>
+        ${invitePanel ? `
+          <div class="card invite-card">
+            <div class="card-title"><span>Invite by link</span><button class="link-btn" type="button" onclick="invitePanel=false;lastInviteUrl='';renderUsers()">Close</button></div>
+            ${lastInviteUrl ? `
+              <p class="hint" style="margin:0 0 8px;">Send this link to one person. It works once and expires in 7 days.</p>
+              <input type="text" id="inviteUrl" readonly value="${esc(lastInviteUrl)}" onclick="this.select()">
+              <div class="two-btn" style="margin-top:10px;">
+                <button class="btn btn-secondary btn-lg" type="button" onclick="copyInvite()">Copy link</button>
+                ${navigator.share ? '<button class="btn btn-primary btn-lg" type="button" onclick="shareInvite()">Share…</button>' : ''}
+              </div>
+              <button class="link-btn" type="button" style="margin-top:6px;" onclick="lastInviteUrl='';renderUsers()">Make another link</button>`
+            : `
+              <label>The new person joins as</label>
+              <div class="seg seg-3" id="invRole" role="radiogroup">
+                <button type="button" role="radio" data-v="doctor" aria-checked="false" onclick="pickGender(this)">Doctor</button>
+                <button type="button" role="radio" data-v="pharmacist" class="on" aria-checked="true" onclick="pickGender(this)">Pharmacist</button>
+                <button type="button" role="radio" data-v="admin" aria-checked="false" onclick="pickGender(this)">Admin</button>
+              </div>
+              <p class="hint">They fill in their first and last name, position, gender, username and password. No approval needed.</p>
+              <button class="btn btn-primary btn-cta" type="button" style="width:100%;margin-top:10px;" onclick="createInvite()">Create link</button>`}
+          </div>` : ''}
+        ${pending.length ? `<h2 class="sec">Waiting for approval · ${pending.length}</h2><div class="group">${pending.map(u => userRow(u, true)).join('')}</div>` : ''}
+        ${group('Doctors', byRole('doctor'))}
+        ${group('Pharmacists', byRole('pharmacist'))}
+        ${group('Admins', byRole('admin'))}
+        ${openInv.length ? `<h2 class="sec">Open invite links · ${openInv.length}</h2><div class="group">${openInv.map(i => `
+          <div class="row static"><span class="row-txt"><span class="row-main">${esc(ROLE_LABEL[i.role] || i.role)}</span><span class="row-sub">Made ${esc(new Date(i.created_at).toLocaleDateString())} · expires ${esc(new Date(i.expires_at).toLocaleDateString())}</span></span>
+            <button class="link-btn" type="button" onclick="copyInvite('${esc(i.token)}')">Copy</button>
+            <button class="link-btn danger" type="button" onclick="revokeInvite('${esc(i.id)}')">Cancel</button></div>`).join('')}</div>` : ''}`;
+    }
+    function openInvitePanel() {
+      invitePanel = true; lastInviteUrl = '';
+      renderUsers();
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    function inviteUrlFor(token) { return `${location.origin}${location.pathname}?invite=${token}`; }
+    async function createInvite() {
+      const role = pickedGender('invRole') || 'pharmacist';
+      const token = crypto.randomUUID();
+      const { error } = await sb.from('invites').insert({ token, role });
+      if (error) return showToastMessage('Could not make the link: ' + error.message);
+      lastInviteUrl = inviteUrlFor(token);
+      renderUsers();
+    }
+    async function copyInvite(token) {
+      const url = token ? inviteUrlFor(token) : lastInviteUrl;
+      try { await navigator.clipboard.writeText(url); showToastMessage('Link copied.'); }
+      catch (e) { const f = document.getElementById('inviteUrl'); if (f) { f.select(); } showToastMessage('Select the link and copy it.'); }
+    }
+    async function shareInvite() {
+      try { await navigator.share({ title: 'NICU Smouha', text: 'Create your account for the NICU app:', url: lastInviteUrl }); } catch (e) {}
+    }
+    async function revokeInvite(id) {
+      if (!confirm('Cancel this invite link? Nobody will be able to use it.')) return;
+      const { error } = await sb.from('invites').update({ revoked_at: new Date().toISOString() }).eq('id', id);
+      if (error) showToastMessage('Could not cancel: ' + error.message);
+      renderUsers();
+    }
+
     // --- NOTIFICATIONS ---
+    let alertsFilter = 'all';
+    function alertKind(msg) {
+      const m = String(msg || '').toLowerCase();
+      if (m.includes(' accepted ')) return { t: 'Order accepted', c: 'ok', i: '✓' };
+      if (m.includes(' edited ')) return { t: 'Order changed', c: 'warn', i: '✎' };
+      if (m.includes(' stopped ')) return { t: 'Order stopped', c: 'mute', i: '■' };
+      if (m.includes(' added ')) return { t: 'New medication order', c: 'crit', i: '+' };
+      if (m.includes('feeding')) return { t: 'Feeding changed', c: 'info', i: 'F' };
+      if (m.includes('tpn')) return { t: 'TPN saved', c: 'info', i: 'T' };
+      if (m.includes('weight')) return { t: 'Weight updated', c: 'warn', i: 'kg' };
+      if (m.includes(' admitted ')) return { t: 'New baby admitted', c: 'info', i: '+' };
+      if (m.includes('archive')) return { t: 'Moved to archive', c: 'mute', i: '↓' };
+      if (m.includes('restored')) return { t: 'Back in the unit', c: 'info', i: '↑' };
+      if (m.includes('test alert')) return { t: 'Test alert', c: 'mute', i: '!' };
+      return { t: 'Update', c: 'mute', i: '•' };
+    }
+    function dayLabel(iso) {
+      const t = todayISO();
+      if (iso === t) return 'Today';
+      if (iso === isoAddDays(t, -1)) return 'Yesterday';
+      return new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' });
+    }
+    function setAlertsFilter(f) { alertsFilter = f; renderAlerts(); }
     function renderAlerts() {
       const box = document.getElementById('alertsContent');
       if (!box) return;
       const open = openAlarms();
       const openIds = new Set(open.map(a => a.id));
-      const rest = state.alarms.filter(a => !openIds.has(a.id)).slice(0, 60);
-      const ptName = id => { const p = state.patients.find(x => x.id === id); return p ? p.name : ''; };
-      const row = (a, isOpen) => `<div class="row static">
-          <span class="row-txt"><span class="row-main">${esc(a.message)}</span><span class="row-sub">${esc(a.date)} ${esc(a.time)} · ${esc(a.by)}${a.acknowledgedAt ? ' · ack by ' + esc(a.acknowledgedName || 'team') + ' ' + esc(a.ackTime) : ''}</span></span>
-          ${isOpen ? '' : (a.acknowledgedAt ? '<span class="tag ok">Done</span>' : '<span class="tag">Not acknowledged</span>')}
-          ${a.patientId && ptName(a.patientId) ? `<button class="btn btn-secondary" type="button" onclick="goPatient('${esc(a.patientId)}','meds')">Open</button>` : ''}
+      const list = alertsFilter === 'open' ? open : state.alarms.slice(0, 100);
+      const ptOf = id => state.patients.find(x => x.id === id);
+      const item = a => {
+        const k = alertKind(a.message), p = ptOf(a.patientId), isOpen = openIds.has(a.id);
+        return `<div class="ntf ${isOpen ? 'open' : ''}">
+          <span class="ntf-ico ${k.c}" aria-hidden="true">${k.i}</span>
+          <div class="ntf-body">
+            <div class="ntf-top"><span class="ntf-title">${esc(k.t)}</span><span class="ntf-time">${esc(timeOf(a.createdAt))}</span></div>
+            ${p ? `<span class="ntf-baby">${esc(p.name)} · #${esc(p.fileNumber)}</span>` : ''}
+            <span class="ntf-msg">${esc(a.message)}</span>
+            <div class="ntf-foot">
+              <span class="ntf-by">by ${esc(a.by)}</span>
+              ${isOpen ? '<span class="tag crit">Open</span>' : (a.acknowledgedAt ? `<span class="tag ok">✓ ${esc(a.acknowledgedName || 'Seen')}</span>` : '<span class="tag">Not acknowledged</span>')}
+              ${p ? `<button class="link-btn" type="button" onclick="goPatient('${esc(p.id)}','meds')">Open baby ›</button>` : ''}
+            </div>
+          </div>
         </div>`;
+      };
+      let body = '', lastDay = '';
+      list.forEach(a => {
+        if (a.date !== lastDay) { body += `${lastDay ? '</div>' : ''}<h2 class="sec">${esc(dayLabel(a.date))}</h2><div class="ntf-list">`; lastDay = a.date; }
+        body += item(a);
+      });
+      if (lastDay) body += '</div>';
       box.innerHTML = `
-        <div class="page-hdr"><h1>Notifications</h1><span class="sub">Orders, changes and alarms</span></div>
-        ${open.length ? `<div class="sec-row"><h2 class="sec">Open · ${open.length}</h2><button class="btn btn-primary" type="button" onclick="ackFromHome()">Acknowledge all</button></div>
-          <div class="group">${open.map(a => row(a, true)).join('')}</div>` : '<p class="empty-note">✔ Nothing open. Everything has been acknowledged.</p>'}
-        <h2 class="sec">Earlier</h2>
-        ${rest.length ? `<div class="group">${rest.map(a => row(a, false)).join('')}</div>` : '<p class="empty-note">No earlier notifications.</p>'}
-        <div class="two-btn" style="margin-top:14px;">
-          <button class="btn btn-secondary btn-lg" type="button" onclick="playAlarmTone()">Test tone</button>
-          <button class="btn btn-secondary btn-lg" type="button" onclick="openModal('teamSyncModal')">Phone alert settings</button>
+        <div class="page-hdr"><h1>Notifications</h1><span class="sub">Orders, changes and alarms from the whole team</span></div>
+        ${open.length ? `<div class="ack-bar"><span><strong>${open.length}</strong> open · not acknowledged yet</span><button class="btn btn-primary" type="button" onclick="ackFromHome()">Acknowledge all</button></div>` : ''}
+        <div class="seg">
+          <button type="button" class="${alertsFilter === 'all' ? 'on' : ''}" onclick="setAlertsFilter('all')">All</button>
+          <button type="button" class="${alertsFilter === 'open' ? 'on' : ''}" onclick="setAlertsFilter('open')">Open · ${open.length}</button>
         </div>
-`;
+        ${body || `<p class="empty-note">${alertsFilter === 'open' ? 'Nothing open. Everything has been acknowledged.' : 'No notifications yet.'}</p>`}
+        <div class="two-btn" style="margin-top:16px;">
+          <button class="btn btn-secondary btn-lg" type="button" onclick="playAlarmTone()">Test tone</button>
+          <button class="btn btn-secondary btn-lg" type="button" onclick="switchTab('account')">Phone alert settings</button>
+        </div>`;
     }
 
     // --- SHARED HELPERS FOR HOME & DASHBOARD ---
@@ -2561,7 +2955,7 @@
     });
 
     // --- NAVIGATION ---
-    const TABS = ['home', 'dashboard', 'alerts', 'patients', 'meds', 'feeding', 'tpn', 'info'];
+    const TABS = ['home', 'dashboard', 'alerts', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
     const BABY_TABS = ['meds', 'feeding', 'tpn', 'info'];
     function switchTab(tab) {
       if (!TABS.includes(tab)) tab = 'home';
@@ -2579,13 +2973,16 @@
       const sub = isBaby || tab === 'patients';
       document.getElementById('hdrMenuBtn').style.display = sub ? 'none' : '';
       document.getElementById('hdrBackBtn').style.display = sub ? '' : 'none';
-      document.getElementById('hdrTitle').textContent = { home: 'Babies', dashboard: 'Dashboard', alerts: 'Notifications', patients: 'Add baby' }[tab] || '';
+      if (tab === 'users' && !(currentProfile && currentProfile.role === 'admin')) return switchTab('home');
+      document.getElementById('hdrTitle').textContent = { home: 'Babies', dashboard: 'Dashboard', alerts: 'Notifications', account: 'Account', users: 'Users', patients: 'Add baby' }[tab] || '';
       document.body.dataset.tab = tab;
       toggleSidebar(false);
       saveState();
       if (tab === 'home') renderHome();
       if (tab === 'dashboard') renderDashboard();
       if (tab === 'alerts') renderAlerts();
+      if (tab === 'account') { renderAccount(); renderImportBox(); refreshPushStatus(); }
+      if (tab === 'users') renderUsers();
       if (isBaby) renderBabyHead();
       if (tab === 'info') renderInfo();
       try { window.scrollTo(0, 0); } catch (e) {}
@@ -2597,13 +2994,15 @@
 
     function openModal(id) {
       if (id === 'alarmsModal') return switchTab('alerts');
+      if (id === 'teamSyncModal') return switchTab('account');
       document.getElementById(id).classList.add('open');
       if (id === 'dailyFilesModal') renderDailyFiles();
       if (id === 'alarmsModal') renderAlarmsLog();
       if (id === 'teamSyncModal') { renderStaffList(); renderImportBox(); refreshPushStatus(); }
     }
     function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
     }
 
     function getActivePatient() {
@@ -3673,6 +4072,7 @@
       renderAlarmLine();
       if (state.tab === 'dashboard') renderDashboard();
       if (state.tab === 'alerts') renderAlerts();
+      if (state.tab === 'account') renderAccount();
       if (BABY_TABS.includes(state.tab)) {
         if (!getActivePatient()) switchTab('home');
         else { renderBabyHead(); if (state.tab === 'info') renderInfo(); }
