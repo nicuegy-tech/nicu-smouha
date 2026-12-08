@@ -912,10 +912,6 @@
     .fld > label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
     .fld .hint { margin: 6px 0 0; }
     .fld-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .inp-unit { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
-    .inp-unit select { width: auto; }
-    .calc-warn { grid-column: 1 / -1; margin: 0; padding: 8px 10px; border-radius: 10px; background: #fef3c7; color: #92400e; font-size: .85rem; }
-    .calc-warn.bad { background: #fee2e2; color: #991b1b; }
     .sheet-sec { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
     .sheet-sec:first-child { margin-top: 0; }
     .tgl-list { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
@@ -1641,19 +1637,15 @@
           <div class="fld"><label for="medName">Medication *</label><input type="text" id="medName" placeholder="e.g. Meropenem" oninput="updateMedCalcPreview()" /></div>
           <div class="fld-row">
             <div class="fld"><label for="medDoseKg">Dose per kg *</label><input type="number" step="0.01" inputmode="decimal" id="medDoseKg" placeholder="e.g. 50" oninput="updateMedCalcPreview()" /></div>
-            <div class="fld"><label for="medUnit">Unit</label><select id="medUnit" onchange="onMedUnitChange()"><optgroup label="Per dose"><option value="mg/kg">mg/kg</option><option value="mcg/kg">mcg/kg</option><option value="units/kg">units/kg</option><option value="mEq/kg">mEq/kg</option></optgroup><optgroup label="Infusion"><option value="mcg/kg/min">mcg/kg/min</option><option value="mcg/kg/hr">mcg/kg/hr</option><option value="mg/kg/hr">mg/kg/hr</option><option value="units/kg/hr">units/kg/hr</option></optgroup></select></div>
+            <div class="fld"><label for="medUnit">Unit</label><select id="medUnit" onchange="updateMedCalcPreview()"><option value="mg/kg">mg/kg</option><option value="mcg/kg">mcg/kg</option><option value="units/kg">units/kg</option><option value="mEq/kg">mEq/kg</option></select></div>
           </div>
           <div class="fld-row">
             <div class="fld"><label for="medRoute">Route</label><select id="medRoute"><option value="IV">IV</option><option value="PO">PO</option><option value="IM">IM</option><option value="ETT">ETT</option></select></div>
-            <div class="fld"><label for="medFreq">Frequency</label><select id="medFreq" onchange="onMedFreqChange()"><option value="q24h">q24h</option><option value="q12h" selected>q12h</option><option value="q8h">q8h</option><option value="q6h">q6h</option><option value="STAT">STAT</option><option value="Continuous">Continuous</option></select></div>
+            <div class="fld"><label for="medFreq">Frequency</label><select id="medFreq" onchange="updateMedCalcPreview()"><option value="q24h">q24h</option><option value="q12h" selected>q12h</option><option value="q8h">q8h</option><option value="q6h">q6h</option><option value="STAT">STAT</option><option value="Continuous">Continuous</option></select></div>
           </div>
           <div class="fld-row">
-            <div class="fld" style="margin-bottom:0;"><label for="medConc"><span id="medConcLbl">Concentration</span> <span id="medConcUnit">(mg per mL)</span></label><div class="inp-unit"><input type="number" step="any" min="0" inputmode="decimal" id="medConc" placeholder="optional" oninput="updateMedCalcPreview()" /><select id="medConcU" aria-label="Concentration unit" onchange="updateMedCalcPreview()" style="display:none;"><option value="1000">mg/mL</option><option value="1">mcg/mL</option></select></div></div>
+            <div class="fld" style="margin-bottom:0;"><label for="medConc">Concentration <span id="medConcUnit">(mg per mL)</span></label><input type="number" step="any" min="0" inputmode="decimal" id="medConc" placeholder="optional" oninput="updateMedCalcPreview()" /></div>
             <div class="fld" style="margin-bottom:0;"><label for="medNotes">Dilution and notes</label><input type="text" id="medNotes" placeholder="e.g. Infuse over 30 min" oninput="recalcTpn()" /></div>
-          </div>
-          <div class="fld-row" id="medInfRow" style="display:none;margin-top:12px;">
-            <div class="fld" style="margin-bottom:0;"><label for="medInfVol">Final volume (mL)</label><input type="number" step="any" min="0" inputmode="decimal" id="medInfVol" placeholder="e.g. 24" oninput="updateMedCalcPreview()" /></div>
-            <div class="fld" style="margin-bottom:0;"><label for="medInfHrs">Syringe runs for</label><select id="medInfHrs" onchange="updateMedCalcPreview()"><option value="24">24 hours</option><option value="12">12 hours</option><option value="6">6 hours</option></select></div>
           </div>
         </div>
         <div class="of-res" id="medCalcPreview"></div>
@@ -2801,25 +2793,13 @@
     }
     function closeMedForm(silent) { closeModal('medModal'); }
     async function saveMedFromForm() {
-      { const pt0 = getActivePatient(), fq = document.getElementById('medFreq').value;
-        if (pt0 && String(fq).toLowerCase().startsWith('cont') && parseFloat(document.getElementById('medConc').value) > 0) {
-          const p = medInfusionPlan(pt0);
-          if (p.vol > 0 && p.diluent < 0) return showToastMessage('The final volume is smaller than the drug volume. Fix it before saving.');
-        } }
       // keep the volume with the order: it shows on the label and feeds the TPN meds volume
       const pt = getActivePatient(), conc = parseFloat(document.getElementById('medConc').value), dk = parseFloat(document.getElementById('medDoseKg').value);
       const notesEl = document.getElementById('medNotes'), freq = document.getElementById('medFreq').value;
       if (pt && conc > 0 && dk > 0 && !/draw\s/i.test(notesEl.value) && !/mL\/hr/i.test(notesEl.value)) {
         const unitBase = document.getElementById('medUnit').value.split('/')[0], dose = dk * pt.weight, f2 = x => String(+x.toFixed(2));
         const cont = String(freq).toLowerCase().startsWith('cont'), n = getIntervalScheduleConfig(freq).count, stat = String(freq).toLowerCase() === 'stat';
-        const cuEl = document.getElementById('medConcU'), cf = unitBase === 'mcg' && cuEl ? parseFloat(cuEl.value) || 1 : 1, cUnit = cf === 1000 ? 'mg/mL' : unitBase + '/mL';
-        let add;
-        if (cont) {
-          const p = medInfusionPlan(pt);
-          add = p.vol > 0 && p.diluent >= 0
-            ? `stock ${conc} ${cUnit}: draw ${f2(p.drugMl)} mL + ${f2(p.diluent)} mL diluent = ${f2(p.vol)} mL for ${p.hrs} h (final ${p.base === 'mcg' && p.finalConc >= 1000 ? String(+(p.finalConc / 1000).toPrecision(3)) + ' mg/mL' : String(+p.finalConc.toPrecision(3)) + ' ' + p.base + '/mL'}) · ${f2(p.rate)} mL/hr · ${f2(p.rate * 24)} mL/day`
-            : `${f2(p.rate)} mL/hr undiluted (${conc} ${cUnit}) · ${f2(p.rate * 24)} mL/day`;
-        } else add = `draw ${f2(dose / (conc * cf))} mL (${conc} ${cUnit})${stat ? '' : ` · ${f2(dose / (conc * cf) * n)} mL/day`}`;
+        const add = cont ? `${f2(dose / conc)} mL/hr (${conc} ${unitBase}/mL)` : `draw ${f2(dose / conc)} mL (${conc} ${unitBase}/mL)${stat ? '' : ` · ${f2(dose / conc * n)} mL/day`}`;
         notesEl.value = [notesEl.value.trim(), add].filter(Boolean).join(' · ');
       }
       await addMedication();
@@ -2873,7 +2853,7 @@
         </div>` : '';
       return `<div class="med ${pending ? 'pending' : ''} ${stopped ? 'stopped' : ''}">
         <div class="med-top"><div class="row-txt"><span class="row-main">${esc(m.name)} ${pill}</span><span class="row-sub">${sub}</span>${m.notes ? `<span class="row-sub">${esc(m.notes)}</span>` : ''}${who ? `<span class="row-who">${who}</span>` : ''}</div>
-          ${m.totalDose ? `<span class="med-dose">${esc(m.totalDose)}<small>${String(m.freq).toLowerCase().startsWith('cont') ? 'infusion' : 'per dose'}</small></span>` : ''}</div>
+          ${m.totalDose ? `<span class="med-dose">${esc(m.totalDose)}<small>per dose</small></span>` : ''}</div>
         ${actions}
       </div>`;
     }
@@ -4419,39 +4399,6 @@
       updateMedCalcPreview();
     }
 
-    const INF_UNITS = ['mcg/kg/min', 'mcg/kg/hr', 'mg/kg/hr', 'units/kg/hr'];
-    function onMedUnitChange() {
-      const u = document.getElementById('medUnit').value, f = document.getElementById('medFreq'), cu = document.getElementById('medConcU');
-      if (INF_UNITS.includes(u)) { f.value = 'Continuous'; if (cu) cu.value = u.startsWith('mcg') ? '1000' : '1'; }
-      else { if (String(f.value).toLowerCase().startsWith('cont')) f.value = 'q12h'; if (cu) cu.value = '1'; }
-      updateMedCalcPreview();
-    }
-    function onMedFreqChange() {
-      const u = document.getElementById('medUnit'), cont = String(document.getElementById('medFreq').value).toLowerCase().startsWith('cont');
-      if (!cont && INF_UNITS.includes(u.value)) u.value = u.value.split('/').slice(0, 2).join('/');
-      updateMedCalcPreview();
-    }
-    // Works out a continuous infusion: dose per hour, drug to draw from the stock, diluent, final concentration and pump rate.
-    function medInfusionPlan(pt) {
-      const unit = document.getElementById('medUnit').value, parts = unit.split('/');
-      const doseKg = parseFloat(document.getElementById('medDoseKg').value);
-      const base = parts[0], perMin = parts[2] === 'min';
-      const perHr = doseKg * pt.weight * (perMin ? 60 : 1);
-      const cuEl = document.getElementById('medConcU');
-      const factor = base === 'mcg' && cuEl ? parseFloat(cuEl.value) || 1 : 1;
-      const stock = parseFloat(document.getElementById('medConc').value);
-      const stockBase = stock * factor;
-      const vol = parseFloat(document.getElementById('medInfVol').value);
-      const hrs = parseFloat(document.getElementById('medInfHrs').value) || 24;
-      const stockUnit = factor === 1000 ? 'mg/mL' : base + '/mL';
-      const p = { base, perMin, perHr, stock, stockBase, stockUnit, vol, hrs, amount: perHr * hrs };
-      if (stockBase > 0) {
-        p.drugMl = p.amount / stockBase;
-        if (vol > 0) { p.diluent = vol - p.drugMl; p.finalConc = p.amount / vol; p.rate = vol / hrs; }
-        else p.rate = perHr / stockBase;
-      }
-      return p;
-    }
     function updateMedCalcPreview() {
       const pt = getActivePatient();
       const doseKg = parseFloat(document.getElementById('medDoseKg').value);
@@ -4459,12 +4406,6 @@
       const freq = document.getElementById('medFreq').value;
       const scheduleCfg = getIntervalScheduleConfig(freq);
       const box = document.getElementById('medCalcPreview');
-      const cont = String(freq).toLowerCase().startsWith('cont');
-      const unitBase = unit.split('/')[0];
-      const infRow = document.getElementById('medInfRow'); if (infRow) infRow.style.display = cont ? '' : 'none';
-      const cuSel = document.getElementById('medConcU'); if (cuSel) cuSel.style.display = unitBase === 'mcg' ? '' : 'none';
-      const cl = document.getElementById('medConcLbl'); if (cl) cl.textContent = cont ? 'Stock concentration' : 'Concentration';
-      const cu = document.getElementById('medConcUnit'); if (cu) cu.textContent = unitBase === 'mcg' ? '' : `(${unitBase} per mL)`;
 
       if (!pt) {
         box.innerHTML = `<p class="calc-empty">Choose a patient first to work out the dose.</p>`;
@@ -4474,44 +4415,27 @@
         box.innerHTML = `<p class="calc-empty">Enter the dose per kg. Weight: ${pt.weight} kg.</p>`;
         return;
       }
+      const unitBase = unit.split('/')[0];
+      const cu = document.getElementById('medConcUnit'); if (cu) cu.textContent = `(${unitBase} per mL)`;
       const dose = doseKg * pt.weight;
       const total = dose.toFixed(2);
       const conc = parseFloat((document.getElementById('medConc') || {}).value);
       const f2 = x => String(+x.toFixed(2));
-      const fc = x => String(+x.toPrecision(3));
+      const cont = String(freq).toLowerCase().startsWith('cont');
       const stat = String(freq).toLowerCase() === 'stat';
       const perDay = scheduleCfg.count;
-      const tile = (b, t) => `<div class="calc-res"><b>${b}</b><span>${t}</span></div>`;
-      let html = '', after = '';
+      let html = `<div class="calc-res"><b>${total} ${unitBase}</b><span>${cont ? 'per hour' : 'per dose'} · ${pt.weight} kg</span></div>`;
       if (cont) {
-        const p = medInfusionPlan(pt);
-        if (p.perMin) html += tile(`${f2(dose)} ${p.base}/min`, `per minute · ${pt.weight} kg`);
-        html += tile(`${f2(p.perHr)} ${p.base}/hr`, p.perMin ? 'per hour' : `per hour · ${pt.weight} kg`);
-        html += tile(p.base === 'mcg' && p.amount >= 1000 ? `${f2(p.amount / 1000)} mg` : `${f2(p.amount)} ${p.base}`, `drug for ${p.hrs} h`);
-        if (p.stockBase > 0) {
-          html += tile(`${f2(p.drugMl)} mL`, `draw from stock (${p.stock} ${p.stockUnit})`);
-          if (p.vol > 0 && p.diluent >= 0) {
-            html += tile(`${f2(p.diluent)} mL`, `diluent to make ${f2(p.vol)} mL`);
-            html += tile(p.base === 'mcg' && p.finalConc >= 1000 ? `${fc(p.finalConc / 1000)} mg/mL` : `${fc(p.finalConc)} ${p.base}/mL`, 'final concentration');
-          }
-          html += tile(`${f2(p.rate)} mL/hr`, p.vol > 0 ? 'pump rate' : 'pump rate (undiluted stock)');
-          if (p.vol > 0 && p.diluent < 0) after += `<p class="calc-warn bad">The final volume is smaller than the drug volume. Use at least ${f2(p.drugMl)} mL, or a stronger stock.</p>`;
-          else {
-            if (p.drugMl < 0.1) after += `<p class="calc-warn">Only ${f2(p.drugMl)} mL of stock: too small to measure well. Pre-dilute the stock first, then enter the new concentration.</p>`;
-            if (p.rate < 0.3) after += `<p class="calc-warn">The rate is under 0.3 mL/hr. Syringe pumps are less accurate this slow. Use a bigger final volume.</p>`;
-            if (p.vol > 0) after += `<p class="hint" style="margin:0;grid-column:1/-1;">Adds ${f2(p.rate * 24)} mL/day to the fluids (counted in TPN).</p>`;
-            else after += `<p class="hint" style="margin:0;grid-column:1/-1;">Add the final volume after dilution to get the diluent and the rate.</p>`;
-          }
-        } else after += `<p class="hint" style="margin:0;grid-column:1/-1;">Add the stock concentration to get the volume to draw and the pump rate.</p>`;
+        html += `<div class="calc-res"><b>${f2(dose * 24)} ${unitBase}</b><span>per day</span></div>`;
+        if (conc > 0) html += `<div class="calc-res"><b>${f2(dose / conc)} mL/hr</b><span>pump rate</span></div>`;
       } else {
-        html += tile(`${total} ${unitBase}`, `per dose · ${pt.weight} kg`);
-        html += tile(stat ? 'Once' : perDay + ' × day', esc(freq));
-        if (!stat) html += tile(`${f2(dose * perDay)} ${unitBase}`, 'per day');
-        const cf = unitBase === 'mcg' && cuSel ? parseFloat(cuSel.value) || 1 : 1;
-        if (conc > 0) html += tile(`${f2(dose / (conc * cf))} mL`, 'to draw up per dose');
-        else after += '<p class="hint" style="margin:0;grid-column:1/-1;">Add the concentration to see the volume to draw up.</p>';
+        html += `<div class="calc-res"><b>${stat ? 'Once' : perDay + ' × day'}</b><span>${esc(freq)}</span></div>`;
+        if (!stat) html += `<div class="calc-res"><b>${f2(dose * perDay)} ${unitBase}</b><span>per day</span></div>`;
+        if (conc > 0) {
+          html += `<div class="calc-res"><b>${f2(dose / conc)} mL</b><span>to draw up per dose</span></div>`;
+        }
       }
-      box.innerHTML = `<div class="calc-out">${html}${after}</div>`;
+      box.innerHTML = `<div class="calc-out">${html}</div>${cont && !(conc > 0) ? '<p class="hint" style="margin:8px 0 0;">For a continuous drug, the dose per kg is per hour. Add the concentration to get the pump rate.</p>' : (!(conc > 0) ? '<p class="hint" style="margin:8px 0 0;">Add the concentration to see the volume to draw up.</p>' : '')}`;
     }
 
     let editingMedId = null;
@@ -4542,7 +4466,7 @@
       document.getElementById('medName').value = '';
       document.getElementById('medDoseKg').value = '';
       document.getElementById('medNotes').value = '';
-      if (document.getElementById('medConc')) document.getElementById('medConc').value = ''; if (document.getElementById('medInfVol')) document.getElementById('medInfVol').value = '';
+      if (document.getElementById('medConc')) document.getElementById('medConc').value = '';
       document.getElementById('medFormTitle').textContent = 'New medication order';
       document.getElementById('cancelEditMedBtn').style.display = 'none';
       document.getElementById('saveMedSubmitBtn').textContent = 'Save order';
@@ -4565,8 +4489,8 @@
         return showToastMessage('Please enter Medication Name and Dose/kg.');
       }
 
-      const unitBase = unit.split('/')[0], perTime = unit.split('/')[2];
-      const totalDose = (doseKg * pt.weight).toFixed(2) + ' ' + unitBase + (perTime ? '/' + perTime : '');
+      const unitBase = unit.split('/')[0];
+      const totalDose = (doseKg * pt.weight).toFixed(2) + ' ' + unitBase;
 
       if (editingMedId) {
         const existing = pt.meds.find(x => x.id === editingMedId);
@@ -4612,7 +4536,7 @@
       document.getElementById('medName').value = '';
       document.getElementById('medDoseKg').value = '';
       document.getElementById('medNotes').value = '';
-      if (document.getElementById('medConc')) document.getElementById('medConc').value = ''; if (document.getElementById('medInfVol')) document.getElementById('medInfVol').value = '';
+      if (document.getElementById('medConc')) document.getElementById('medConc').value = '';
       updateMedCalcPreview();
       lastTpnBudgetKey = '';
       renderAll();
