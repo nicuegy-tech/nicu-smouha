@@ -1579,6 +1579,18 @@
       .auth-logo { display: block; } .auth-card { margin: 24px 16px !important; width: auto; flex: 1 1 auto; max-width: 420px; padding: 28px 22px 24px !important; }
       .auth { padding: 0 0 env(safe-area-inset-bottom); }
     }
+    /* One horizontal rhythm for every page: same gutter left and right, header aligned with content */
+    :root { --maxw: 1180px; }
+    @media (max-width: 760px) { :root { --gut: 16px; } }
+    @media (min-width: 761px) and (max-width: 1099px) { :root { --gut: 24px; } .container { max-width: none !important; margin: 0 !important; padding-left: var(--gut) !important; padding-right: var(--gut) !important; } }
+    @media (min-width: 1100px) {
+      :root { --gut: max(32px, calc((100vw - var(--sb-w) - var(--maxw)) / 2)); }
+      .container { margin: 0 0 0 var(--sb-w) !important; max-width: none !important; padding: 24px var(--gut) 110px !important; }
+      .cta-bar { padding-left: var(--gut) !important; padding-right: var(--gut) !important; }
+      .btn-cta { max-width: var(--maxw); }
+      header#appHeader { padding-left: var(--gut) !important; padding-right: calc(var(--gut) - 8px) !important; }
+    }
+    @media (max-width: 760px) { .container { padding-left: var(--gut) !important; padding-right: var(--gut) !important; } header#appHeader { padding-left: 6px !important; padding-right: 6px !important; } }
   </style>
 </head>
 <body>
