@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     /* Design system tokens & responsive layout styles */
     :root {
@@ -1344,7 +1344,7 @@
     .al-unmute[hidden] { display: none !important; }
 
     /* ===== Clinic design layer (Pre Clinic style) ===== */
-    :root { --cl-teal: #2e8b7a; --cl-teal-d: #23705f; --cl-teal-l: #e7f3f0; --cl-amber: #f5b301; --cl-rose: #f0457a; --cl-blue: #1e88f2; --cl-bg: #f4f5f7; --cl-r: 18px; }
+    :root { --cl-teal: #1f7a6c; --cl-teal-d: #23705f; --cl-teal-l: #e7f3f0; --cl-amber: #f5b301; --cl-rose: #f0457a; --cl-blue: #1e88f2; --cl-bg: #f4f5f7; --cl-r: 18px; }
     body { background: var(--cl-bg); }
     .sidebar { background: #fff; }
     .sb-item { border-radius: 12px; transition: background .2s, color .2s, transform .15s; }
@@ -1437,61 +1437,38 @@
     .sec { margin: 24px 0 10px !important; }
     .fb-chips, .chips { margin: 12px 0 16px !important; }
 
-    /* 1 — Minimal white */
-    [data-theme="1"] { --acc: #0f766e; --acc0: #111827; --ink2: #4b5563; --line: #e5e7eb; --cl-teal: #0f766e; --cl-teal-d: #115e59; --cl-teal-l: #f0fdfa; --cl-bg: #ffffff; --cl-r: 10px; }
-    [data-theme="1"] body { background: #fff; }
-    [data-theme="1"] .hero { background: none !important; color: #111827; padding: 0 !important; border-radius: 0 !important; animation: none; }
-    [data-theme="1"] .hero h1 { color: #111827; font-size: 1.6rem; font-weight: 700; } [data-theme="1"] .hero p, [data-theme="1"] .hero-crumb { color: #6b7280; opacity: 1; }
-    [data-theme="1"] .hero-art { display: none; }
-    [data-theme="1"] .hero-btn { background: #0f766e; color: #fff; }
-    [data-theme="1"] .group, [data-theme="1"] .stat, [data-theme="1"] .hs-item, [data-theme="1"] .med, [data-theme="1"] .calc-card, [data-theme="1"] .of, [data-theme="1"] .dept-card, [data-theme="1"] .dov-chart, [data-theme="1"] .dov-list { box-shadow: none !important; border: 1px solid #e5e7eb !important; }
-    [data-theme="1"] .hs-item::before, [data-theme="1"] .dept-card { border-top-width: 1px !important; }
-    [data-theme="1"] .hs-item::before { display: none; }
-    [data-theme="1"] .hs-item .hs-ic { background: #f3f4f6 !important; color: #374151 !important; }
-    [data-theme="1"] .sb-item.active { background: #f0fdfa !important; color: #0f766e !important; box-shadow: none !important; }
-    [data-theme="1"] .sb-item.active svg { color: #0f766e; }
-    [data-theme="1"] .sidebar { border-right: 1px solid #e5e7eb; }
-    [data-theme="1"] .search { border: 1px solid #e5e7eb !important; }
 
-    /* 2 — Clinical compact */
-    [data-theme="2"] { --acc: #1d4ed8; --acc0: #0f172a; --ink2: #475569; --line: #e2e8f0; --cl-teal: #1d4ed8; --cl-teal-d: #1e40af; --cl-teal-l: #eff6ff; --cl-bg: #f8fafc; --cl-r: 8px; }
-    [data-theme="2"] body { font-size: 14px; }
-    [data-theme="2"] .hero { background: #fff !important; color: #0f172a; border: 1px solid #e2e8f0; padding: 16px 20px !important; border-radius: 8px !important; }
-    [data-theme="2"] .hero h1 { color: #0f172a; font-size: 1.25rem; font-weight: 600; margin: 2px 0; } [data-theme="2"] .hero p, [data-theme="2"] .hero-crumb { color: #64748b; opacity: 1; margin-bottom: 10px; }
-    [data-theme="2"] .hero-art { display: none; } [data-theme="2"] .hero-btn { background: #1d4ed8; color: #fff; padding: 7px 14px; }
-    [data-theme="2"] .group, [data-theme="2"] .stat, [data-theme="2"] .hs-item, [data-theme="2"] .med, [data-theme="2"] .calc-card, [data-theme="2"] .of, [data-theme="2"] .dept-card, [data-theme="2"] .dov-chart, [data-theme="2"] .dov-list { box-shadow: none !important; border: 1px solid #e2e8f0 !important; border-radius: 8px !important; }
-    [data-theme="2"] .hs-item { padding: 12px 14px !important; } [data-theme="2"] .hs-item::before { display: none; }
-    [data-theme="2"] .hs-item .hs-num { font-size: 24px !important; } [data-theme="2"] .hs-item .hs-ic { width: 34px; height: 34px; background: #eff6ff !important; color: #1d4ed8 !important; }
-    [data-theme="2"] .group > * { padding-top: 8px; padding-bottom: 8px; }
-    [data-theme="2"] .sb-item { min-height: 40px; font-size: 14px; }
-    [data-theme="2"] .sb-item.active { background: #eff6ff !important; color: #1d4ed8 !important; box-shadow: inset 3px 0 0 #1d4ed8 !important; border-radius: 6px; }
-    [data-theme="2"] .sb-item.active svg { color: #1d4ed8; }
-    [data-theme="2"] .group, [data-theme="2"] .hs-item, [data-theme="2"] .dept-card, [data-theme="2"] .stat, [data-theme="2"] .tab-pane.active { animation: none !important; }
 
-    /* 3 — Soft cards (calm version of the reference) */
-    [data-theme="3"] { --acc: #2e8b7a; --acc0: #1f2937; --ink2: #4b5563; --line: #eceef1; --cl-teal: #2e8b7a; --cl-teal-d: #23705f; --cl-teal-l: #e9f4f1; --cl-bg: #f4f5f7; }
-    [data-theme="3"] .hero { background: #fff !important; background-image: none !important; color: #1f2937; padding: 22px 26px !important; }
-    [data-theme="3"] .hero h1 { color: #1f2937; font-size: 1.5rem; } [data-theme="3"] .hero p, [data-theme="3"] .hero-crumb { color: #6b7280; opacity: 1; }
-    [data-theme="3"] .hero-btn { background: #2e8b7a; color: #fff; }
-    [data-theme="3"] .hero-art { opacity: .9; } [data-theme="3"] .hero-art g, [data-theme="3"] .hero-art circle { stroke: #2e8b7a !important; } [data-theme="3"] .hero-art circle[fill^="rgba"] { fill: #e9f4f1 !important; stroke: none !important; }
-    [data-theme="3"] .hs-item .hs-ic { background: #e9f4f1 !important; color: #2e8b7a !important; } [data-theme="3"] .hs-item.warn .hs-ic { background: #fef3c7 !important; color: #b45309 !important; } [data-theme="3"] .hs-item.crit .hs-ic { background: #fee2e2 !important; color: #b91c1c !important; }
-    [data-theme="3"] .hs-item::before { display: none; } [data-theme="3"] .hs-item .hs-num { color: #1f2937 !important; } [data-theme="3"] .hs-item.warn .hs-num { color: #b45309 !important; } [data-theme="3"] .hs-item.crit .hs-num { color: #b91c1c !important; }
-    [data-theme="3"] .dept-card { border-top: 0 !important; }
+    /* Final style: soft cards + dark sidebar */
+    :root { --acc: #1f7a6c; --acc0: #1f2937; --ink2: #4b5563; --line: #e6e8ec; --cl-teal: #1f7a6c; --cl-teal-d: #17624f; --cl-teal-l: #e8f3f0; --cl-bg: #f4f5f7; --primary: #1f7a6c; --primary-dark: #17624f; --primary-light: #e8f3f0; }
+    :root .hero { background: #fff !important; background-image: none !important; color: #1f2937; padding: 22px 26px !important; }
+    :root .hero h1 { color: #1f2937; font-size: 1.5rem; } :root .hero p, :root .hero-crumb { color: #6b7280; opacity: 1; }
+    :root .hero-btn { background: #1f7a6c; color: #fff; }
+    :root .hero-art { opacity: .9; } :root .hero-art g, :root .hero-art circle { stroke: #1f7a6c !important; } :root .hero-art circle[fill^="rgba"] { fill: #e9f4f1 !important; stroke: none !important; }
+    :root .hs-item .hs-ic { background: #e9f4f1 !important; color: #1f7a6c !important; } :root .hs-item.warn .hs-ic { background: #fef3c7 !important; color: #b45309 !important; } :root .hs-item.crit .hs-ic { background: #fee2e2 !important; color: #b91c1c !important; }
+    :root .hs-item::before { display: none; } :root .hs-item .hs-num { color: #1f2937 !important; } :root .hs-item.warn .hs-num { color: #b45309 !important; } :root .hs-item.crit .hs-num { color: #b91c1c !important; }
+    :root .dept-card { border-top: 0 !important; }
 
-    /* 4 — Dark sidebar */
-    [data-theme="4"] { --acc: #0f3d40; --acc0: #0f172a; --ink2: #475569; --line: #e2e8f0; --cl-teal: #0f3d40; --cl-teal-d: #0a2c2e; --cl-teal-l: #e7efef; --cl-bg: #f6f7f9; }
-    [data-theme="4"] .sidebar { background: #0f2a2e !important; color: #c9d6d7; border-right: 0; }
-    [data-theme="4"] .sidebar .sb-item { color: #b6c6c8; } [data-theme="4"] .sidebar .sb-section { color: #6f8a8d; }
-    [data-theme="4"] .sidebar .sb-item:not(.active):hover { background: rgba(255,255,255,.06) !important; }
-    [data-theme="4"] .sidebar .sb-item.active { background: rgba(255,255,255,.12) !important; color: #fff !important; box-shadow: none !important; }
-    [data-theme="4"] .sidebar .dr-who strong, [data-theme="4"] .sidebar .sb-dept-name { color: #fff; } [data-theme="4"] .sidebar #umRole, [data-theme="4"] .sidebar .dr-date { color: #9fb3b5; }
-    [data-theme="4"] .sidebar .sb-dept { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; color: #fff; }
-    [data-theme="4"] .sidebar .sb-dept-lbl, [data-theme="4"] .sidebar .sb-dept-foot { color: #8aa3a6; } [data-theme="4"] .sidebar .sb-req { color: #9fe0d2; }
-    [data-theme="4"] .sidebar .dr-head { border-color: rgba(255,255,255,.08); }
-    [data-theme="4"] .hero { background: #0f2a2e !important; }
-    [data-theme="4"] .hs-item::before { display: none; } [data-theme="4"] .hs-item .hs-ic { background: #e7efef !important; color: #0f3d40 !important; } [data-theme="4"] .hs-item .hs-num { color: #0f172a !important; }
-    [data-theme="4"] .hs-item.warn .hs-num { color: #b45309 !important; } [data-theme="4"] .hs-item.crit .hs-num { color: #b91c1c !important; }
-    [data-theme="4"] .group, [data-theme="4"] .stat, [data-theme="4"] .hs-item, [data-theme="4"] .med, [data-theme="4"] .dept-card, [data-theme="4"] .dov-chart, [data-theme="4"] .dov-list { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+    
+    :root .sidebar { background: #0f2a2e !important; color: #c9d6d7; border-right: 0; }
+    :root .sidebar .sb-item { color: #b6c6c8; } :root .sidebar .sb-section { color: #6f8a8d; }
+    :root .sidebar .sb-item:not(.active):hover { background: rgba(255,255,255,.06) !important; }
+    :root .sidebar .sb-item.active { background: rgba(255,255,255,.12) !important; color: #fff !important; box-shadow: none !important; }
+    :root .sidebar .dr-who strong, :root .sidebar .sb-dept-name { color: #fff; } :root .sidebar #umRole, :root .sidebar .dr-date { color: #9fb3b5; }
+    :root .sidebar .sb-dept { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; color: #fff; }
+    :root .sidebar .sb-dept-lbl, :root .sidebar .sb-dept-foot { color: #8aa3a6; } :root .sidebar .sb-req { color: #9fe0d2; }
+    :root .sidebar .dr-head { border-color: rgba(255,255,255,.08); }
+    :root { --font: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    html, body, button, input, select, textarea { font-family: var(--font) !important; }
+    body { -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+    .hs-num, .stat-val, .dept-num, .dn-num, .calc-res b, .med-dose, td { font-variant-numeric: tabular-nums; }
+    @media (max-width: 700px) {
+      .hero { padding: 18px !important; } .hero h1 { font-size: 1.25rem !important; } .hero p { font-size: .9rem; margin-bottom: 12px; }
+      .hs-item .hs-ic { display: none !important; } .hs-item { padding: 12px !important; } .hs-item .hs-lbl { font-size: 12px; line-height: 1.3; }
+      .page-hdr { margin-bottom: 12px !important; }
+      .page-hdr:not(:has(.sub)) { display: none; }
+    }
+    .hero-crumb:empty { display: none; }
   </style>
 </head>
 <body>
@@ -2089,16 +2066,11 @@
     function isAdmin() { return isAdminP(currentProfile); }
     // --- DEPARTMENTS ---
     let DEPTS = [['nicu', 'NICU'], ['picu', 'PICU'], ['leukemia', 'Leukemia'], ['surgery', 'Surgery'], ['nephrology', 'Nephrology'], ['palliative', 'Palliative care']]
-      .map(([id, name], i) => ({ id, name, sort: i + 1, color: ['#2e8b7a', '#1e88f2', '#a855f7', '#f0457a', '#f59e0b', '#64748b'][i] }));
+      .map(([id, name], i) => ({ id, name, sort: i + 1, color: ['#1f7a6c', '#1e88f2', '#a855f7', '#f0457a', '#f59e0b', '#64748b'][i] }));
     const DEPT_KEY = 'nicuDept';
-    (function () {
-      let t = null;
-      try { const q = new URLSearchParams(location.search).get('theme'); if (q) { localStorage.setItem('nicuTheme', q); } t = localStorage.getItem('nicuTheme'); } catch (e) {}
-      document.documentElement.dataset.theme = ['1', '2', '3', '4'].includes(t) ? t : '3';
-    })();
     function deptName(id) { const d = DEPTS.find(x => x.id === id); return d ? d.name : (id || ''); }
     function deptOf(id) { return DEPTS.find(x => x.id === id) || null; }
-    function deptColor(id) { const d = deptOf(id); return (d && d.color) || '#2e8b7a'; }
+    function deptColor(id) { const d = deptOf(id); return (d && d.color) || '#1f7a6c'; }
     function activeDepts() { return DEPTS.filter(d => d.active !== false); }
     function shade(hex, f) { const n = parseInt(String(hex).replace('#', ''), 16); if (isNaN(n)) return hex; const c = x => Math.max(0, Math.min(255, Math.round(x))); const r = n >> 16, g = (n >> 8) & 255, b = n & 255; const m = f < 0 ? 1 + f : 1 - f, t = f < 0 ? 0 : 255 * f; return '#' + [r, g, b].map(v => c(v * m + t).toString(16).padStart(2, '0')).join(''); }
     function grantDepts() { const now = Date.now(); return (state.grants || []).filter(g => new Date(g.expires_at).getTime() > now).map(g => g.department); }
@@ -2205,7 +2177,7 @@
           <button class="btn btn-secondary" type="button" onclick="decideAccess('${esc(r.id)}', false)">Deny</button>
           <button class="btn btn-primary" type="button" onclick="decideAccess('${esc(r.id)}', true)">Approve</button></div>`).join('')}</div>` : '';
       const cards = DEPTS.map(d => { const s0 = deptStats[d.id] || {}; return `
-        <button type="button" class="dept-card" style="--dc:${esc(d.color || '#2e8b7a')}" onclick="openDeptSheet('${esc(d.id)}')">
+        <button type="button" class="dept-card" style="--dc:${esc(d.color || '#1f7a6c')}" onclick="openDeptSheet('${esc(d.id)}')">
           <span class="dept-top"><span class="dept-name"><i class="dept-dot" style="background:${esc(d.color)}"></i>${esc(d.name)}</span>${d.active === false ? '<span class="tag">Hidden</span>' : '<span class="tag info">Manage</span>'}</span>
           <span class="dept-num">${s0.patients || 0}<small>patients</small></span>
           <span class="dept-tags"><span class="dept-ring">${s0.staff || 0} staff</span>${s0.pending ? `<span class="tag warn">${s0.pending} to accept</span>` : ''}${s0.alarms ? `<span class="tag crit">${s0.alarms} alarm${s0.alarms > 1 ? 's' : ''}</span>` : ''}</span>
@@ -2219,13 +2191,13 @@
     }
     const CALC_LIST = [['dose', 'Dose'], ['inf', 'Infusion'], ['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN'], ['kcal', 'Calories'], ['na', 'Sodium'], ['blood', 'Blood'], ['age', 'Age / GA']];
     function openDeptSheet(id) {
-      const d = id ? deptOf(id) : { id: '', name: '', color: '#2e8b7a', calcs: null, handover_template: '', active: true };
+      const d = id ? deptOf(id) : { id: '', name: '', color: '#1f7a6c', calcs: null, handover_template: '', active: true };
       if (!d) return;
       const staff = (usersCache || []).filter(u => u.approved && !u.removed_at).sort((a, b) => personName(a).localeCompare(personName(b)));
       const calcOn = Array.isArray(d.calcs) ? d.calcs : CALC_LIST.map(x => x[0]);
       openSheet(id ? d.name : 'Add department', `
         <div class="fld-row"><div class="fld"><label for="dpName">Name *</label><input id="dpName" type="text" maxlength="40" value="${esc(d.name)}"></div>
-          <div class="fld"><label for="dpColor">Color</label><input id="dpColor" type="color" value="${esc(d.color || '#2e8b7a')}" style="height:46px;padding:4px;"></div></div>
+          <div class="fld"><label for="dpColor">Color</label><input id="dpColor" type="color" value="${esc(d.color || '#1f7a6c')}" style="height:46px;padding:4px;"></div></div>
         ${id ? `<div class="tgl-list"><label class="tgl"><span class="tgl-txt"><strong>Active</strong><span>Hidden departments can’t be opened or chosen</span></span><input type="checkbox" id="dpActive" ${d.active !== false ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label></div>` : ''}
         <div class="sheet-sec">Who has access</div>
         ${staff.length ? `<div class="tgl-list" id="dpStaff">${staff.map(u => `<label class="tgl"><span class="tgl-txt"><strong>${esc(personName(u))}</strong><span>${esc(titleLabel(u) || '')}</span></span><input type="checkbox" data-k="${esc(u.id)}" ${id && deptsOfP(u).includes(id) ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label>`).join('')}</div>` : '<p class="hint">No staff yet.</p>'}
@@ -3118,7 +3090,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
       const hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
       const head = `
         <div class="hero">
-          <div class="hero-txt"><span class="hero-crumb">${esc(deptName(state.dept))} · ${esc(today)}</span>
+          <div class="hero-txt"><span class="hero-crumb">${esc([deptName(state.dept), today].filter(Boolean).join(" · "))}</span>
             <h1>${hi}, ${esc(myDisplayName())}</h1>
             <p>${pend.length || alarmsOpen.length ? `You have ${pend.length} order${pend.length === 1 ? '' : 's'} to accept and ${alarmsOpen.length} open alarm${alarmsOpen.length === 1 ? '' : 's'}.` : 'Everything is calm in the unit right now.'}</p>
             <div class="hero-act"><button type="button" class="hero-btn" onclick="openAddBaby()">Add patient</button></div></div>
