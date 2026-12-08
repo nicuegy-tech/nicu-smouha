@@ -1516,6 +1516,21 @@
     .nt-btn { border: 1px solid #e3e6ea; background: #fff; font: inherit; font-size: 13px; font-weight: 600; border-radius: 9px; padding: 8px 12px; cursor: pointer; color: #374151; min-height: 36px; }
     .nt-btn.primary { background: var(--cl-teal); border-color: var(--cl-teal); color: #fff; }
     @media (max-width: 700px) { .nt-menu { position: fixed; left: 12px; right: 12px; width: auto; top: calc(var(--hdr-h, 56px) + var(--sat, 0px) + 6px); } }
+    .pf-menu { width: 290px !important; }
+    .pf-who > span { font-size: 12px !important; color: #6b7280; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .pf-who .dr-sync { font-size: 12px; padding: 0; background: none; border: 0; }
+    .pf-who .tag.adm { margin-left: 2px; }
+    .pf-tags { display: none !important; }
+    .pf-sep { height: 1px; background: #eef0f2; margin: 6px 4px; }
+    .pf-lbl { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #9aa3ad; padding: 4px 10px 2px; }
+    .pf-cur { background: #f4f5f7; } .pf-cur:disabled { cursor: default; color: #1f2937; opacity: 1; }
+    .pf-chg { font-size: 12px; font-weight: 600; color: var(--cl-teal-d); }
+    .pf-dlist { padding: 2px 0 2px 28px; }
+    .pf-item.sm { min-height: 36px; padding: 7px 10px; font-size: 13px; }
+    .pf-item.sm.on { font-weight: 600; color: var(--cl-teal-d); }
+    .pf-item.muted { color: #6b7280; font-size: 12.5px; }
+    .pf-tick { margin-left: auto; }
+    .pf-foot { display: contents; }
   </style>
 </head>
 <body>
@@ -1533,7 +1548,7 @@
       </div>
       <div id="authPendingBox" class="alert-box" style="display:none;margin-bottom:10px;background:var(--warning-light);border:1px solid #fcd34d;">
         ⏳ Your account is waiting for admin approval. You will be able to open patient files once an admin approves it.
-        <div style="margin-top:8px;"><button class="icon-btn" type="button" onclick="signOut()" aria-label="Sign out" title="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        <div style="margin-top:8px;"><button class="icon-btn" type="button" onclick="confirmSignOut()" aria-label="Sign out" title="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
         <button class="btn btn-sm btn-primary" type="button" onclick="bootAfterLogin()">↻ Check again</button></div>
       </div>
       <div id="authForms">
@@ -1592,9 +1607,15 @@
         <svg class="pf-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="pf-menu" id="pfMenu" role="menu" hidden>
-        <div class="pf-head"><span class="dr-av pf-av lg" id="pfAv2">—</span><span class="pf-who"><strong id="pfName2">—</strong><span id="umRole"></span></span></div>
-        <div class="pf-tags"><span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></div>
-        <div class="pf-foot"><button type="button" role="menuitem" class="pf-item" onclick="togglePf(false);switchTab('account')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account settings</button></div><button type="button" role="menuitem" class="pf-item danger" onclick="togglePf(false);signOut()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button></div>
+        <div class="pf-head"><span class="dr-av pf-av lg" id="pfAv2">—</span><span class="pf-who"><strong id="pfName2">—</strong><span><span id="umRole"></span> · <span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></span></span></div>
+        <div class="pf-sep"></div>
+        <div class="pf-lbl">Department</div>
+        <div id="pfDept"></div>
+        <div class="pf-sep"></div>
+        <button type="button" role="menuitem" class="pf-item" onclick="togglePf(false);switchTab('account')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account settings</button>
+        <button type="button" role="menuitem" class="pf-item" onclick="togglePf(false);switchTab('account')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/><path d="M3 6.5A9 9 0 0 1 5.5 3M21 6.5A9 9 0 0 0 18.5 3"/></svg><span style="flex:1">Phone alerts</span><span class="spill" id="pfPush">…</span></button>
+        <div class="pf-sep"></div>
+        <button type="button" role="menuitem" class="pf-item danger" onclick="confirmSignOut()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button>
       </div>
     </div>
   </header>
@@ -1704,7 +1725,7 @@
         This phone has <strong id="importOldCount">0</strong> patient file(s) from the old version of the app (saved only on this phone).
         <div style="margin-top:8px;"><button class="btn btn-sm btn-primary" type="button" onclick="importOldLocalData()">Upload them to the server</button></div>
       </div>
-      <div style="margin-top:18px;display:flex;justify-content:flex-end;"><button class="icon-btn danger" type="button" onclick="signOut()" aria-label="Sign out" title="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;"><button class="icon-btn danger" type="button" onclick="confirmSignOut()" aria-label="Sign out" title="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
       <div hidden><span id="acctInfo"></span><span id="syncDiagnosticBox"></span><div id="adminPanel"></div></div>
     </div>
 
@@ -2146,15 +2167,38 @@
           <button type="button" class="nt-btn primary" onclick="toggleNt(false);switchTab('alerts')">View all activity</button>
         </div>`;
     }
+    let pfDeptOpen = false;
+    function drawPfExtras() {
+      const box = document.getElementById('pfDept');
+      if (box) {
+        const mine = myDepts(), multi = mine.length > 1;
+        const ico = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M12 8v4M10 10h4"/></svg>';
+        box.innerHTML = `<button type="button" class="pf-item pf-cur" ${multi ? 'onclick="pfDeptOpen=!pfDeptOpen;drawPfExtras()"' : 'disabled'} aria-expanded="${pfDeptOpen}">${ico}<span style="flex:1">${esc(deptName(state.dept) || '—')}</span>${multi ? `<span class="pf-chg">${pfDeptOpen ? 'Close' : 'Change'}</span>` : ''}</button>`
+          + (multi && pfDeptOpen ? `<div class="pf-dlist">${mine.map(id => `<button type="button" role="menuitemradio" aria-checked="${id === state.dept}" class="pf-item sm ${id === state.dept ? 'on' : ''}" onclick="pfDeptOpen=false;togglePf(false);setDept('${esc(id)}')">${esc(deptName(id))}${id === state.dept ? '<span class="pf-tick">✓</span>' : ''}</button>`).join('')}</div>` : '')
+          + `<button type="button" class="pf-item sm muted" onclick="togglePf(false);openAccessRequest()">Request access to another department</button>`;
+      }
+      const pp = document.getElementById('pfPush');
+      if (pp) (async () => {
+        let on = false;
+        try { if (pushSupported && Notification.permission === 'granted') { const reg = swRegistration || await navigator.serviceWorker.getRegistration(); on = !!(reg && await reg.pushManager.getSubscription()); } } catch (e) {}
+        pp.textContent = on ? 'On' : 'Off'; pp.className = 'spill ' + (on ? 'ok' : 'off');
+      })();
+    }
+    async function confirmSignOut() {
+      togglePf(false);
+      const ok = await uiDialog({ title: 'Sign out of this phone?', body: `Alarms${state.dept ? ' from ' + deptName(state.dept) : ''} will stop ringing on this phone until you sign in again.`, ok: 'Sign out', cancel: 'Stay signed in', danger: true });
+      if (ok) signOut();
+    }
     function togglePf(open) {
       const m = document.getElementById('pfMenu'), b = document.getElementById('pfBtn');
       if (!m) return;
       const show = open === undefined ? m.hidden : open;
       if (show) toggleNt(false);
+      if (show) drawPfExtras();
       if (show) { const a = document.getElementById('avatarInitials'), n = document.getElementById('umName'); document.getElementById('pfAv2').textContent = a ? a.textContent : ''; document.getElementById('pfName2').textContent = n ? n.dataset.full || n.textContent : ''; }
       m.hidden = !show; b.setAttribute('aria-expanded', String(show));
     }
-    document.addEventListener('click', e => { const w = document.getElementById('pfWrap'); if (w && !w.contains(e.target)) togglePf(false); const n = document.getElementById('ntWrap'); if (n && !n.contains(e.target) && !(e.target.closest && e.target.closest('.nt-ack'))) toggleNt(false); });
+    document.addEventListener('click', e => { if (!e.target.isConnected) return; const w = document.getElementById('pfWrap'); if (w && !w.contains(e.target)) togglePf(false); const n = document.getElementById('ntWrap'); if (n && !n.contains(e.target) && !(e.target.closest && e.target.closest('.nt-ack'))) toggleNt(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { togglePf(false); toggleNt(false); } });
     // --- DEPARTMENTS ---
     let DEPTS = [['nicu', 'NICU'], ['picu', 'PICU'], ['leukemia', 'Leukemia'], ['surgery', 'Surgery'], ['nephrology', 'Nephrology'], ['palliative', 'Palliative care']]
