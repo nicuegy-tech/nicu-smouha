@@ -104,7 +104,12 @@ Deno.serve(async (req) => {
       ? await db.from("profiles").select("id, departments, approved, removed_at").in("id", ids)
       : { data: [], error: null };
     if (pErr) throw pErr;
-    const deptsOf = new Map((profs ?? []).filter((p) => p.approved && !p.removed_at).map((p) => [p.id, p.departments ?? []]));
+    const deptsOf = new Map((profs ?? []).filter((p) => p.approved && !p.removed_at).map((p) => [p.id, [...(p.departments ?? [])]]));
+    // temporary access granted by an admin also rings
+    const { data: grants } = ids.length
+      ? await db.from("dept_grants").select("user_id, department").in("user_id", ids).gt("expires_at", new Date().toISOString())
+      : { data: [] };
+    for (const g of grants ?? []) deptsOf.get(g.user_id)?.push(g.department);
     const subs: Sub[] = (rows ?? []).filter((r) => deptsOf.has(r.user_id))
       .map((r) => ({ id: r.id, endpoint: r.endpoint, p256dh: r.p256dh, auth: r.auth, depts: deptsOf.get(r.user_id) as string[] }));
 
