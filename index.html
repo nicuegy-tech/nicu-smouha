@@ -1397,6 +1397,27 @@
     .modal-card { overflow: clip !important; }
     .modal-card > .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
     .modal-card > .modal-hdr, .modal-card > .modal-foot { flex: none; }
+    .spill.bad { background: #fef2f2; color: #b91c1c; } .spill.wait { background: #fffbeb; color: #b45309; }
+    .dept-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: var(--dc); background: color-mix(in srgb, var(--dc) 12%, #fff); }
+    .dept-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--cl-teal); margin-right: 8px; vertical-align: 1px; }
+    .sb-dept { border-left: 4px solid var(--cl-teal) !important; }
+    .sb-dept-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 2px 10px 6px; font-size: .72rem; color: var(--muted); }
+    .sb-req { border: 0; background: none; color: var(--cl-teal-d); font: inherit; font-weight: 600; cursor: pointer; padding: 2px 0; margin-left: auto; }
+    .sb-req:hover { text-decoration: underline; }
+    .dov { display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin-bottom: 18px; }
+    .dov-chart, .dov-list { background: #fff; border-radius: var(--cl-r); padding: 18px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.04); animation: clRise .45s ease both; }
+    .donut { width: 180px; height: 180px; display: block; margin: 4px auto 10px; }
+    .dn-seg { transition: stroke-dasharray .8s ease; animation: dnIn .9s ease both; }
+    .dn-num { font-size: 26px; font-weight: 800; fill: #0f172a; } .dn-lbl { font-size: 11px; fill: #64748b; }
+    .dov-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .8rem; color: #475569; }
+    .dov-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+    .dov-list { display: flex; flex-direction: column; gap: 8px; }
+    .dov-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--dc) 7%, #fff); border-left: 4px solid var(--dc); }
+    .dov-name { font-weight: 700; min-width: 120px; flex: 1; }
+    .dov-n { font-size: .85rem; color: #475569; } .dov-n b { color: var(--dc); font-size: 1.05rem; }
+    .dept-card { border-top: 4px solid var(--dc, var(--cl-teal)) !important; }
+    @keyframes dnIn { from { stroke-dasharray: 0 400; } }
+    @media (max-width: 760px) { .dov { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1507,7 +1528,8 @@
         <span class="dr-tags"><span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></span>
       </button>
     </div>
-    <label class="sb-dept" id="sbDept"><span class="sb-dept-txt"><span class="sb-dept-lbl">Department</span><span class="sb-dept-name" id="sbDeptName">—</span></span><svg class="sb-dept-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg><select id="sbDeptSel" class="sb-dept-sel" aria-label="Change department" onchange="setDept(this.value)" hidden></select></label>
+    <label class="sb-dept" id="sbDept"><span class="sb-dept-txt"><span class="sb-dept-lbl">Department</span><span class="sb-dept-name"><i class="dept-dot" aria-hidden="true"></i><span id="sbDeptName">—</span></span></span><svg class="sb-dept-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg><select id="sbDeptSel" class="sb-dept-sel" aria-label="Change department" onchange="setDept(this.value)" hidden></select></label>
+    <div class="sb-dept-foot"><span id="sbDeptExp"></span><button type="button" class="sb-req" onclick="openAccessRequest()">Request access</button></div>
     <div class="sb-section">Ward</div>
     <button class="sb-item" type="button" id="nav-home" onclick="switchTab('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Patients</span><span class="sb-count" id="sbTodoCount"></span></button>
     <button class="sb-item" type="button" id="nav-handover" onclick="switchTab('handover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Handover</span></button>
@@ -1519,6 +1541,7 @@
     <div class="sb-section" id="sbAdminSec" hidden>Admin</div>
     <button class="sb-item" type="button" id="nav-dashboard" hidden onclick="switchTab('dashboard')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboard</span></button>
     <button class="sb-item" type="button" id="nav-reports" hidden onclick="switchTab('reports')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Reports</span></button>
+    <button class="sb-item" type="button" id="nav-deptadmin" hidden onclick="switchTab('deptadmin')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M12 8v4M10 10h4"/></svg><span>Departments</span><span class="sb-count" id="sbReqCount"></span></button>
     <button class="sb-item" type="button" id="nav-users" hidden onclick="switchTab('users')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 15c1.6.6 2.6 2.2 3 5"/></svg><span>Users</span><span class="sb-count" id="sbUsersCount"></span></button>
     <div class="sb-section">You</div>
     <button class="sb-item" type="button" id="nav-account" onclick="switchTab('account')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></button>
@@ -1555,6 +1578,7 @@
     <!-- HOME -->
     <div class="tab-pane active" id="pane-home"><div id="homeContent"></div></div>
     <div class="tab-pane" id="pane-depts"><div id="deptsContent"></div></div>
+    <div class="tab-pane" id="pane-deptadmin"><div id="deptAdminContent"></div></div>
 
     <!-- DASHBOARD -->
     <div class="tab-pane" id="pane-dashboard"><div id="dashContent"></div></div>
@@ -1991,13 +2015,19 @@
     function isAdmin() { return isAdminP(currentProfile); }
     // --- DEPARTMENTS ---
     let DEPTS = [['nicu', 'NICU'], ['picu', 'PICU'], ['leukemia', 'Leukemia'], ['surgery', 'Surgery'], ['nephrology', 'Nephrology'], ['palliative', 'Palliative care']]
-      .map(([id, name], i) => ({ id, name, sort: i + 1 }));
+      .map(([id, name], i) => ({ id, name, sort: i + 1, color: ['#2e8b7a', '#1e88f2', '#a855f7', '#f0457a', '#f59e0b', '#64748b'][i] }));
     const DEPT_KEY = 'nicuDept';
     function deptName(id) { const d = DEPTS.find(x => x.id === id); return d ? d.name : (id || ''); }
+    function deptOf(id) { return DEPTS.find(x => x.id === id) || null; }
+    function deptColor(id) { const d = deptOf(id); return (d && d.color) || '#2e8b7a'; }
+    function activeDepts() { return DEPTS.filter(d => d.active !== false); }
+    function shade(hex, f) { const n = parseInt(String(hex).replace('#', ''), 16); if (isNaN(n)) return hex; const c = x => Math.max(0, Math.min(255, Math.round(x))); const r = n >> 16, g = (n >> 8) & 255, b = n & 255; const m = f < 0 ? 1 + f : 1 - f, t = f < 0 ? 0 : 255 * f; return '#' + [r, g, b].map(v => c(v * m + t).toString(16).padStart(2, '0')).join(''); }
+    function grantDepts() { const now = Date.now(); return (state.grants || []).filter(g => new Date(g.expires_at).getTime() > now).map(g => g.department); }
+    function deptBadge(id) { return `<span class="dept-badge" style="--dc:${esc(deptColor(id))}">${esc(deptName(id))}</span>`; }
     function deptsOfP(p) { return p && Array.isArray(p.departments) && p.departments.length ? p.departments : ['nicu']; }
     // Departments this person can open (admins: all). Alarms ring only for their own departments.
-    function myDepts() { if (!currentProfile) return []; const own = deptsOfP(currentProfile); return own.filter(id => DEPTS.some(d => d.id === id)); }
-    function ringDepts() { return currentProfile ? deptsOfP(currentProfile) : []; }
+    function myDepts() { if (!currentProfile) return []; const own = [...new Set([...deptsOfP(currentProfile), ...grantDepts()])]; return own.filter(id => DEPTS.some(d => d.id === id && d.active !== false)); }
+    function ringDepts() { return currentProfile ? [...deptsOfP(currentProfile), ...grantDepts()] : []; }
     function canSwitchDept() { return myDepts().length > 1; }
     const DEPT_TABS = ['home', 'handover', 'archive', 'alerts', 'dashboard', 'reports', 'patients', 'meds', 'feeding', 'tpn', 'info'];
     function applyDept() {
@@ -2017,6 +2047,9 @@
       const sel = document.getElementById('sbDeptSel');
       if (sel) { sel.innerHTML = mine.map(id => `<option value="${esc(id)}" ${id === state.dept ? 'selected' : ''}>${esc(deptName(id))}</option>`).join(''); sel.hidden = !canSwitchDept(); }
       const sw = document.getElementById('sbDept'); if (sw) sw.classList.toggle('fixed', !canSwitchDept());
+      if (state.dept) { const c = deptColor(state.dept); document.documentElement.style.setProperty('--cl-teal', c); document.documentElement.style.setProperty('--cl-teal-d', shade(c, -0.2)); document.documentElement.style.setProperty('--cl-teal-l', shade(c, 0.88)); }
+      const tmp = (state.grants || []).find(g => g.department === state.dept && !deptsOfP(currentProfile).includes(state.dept));
+      const ex = document.getElementById('sbDeptExp'); if (ex) ex.textContent = tmp ? 'Access until ' + new Date(tmp.expires_at).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '';
     }
     function setDept(id) {
       if (!myDepts().includes(id)) return;
@@ -2027,6 +2060,167 @@
       switchTab('home');
       checkOpenAlarms();
     }
+    function openAccessRequest() {
+      toggleSidebar(false);
+      const mine = myDepts();
+      const others = activeDepts().filter(d => !mine.includes(d.id));
+      const mineReq = (state.requests || []).filter(x => x.user_id === currentProfile.id).slice(0, 5);
+      const hist = mineReq.length ? `<div class="sheet-sec">Your requests</div><div class="group">${mineReq.map(x => `<div class="row static"><span class="row-txt"><span class="row-main">${esc(deptName(x.department))} · ${x.hours ? x.hours + ' h' : 'Permanent'}</span><span class="row-sub">${esc(new Date(x.created_at).toLocaleString())}</span></span><span class="spill ${x.status === 'approved' ? 'ok' : x.status === 'denied' ? 'bad' : 'wait'}">${x.status === 'pending' ? 'Waiting' : x.status === 'approved' ? 'Approved' : 'Denied'}</span></div>`).join('')}</div>` : '';
+      if (!others.length) return openSheet('Request access', `<p class="hint">You already have access to every department.</p>${hist}`, '');
+      openSheet('Request access', `
+        <div class="fld"><label for="arDept">Department</label><select id="arDept">${others.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select></div>
+        <div class="fld"><label>How long</label>${segHtml('arHours', [['24', '24 hours'], ['72', '3 days'], ['0', 'Permanent']], '24')}</div>
+        <div class="fld"><label for="arReason">Why</label><input id="arReason" type="text" maxlength="300" placeholder="Consultation for a patient"></div>
+        <p class="hint">An admin approves it. You see the department as soon as it is approved.</p>${hist}`,
+        `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
+         <button class="btn btn-primary" type="button" onclick="sendAccessRequest()">Send request</button>`);
+    }
+    async function sendAccessRequest() {
+      const h = parseInt(pickedGender('arHours') || '24', 10);
+      const row = { department: document.getElementById('arDept').value, reason: document.getElementById('arReason').value.trim() || null, hours: h > 0 ? h : null };
+      const { error } = await sb.from('access_requests').insert(row);
+      if (error) return showToastMessage('Could not send: ' + error.message);
+      closeModal('sheetModal'); showToastMessage('Request sent to the admins.');
+      loadDeptExtras();
+    }
+    async function decideAccess(id, ok) {
+      const { error } = await sb.rpc('decide_access', { p_id: id, p_approve: ok });
+      if (error) return showToastMessage('Could not save: ' + error.message);
+      showToastMessage(ok ? 'Access given.' : 'Request denied.');
+      await loadDeptExtras();
+      if (isAdmin()) { const { data } = await sb.from('profiles').select('*'); if (data) usersCache = data; renderDeptAdmin(); }
+    }
+
+    // --- DEPARTMENT ADMIN + OVERVIEW ---
+    let deptStats = null;
+    function donutSvg(parts, total, label) {
+      const R = 54, C = 2 * Math.PI * R; let off = 0;
+      const segs = total ? parts.filter(x => x.v > 0).map(x => { const len = x.v / total * C; const el = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${esc(x.c)}" stroke-width="18" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" class="dn-seg"/>`; off += len; return el; }).join('') : '';
+      return `<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="${esc(label)}"><circle r="${R}" cx="70" cy="70" fill="none" stroke="#eef1f4" stroke-width="18"/><g transform="rotate(-90 70 70)">${segs}</g><text x="70" y="68" text-anchor="middle" class="dn-num">${total}</text><text x="70" y="86" text-anchor="middle" class="dn-lbl">patients</text></svg>`;
+    }
+    function deptOverviewHtml(stats, ids, title) {
+      const rows = ids.map(id => ({ id, ...(stats[id] || { patients: 0, staff: 0, pending: 0, alarms: 0 }) }));
+      const total = rows.reduce((a, r) => a + r.patients, 0);
+      return `<div class="dov">
+        <div class="dov-chart"><h2 class="sec" style="margin-top:0">${esc(title)}</h2>${donutSvg(rows.map(r => ({ v: r.patients, c: deptColor(r.id) })), total, title)}
+          <div class="dov-legend">${rows.map(r => `<span><i style="background:${esc(deptColor(r.id))}"></i>${esc(deptName(r.id))} · ${r.patients}</span>`).join('')}</div></div>
+        <div class="dov-list">${rows.map(r => `<div class="dov-row" style="--dc:${esc(deptColor(r.id))}"><span class="dov-name">${esc(deptName(r.id))}</span>
+          <span class="dov-n"><b>${r.patients}</b> patients</span>${r.staff != null ? `<span class="dov-n"><b>${r.staff}</b> staff</span>` : ''}
+          ${r.pending ? `<span class="tag warn">${r.pending} to accept</span>` : ''}${r.alarms ? `<span class="tag crit">${r.alarms} alarm${r.alarms > 1 ? 's' : ''}</span>` : ''}</div>`).join('')}</div></div>`;
+    }
+    function localDeptStats() {
+      const out = {};
+      myDepts().forEach(id => { const c = deptCounts(id); out[id] = { patients: c.pts, staff: null, pending: c.pend, alarms: c.alarms }; });
+      return out;
+    }
+    async function renderDeptAdmin() {
+      const box = document.getElementById('deptAdminContent');
+      if (!box || !isAdmin()) return;
+      if (!deptStats) box.innerHTML = '<div class="page-hdr"><h1>Departments</h1></div><p class="empty-note">Loading…</p>';
+      const [st, us] = await Promise.all([sb.rpc('dept_stats'), usersCache && usersCache.length ? Promise.resolve({ data: usersCache }) : sb.from('profiles').select('*')]);
+      if (us.data) usersCache = us.data;
+      deptStats = {}; (st.data || []).forEach(r => { deptStats[r.department] = r; });
+      const pend = (state.requests || []).filter(r => r.status === 'pending');
+      const reqHtml = pend.length ? `<h2 class="sec">Access requests · ${pend.length}</h2><div class="group">${pend.map(r => `
+        <div class="row static"><span class="row-txt"><span class="row-main">${esc(r.user_name || 'Staff')} → ${esc(deptName(r.department))}</span><span class="row-sub">${r.hours ? r.hours + ' hours' : 'Permanent'}${r.reason ? ' · ' + esc(r.reason) : ''} · ${esc(minsAgo(new Date(r.created_at).getTime()))} ago</span></span>
+          <button class="btn btn-secondary" type="button" onclick="decideAccess('${esc(r.id)}', false)">Deny</button>
+          <button class="btn btn-primary" type="button" onclick="decideAccess('${esc(r.id)}', true)">Approve</button></div>`).join('')}</div>` : '';
+      const cards = DEPTS.map(d => { const s0 = deptStats[d.id] || {}; return `
+        <button type="button" class="dept-card" style="--dc:${esc(d.color || '#2e8b7a')}" onclick="openDeptSheet('${esc(d.id)}')">
+          <span class="dept-top"><span class="dept-name"><i class="dept-dot" style="background:${esc(d.color)}"></i>${esc(d.name)}</span>${d.active === false ? '<span class="tag">Hidden</span>' : '<span class="tag info">Manage</span>'}</span>
+          <span class="dept-num">${s0.patients || 0}<small>patients</small></span>
+          <span class="dept-tags"><span class="dept-ring">${s0.staff || 0} staff</span>${s0.pending ? `<span class="tag warn">${s0.pending} to accept</span>` : ''}${s0.alarms ? `<span class="tag crit">${s0.alarms} alarm${s0.alarms > 1 ? 's' : ''}</span>` : ''}</span>
+        </button>`; }).join('');
+      box.innerHTML = `<div class="page-hdr"><h1>Departments</h1><span class="sub">The whole hospital. Numbers only: patient details stay inside each department.</span></div>
+        ${reqHtml}
+        ${deptOverviewHtml(deptStats, DEPTS.filter(d => d.active !== false).map(d => d.id), 'Patients by department')}
+        <div class="sec-row"><h2 class="sec">All departments</h2><button class="link-btn" type="button" onclick="openDeptSheet()">+ Add department</button></div>
+        <div class="dept-grid">${cards}</div>`;
+      const rc = document.getElementById('sbReqCount'); if (rc) rc.textContent = pend.length || '';
+    }
+    const CALC_LIST = [['dose', 'Dose'], ['inf', 'Infusion'], ['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN'], ['kcal', 'Calories'], ['na', 'Sodium'], ['blood', 'Blood'], ['age', 'Age / GA']];
+    function openDeptSheet(id) {
+      const d = id ? deptOf(id) : { id: '', name: '', color: '#2e8b7a', calcs: null, handover_template: '', active: true };
+      if (!d) return;
+      const staff = (usersCache || []).filter(u => u.approved && !u.removed_at).sort((a, b) => personName(a).localeCompare(personName(b)));
+      const calcOn = Array.isArray(d.calcs) ? d.calcs : CALC_LIST.map(x => x[0]);
+      openSheet(id ? d.name : 'Add department', `
+        <div class="fld-row"><div class="fld"><label for="dpName">Name *</label><input id="dpName" type="text" maxlength="40" value="${esc(d.name)}"></div>
+          <div class="fld"><label for="dpColor">Color</label><input id="dpColor" type="color" value="${esc(d.color || '#2e8b7a')}" style="height:46px;padding:4px;"></div></div>
+        ${id ? `<div class="tgl-list"><label class="tgl"><span class="tgl-txt"><strong>Active</strong><span>Hidden departments can’t be opened or chosen</span></span><input type="checkbox" id="dpActive" ${d.active !== false ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label></div>` : ''}
+        <div class="sheet-sec">Who has access</div>
+        ${staff.length ? `<div class="tgl-list" id="dpStaff">${staff.map(u => `<label class="tgl"><span class="tgl-txt"><strong>${esc(personName(u))}</strong><span>${esc(titleLabel(u) || '')}</span></span><input type="checkbox" data-k="${esc(u.id)}" ${id && deptsOfP(u).includes(id) ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label>`).join('')}</div>` : '<p class="hint">No staff yet.</p>'}
+        <p class="hint">Turning someone off removes the department from them. Their own department can’t be their only one removed.</p>
+        <div class="sheet-sec">Calculators in this department</div>
+        <div class="tgl-list" id="dpCalcs">${CALC_LIST.map(([k, t]) => `<label class="tgl"><span class="tgl-txt"><strong>${esc(t)}</strong></span><input type="checkbox" data-k="${k}" ${calcOn.includes(k) ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label>`).join('')}</div>
+        <div class="sheet-sec">Handover template</div>
+        <div class="fld"><textarea id="dpTpl" class="ta" maxlength="2000" placeholder="Vitals:
+Lines:
+Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint" style="margin:4px 0 0;">New handover notes in this department start with this text.</p></div>`,
+        `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
+         <button class="btn btn-primary" type="button" onclick="saveDept(${id ? `'${esc(id)}'` : ''})">Save</button>`);
+    }
+    async function saveDept(id) {
+      const name = document.getElementById('dpName').value.trim();
+      if (!name) return showToastMessage('Enter the department name.');
+      const calcs = pickedDepts('dpCalcs');
+      if (!calcs.length) return showToastMessage('Keep at least one calculator.');
+      const row = { name, color: document.getElementById('dpColor').value, calcs: calcs.length === CALC_LIST.length ? null : calcs, handover_template: document.getElementById('dpTpl').value.trim() || null };
+      const act = document.getElementById('dpActive'); if (act) row.active = act.checked;
+      let did = id;
+      if (id) { const { error } = await sb.from('departments').update(row).eq('id', id); if (error) return showToastMessage('Could not save: ' + error.message); }
+      else {
+        did = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || ('dept-' + Date.now());
+        if (DEPTS.some(d => d.id === did)) did += '-' + Date.now().toString(36).slice(-4);
+        const { error } = await sb.from('departments').insert({ id: did, sort: DEPTS.length + 1, ...row }); if (error) return showToastMessage('Could not save: ' + error.message);
+      }
+      const on = new Set(pickedDepts('dpStaff'));
+      const changes = (usersCache || []).filter(u => u.approved && !u.removed_at).map(u => {
+        const has = deptsOfP(u).includes(did), want = on.has(u.id);
+        if (has === want) return null;
+        const next = want ? [...deptsOfP(u), did] : deptsOfP(u).filter(x => x !== did);
+        return next.length ? [u, next] : null;
+      }).filter(Boolean);
+      for (const [u, next] of changes) {
+        const { error } = await sb.from('profiles').update({ departments: next }).eq('id', u.id);
+        if (error) { showToastMessage('Could not update ' + personName(u) + ': ' + error.message); break; }
+        u.departments = next;
+        if (currentProfile && u.id === currentProfile.id) currentProfile.departments = next;
+      }
+      closeModal('sheetModal'); showToastMessage('Saved.');
+      await reloadAll(); renderDeptAdmin();
+    }
+
+    // --- TRANSFER ---
+    function openTransfer(pid) {
+      const p = state.patients.find(x => x.id === pid);
+      if (!p) return;
+      const opts = activeDepts().filter(d => d.id !== p.department);
+      if (!opts.length) return showToastMessage('There is no other department.');
+      const hist = (state.transfers || []).filter(t => t.patient_id === pid);
+      openSheet('Transfer patient', `
+        <p class="hint" style="margin-top:0">${esc(p.name)} · #${esc(p.fileNumber)} leaves ${esc(deptName(p.department))} with all orders. Only staff of the new department will see them.</p>
+        <div class="fld"><label for="trTo">Transfer to</label><select id="trTo">${opts.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select></div>
+        <div class="fld"><label for="trNote">Note</label><input id="trNote" type="text" maxlength="300" placeholder="Reason for transfer"></div>
+        ${hist.length ? `<div class="sheet-sec">Earlier transfers</div><div class="group">${hist.map(transferRow).join('')}</div>` : ''}`,
+        `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
+         <button class="btn btn-primary" type="button" onclick="doTransfer('${esc(pid)}')">Transfer</button>`);
+    }
+    function transferRow(t) {
+      return `<div class="row static"><span class="row-txt"><span class="row-main"><bdi>${esc(t.patient_name || '')}</bdi> · ${deptBadge(t.from_dept)} → ${deptBadge(t.to_dept)}</span><span class="row-sub">${esc(new Date(t.created_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))} · ${esc(nameOnly(t.by_name) || '')}${t.note ? ' · ' + esc(t.note) : ''}</span></span></div>`;
+    }
+    async function doTransfer(pid) {
+      const p = state.patients.find(x => x.id === pid);
+      const to = document.getElementById('trTo').value, note = document.getElementById('trNote').value.trim();
+      if (!p || !to) return;
+      const { error } = await sb.rpc('transfer_patient', { p_id: pid, p_to: to, p_note: note || null });
+      if (error) return showToastMessage('Could not transfer: ' + error.message);
+      closeModal('sheetModal');
+      triggerTeamAlarm(`${myDisplayName()} transferred ${p.name} (#${p.fileNumber}) from ${deptName(p.department)} to ${deptName(to)}`, null);
+      showToastMessage(`${p.name} transferred to ${deptName(to)}.`);
+      await reloadAll(); loadDeptExtras(); switchTab('home');
+    }
+
     function deptCounts(id) {
       const pts = (state.allPatients || []).filter(p => p.department === id && p.status === 'active');
       let pend = 0;
@@ -2072,13 +2266,13 @@
     }
     function canSee(page) {
       if (!currentProfile) return false;
-      if (page === 'users' || page === 'reports') return isAdmin();
+      if (page === 'users' || page === 'reports' || page === 'deptadmin') return isAdmin();
       if (!PAGE_DEFS.some(x => x.k === page)) return true;
       return pagesOf(currentProfile).includes(page);
     }
     function applyAccess() {
       const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
-      ['alerts', 'dashboard', 'users', 'reports'].forEach(k => show('nav-' + k, canSee(k)));
+      ['alerts', 'dashboard', 'users', 'reports', 'deptadmin'].forEach(k => show('nav-' + k, canSee(k)));
       show('sbAdminSec', canSee('dashboard') || canSee('users') || canSee('reports'));
       show('umAdmin', isAdmin());
       ['meds', 'feeding', 'tpn'].forEach(k => show('bt-' + k, canSee(k)));
@@ -2922,7 +3116,7 @@
       if (!p || !box) return;
       const active = p.status === 'active';
       box.innerHTML = `
-        <div class="sec-row"><h2 class="sec">Patient details</h2><button class="link-btn" type="button" onclick="openEditPatientModal('${esc(p.id)}')">Edit</button></div>
+        <div class="sec-row"><h2 class="sec">Patient details</h2><span>${active && canWrite() ? `<button class="link-btn" type="button" onclick="openTransfer('${esc(p.id)}')">Transfer</button> · ` : ''}<button class="link-btn" type="button" onclick="openEditPatientModal('${esc(p.id)}')">Edit</button></span></div>
         <div class="group">
           ${infoRow('MRN', p.fileNumber)}
           ${infoRow('Date of birth', p.dob)}
@@ -3419,12 +3613,32 @@
     // ================= ROUND 8: handover, archive, drugs, calculators, reports =================
     let extrasLoaded = false, extrasSig = '';
     state.handover = state.handover || []; state.drugs = state.drugs || [];
+    async function loadDeptExtras() {
+      if (!sb || !currentProfile) return;
+      const me = currentProfile.id;
+      const [g, t, r] = await Promise.all([
+        sb.from('dept_grants').select('*').eq('user_id', me),
+        sb.from('transfers').select('*').order('created_at', { ascending: false }).limit(300),
+        isAdmin() ? sb.from('access_requests').select('*').order('created_at', { ascending: false }).limit(100)
+                  : sb.from('access_requests').select('*').eq('user_id', me).order('created_at', { ascending: false }).limit(20)
+      ]);
+      const before = myDepts().join();
+      state.grants = g.error ? [] : (g.data || []);
+      state.transfers = t.error ? [] : (t.data || []);
+      state.requests = r.error ? [] : (r.data || []);
+      const pend = state.requests.filter(x => x.status === 'pending' && isAdmin()).length;
+      const rc = document.getElementById('sbReqCount'); if (rc) rc.textContent = pend || '';
+      if (myDepts().join() !== before) { applyDept(); if (state.allPatients) renderAll(); }
+      if (state.tab === 'deptadmin') renderDeptAdmin();
+      if (state.tab === 'archive') renderArchive();
+    }
     async function loadExtras() {
       if (!sb || !currentProfile || !currentProfile.approved) return;
       extrasLoaded = true;
       const [ho, dr] = await Promise.all([
         sb.from('handover_notes').select('*').order('created_at', { ascending: false }).limit(300),
-        sb.from('drug_refs').select('*').order('name', { ascending: true })
+        sb.from('drug_refs').select('*').order('name', { ascending: true }),
+        loadDeptExtras()
       ]);
       state.extrasMissing = !!(ho.error || dr.error);
       const sig = JSON.stringify([ho.data, dr.data]);
@@ -3494,7 +3708,7 @@
       openSheet('Handover note', `
         <div class="fld"><label>Shift</label>${segHtml('hoShift', [['morning', 'Morning'], ['evening', 'Evening'], ['night', 'Night']], currentShift())}</div>
         <div class="fld"><label for="hoBaby">Patient</label><select id="hoBaby"><option value="">Whole unit</option>${babies.map(p => `<option value="${esc(p.id)}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)} · #${esc(p.fileNumber)}</option>`).join('')}</select></div>
-        <div class="fld"><label for="hoNote">Note</label><textarea id="hoNote" class="ta" maxlength="4000" placeholder="What the next shift needs to know"></textarea></div>
+        <div class="fld"><label for="hoNote">Note</label><textarea id="hoNote" class="ta" maxlength="4000" placeholder="What the next shift needs to know">${esc((deptOf(state.dept) || {}).handover_template || '')}</textarea></div>
         <div class="tgl-list"><label class="tgl"><span class="tgl-txt"><strong>Important</strong><span>Shows highlighted at the top of the shift</span></span><input type="checkbox" id="hoImp"><span class="sw" aria-hidden="true"></span></label></div>`,
         `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
          <button class="btn btn-primary" type="button" onclick="saveHandover()">Save note</button>`);
@@ -3522,8 +3736,10 @@
       if (!list) return;
       const st = fb('archive');
       const found = state.patients.filter(p => p.status !== 'active').filter(p => fbMatch('archive', p.name, p.fileNumber, p.diagnosis));
+      const outs = (state.transfers || []).filter(t => t.from_dept === state.dept).filter(t => fbMatch('archive', t.patient_name, t.file_number, deptName(t.to_dept)));
       const of = f => f === 'all' ? found : found.filter(p => p.status === f);
-      fbChips('archive', [['all', 'All', found.length], ['discharged', 'Discharged', of('discharged').length], ['died', 'Died', of('died').length]]);
+      fbChips('archive', [['all', 'All', found.length + outs.length], ['discharged', 'Discharged', of('discharged').length], ['died', 'Died', of('died').length], ['transferred', 'Transferred', outs.length]]);
+      if (st.f === 'transferred') { list.innerHTML = outs.length ? `<h2 class="sec">Transferred to other departments</h2><div class="group">${outs.map(transferRow).join('')}</div>` : fbEmpty('archive', 'No transfers out of this department yet.'); return; }
       const rows = of(st.f).sort((a, b) => String(b.archiveDate || '').localeCompare(String(a.archiveDate || '')));
       let body = '', last = '';
       rows.forEach(p => {
@@ -3532,6 +3748,7 @@
         body += babyRow(p);
       });
       if (last) body += '</div>';
+      if (st.f === 'all' && outs.length) body += `<h2 class="sec">Transferred to other departments</h2><div class="group">${outs.slice(0, 30).map(transferRow).join('')}</div>`;
       list.innerHTML = body || fbEmpty('archive', 'No patients in the archive yet.');
     }
 
@@ -3553,7 +3770,7 @@
       const list = document.getElementById('flist-drugs');
       if (!list) return;
       const st = fb('drugs');
-      const found = (state.drugs || []).filter(d => d.active !== false).filter(d => fbMatch('drugs', d.name, d.route, d.freq, d.notes));
+      const found = (state.drugs || []).filter(d => d.active !== false && (!Array.isArray(d.departments) || !d.departments.length || d.departments.includes(state.dept))).filter(d => fbMatch('drugs', d.name, d.route, d.freq, d.notes));
       const routes = ['IV', 'PO'];
       const of = f => f === 'all' ? found : found.filter(d => String(d.route || '').toUpperCase().split(/[\\/ ,]+/).includes(f));
       fbChips('drugs', [['all', 'All', found.length], ...routes.map(r => [r, r, of(r).length])]);
@@ -3594,6 +3811,8 @@
           <div class="fld"><label for="dgFreq">Frequency</label><input id="dgFreq" type="text" value="${esc(d.freq || '')}"></div>
         </div>
         <div class="fld"><label for="dgNotes">Notes</label><textarea id="dgNotes" class="ta" style="min-height:90px;" maxlength="2000" placeholder="Dilution, rate, monitoring…">${esc(d.notes || '')}</textarea></div>
+        <div class="sheet-sec">Shown in departments</div>
+        ${deptToggles('dgDepts', Array.isArray(d.departments) && d.departments.length ? d.departments : DEPTS.map(x => x.id), 'Turn off departments that don’t use this drug.')}
         ${d.updated_by_name ? `<p class="hint">Last change by ${esc(nameOnly(d.updated_by_name))} · ${esc(new Date(d.updated_at).toLocaleDateString())}</p>` : ''}
         ${calc}
         ${id ? `<div class="danger-zone"><button class="btn btn-ghost-danger" type="button" onclick="hideDrug('${esc(id)}')">Remove from the list</button></div>` : ''}`,
@@ -3606,7 +3825,9 @@
       const name = v('dgName');
       if (!name) return showToastMessage('Enter the drug name.');
       const dose = parseFloat(v('dgDose'));
-      const row = { name, dose_kg: isFinite(dose) ? dose : null, unit: v('dgUnit'), route: v('dgRoute') || null, freq: v('dgFreq') || null, notes: v('dgNotes') || null };
+      const dd = pickedDepts('dgDepts');
+      if (!dd.length) return showToastMessage('Choose at least one department.');
+      const row = { name, dose_kg: isFinite(dose) ? dose : null, unit: v('dgUnit'), route: v('dgRoute') || null, freq: v('dgFreq') || null, notes: v('dgNotes') || null, departments: dd.length === DEPTS.length ? null : dd };
       const { error } = id ? await sb.from('drug_refs').update(row).eq('id', id) : await sb.from('drug_refs').insert(row);
       if (error) return showToastMessage('Could not save: ' + error.message);
       closeModal('sheetModal'); showToastMessage('Saved.');
@@ -3638,7 +3859,11 @@
       const box = document.getElementById('calcContent');
       if (!box) return;
       const babies = activePatients();
-      const groups = [['Medicines', [['dose', 'Dose'], ['inf', 'Infusion']]], ['Feeds & fluids', [['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN'], ['kcal', 'Calories']]], ['Corrections', [['na', 'Sodium'], ['blood', 'Blood']]], ['Patient', [['age', 'Age / GA']]]];
+      const allowed = (deptOf(state.dept) || {}).calcs;
+      const groups = [['Medicines', [['dose', 'Dose'], ['inf', 'Infusion']]], ['Feeds & fluids', [['fluids', 'Fluids'], ['gir', 'GIR'], ['tpn', 'TPN'], ['kcal', 'Calories']]], ['Corrections', [['na', 'Sodium'], ['blood', 'Blood']]], ['Patient', [['age', 'Age / GA']]]]
+        .map(([g, items]) => [g, Array.isArray(allowed) ? items.filter(([k]) => allowed.includes(k)) : items]).filter(([, items]) => items.length);
+      const flat = groups.flatMap(([, items]) => items.map(([k]) => k));
+      if (flat.length && !flat.includes(calcMode)) calcMode = flat[0];
       const titles = {
         dose: ['Dose', 'Dose for this weight, and the volume to draw up.'],
         inf: ['Infusion', 'Syringe concentration and pump rate for a continuous drug.'],
@@ -4261,7 +4486,8 @@
       }).join('');
 
       box.innerHTML = `
-        <div class="page-hdr"><h1>Dashboard</h1><span class="sub">Unit statistics. Updates live.</span></div>
+        <div class="page-hdr"><h1>Dashboard</h1><span class="sub">${esc(deptName(state.dept))} statistics. Updates live.</span></div>
+        ${myDepts().length > 1 ? deptOverviewHtml(localDeptStats(), myDepts(), 'Your departments') : ''}
         <div class="stat-grid">
           ${statTile('Patients in the unit', act.length, 'Active now')}
           ${statTile('Admissions', adm7, 'Last 7 days')}
@@ -4316,7 +4542,7 @@
     });
 
     // --- NAVIGATION ---
-    const TABS = ['home', 'depts', 'handover', 'archive', 'drugs', 'calc', 'reports', 'dashboard', 'alerts', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
+    const TABS = ['home', 'depts', 'deptadmin', 'handover', 'archive', 'drugs', 'calc', 'reports', 'dashboard', 'alerts', 'account', 'users', 'patients', 'meds', 'feeding', 'tpn', 'info'];
     const BABY_TABS = ['meds', 'feeding', 'tpn', 'info'];
     function switchTab(tab) {
       if (!TABS.includes(tab)) tab = 'home';
@@ -4337,12 +4563,13 @@
       const sub = isBaby || tab === 'patients';
       document.getElementById('hdrMenuBtn').style.display = sub ? 'none' : '';
       document.getElementById('hdrBackBtn').style.display = sub ? '' : 'none';
-      document.getElementById('hdrTitle').textContent = { home: state.dept ? deptName(state.dept) : 'Patients', depts: 'Departments', handover: 'Handover', archive: 'Archive', drugs: 'Drug reference', calc: 'Calculators', reports: 'Reports', dashboard: 'Dashboard', alerts: 'Activity', files: 'Daily files', account: 'Account', users: 'Users', patients: 'Add patient' }[tab] || '';
+      document.getElementById('hdrTitle').textContent = { home: state.dept ? deptName(state.dept) : 'Patients', depts: 'Departments', deptadmin: 'Departments', handover: 'Handover', archive: 'Archive', drugs: 'Drug reference', calc: 'Calculators', reports: 'Reports', dashboard: 'Dashboard', alerts: 'Activity', files: 'Daily files', account: 'Account', users: 'Users', patients: 'Add patient' }[tab] || '';
       document.body.dataset.tab = tab;
       toggleSidebar(false);
       saveState();
       if (tab === 'home') renderHome();
       if (tab === 'depts') renderDepts();
+      if (tab === 'deptadmin') renderDeptAdmin();
       if (tab === 'dashboard') renderDashboard();
       if (tab === 'alerts') renderAlerts();
       if (tab === 'account') { renderAccount(); renderImportBox(); refreshPushStatus(); }
@@ -4504,7 +4731,7 @@
       document.getElementById('editPtMaternal').value = pt.maternalData || '';
       const dSel = document.getElementById('editPtDept');
       dSel.innerHTML = myDepts().map(id => `<option value="${esc(id)}" ${id === pt.department ? 'selected' : ''}>${esc(deptName(id))}</option>`).join('');
-      document.getElementById('editPtDeptFld').hidden = !canSwitchDept();
+      document.getElementById('editPtDeptFld').hidden = true;
       openModal('editPatientModal');
     }
 
@@ -4530,7 +4757,7 @@
       }
 
       const weightChanged = pt.weight !== weight;
-      const newDept = canSwitchDept() ? document.getElementById('editPtDept').value : pt.department;
+      const newDept = pt.department;
       const moved = !!newDept && newDept !== pt.department;
       if (moved && !(await uiConfirm(`Move ${pt.name} to ${deptName(newDept)}?`, `The patient and all orders leave ${deptName(pt.department)}. Only ${deptName(newDept)} staff will see them.`, 'Move patient'))) return;
       if (moved) pt.department = newDept;
