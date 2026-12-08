@@ -1591,6 +1591,16 @@
       header#appHeader { padding-left: var(--gut) !important; padding-right: calc(var(--gut) - 8px) !important; }
     }
     @media (max-width: 760px) { .container { padding-left: var(--gut) !important; padding-right: var(--gut) !important; } header#appHeader { padding-left: 6px !important; padding-right: 6px !important; } }
+    /* Striped rows: activity page + notifications */
+    .act-list > .act:nth-child(even):not(.open) { background: #f6f8f9; }
+    .act-list > .act:nth-child(even) .act-av { background: #fff; }
+    .act-list > .act { border-bottom-color: transparent; }
+    .act-list > .act:not(.open):hover { background: #eef3f2; }
+    .nt-list { padding: 6px 0; } .nt-item { border-radius: 0; padding: 12px 14px; }
+    .nt-item.alt:not(.open) { background: #f6f8f9; }
+    .nt-item.open.alt { background: #fdecec; }
+    .nt-item:not(.open):hover { background: #eef3f2; }
+    .nt-sec { padding: 12px 14px 6px; }
   </style>
 </head>
 <body>
@@ -2245,6 +2255,7 @@
           ${open.length > 1 ? `<button type="button" class="nt-btn" onclick="ackFromHome()">Acknowledge all</button>` : '<span></span>'}
           <button type="button" class="nt-btn primary" onclick="toggleNt(false);switchTab('alerts')">View all activity</button>
         </div>`;
+      m.querySelectorAll('.nt-item').forEach((el, i) => el.classList.toggle('alt', i % 2 === 1));
     }
     let pfDeptOpen = false;
     function drawPfExtras() {
