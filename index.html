@@ -307,9 +307,10 @@
     .dept-tags { display: flex; gap: 6px; flex-wrap: wrap; min-height: 22px; align-items: center; }
     .dept-ok { font-size: 0.8rem; color: #047857; font-weight: 600; }
     .dept-ring { font-size: 0.75rem; color: var(--muted); }
-    .sb-dept { display: flex; align-items: center; gap: 10px; width: calc(100% - 8px); margin: 6px 4px 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); font: inherit; color: inherit; cursor: pointer; text-align: left; }
+    .sb-dept { position: relative; display: flex; align-items: center; gap: 10px; width: calc(100% - 8px); margin: 6px 4px 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); font: inherit; color: inherit; cursor: pointer; text-align: left; }
     .sb-dept:hover:not(:disabled) { border-color: var(--primary); }
     .sb-dept.fixed { cursor: default; }
+    .sb-dept-sel { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
     .sb-dept.fixed .sb-dept-chev { display: none; }
     .sb-dept-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .sb-dept-lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
@@ -1503,7 +1504,7 @@
         <span class="dr-tags"><span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></span>
       </button>
     </div>
-    <button class="sb-dept" type="button" id="sbDept" onclick="switchTab('depts')" aria-label="Change department"><span class="sb-dept-txt"><span class="sb-dept-lbl">Department</span><span class="sb-dept-name" id="sbDeptName">—</span></span><svg class="sb-dept-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button>
+    <label class="sb-dept" id="sbDept"><span class="sb-dept-txt"><span class="sb-dept-lbl">Department</span><span class="sb-dept-name" id="sbDeptName">—</span></span><svg class="sb-dept-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg><select id="sbDeptSel" class="sb-dept-sel" aria-label="Change department" onchange="setDept(this.value)" hidden></select></label>
     <div class="sb-section">Ward</div>
     <button class="sb-item" type="button" id="nav-home" onclick="switchTab('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Patients</span><span class="sb-count" id="sbTodoCount"></span></button>
     <button class="sb-item" type="button" id="nav-handover" onclick="switchTab('handover')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Handover</span></button>
@@ -1992,7 +1993,7 @@
     function deptName(id) { const d = DEPTS.find(x => x.id === id); return d ? d.name : (id || ''); }
     function deptsOfP(p) { return p && Array.isArray(p.departments) && p.departments.length ? p.departments : ['nicu']; }
     // Departments this person can open (admins: all). Alarms ring only for their own departments.
-    function myDepts() { if (!currentProfile) return []; const own = deptsOfP(currentProfile); return DEPTS.map(d => d.id).filter(id => isAdmin() || own.includes(id)); }
+    function myDepts() { if (!currentProfile) return []; const own = deptsOfP(currentProfile); return own.filter(id => DEPTS.some(d => d.id === id)); }
     function ringDepts() { return currentProfile ? deptsOfP(currentProfile) : []; }
     function canSwitchDept() { return myDepts().length > 1; }
     const DEPT_TABS = ['home', 'handover', 'archive', 'alerts', 'dashboard', 'reports', 'patients', 'meds', 'feeding', 'tpn', 'info'];
@@ -2000,7 +2001,7 @@
       const mine = myDepts();
       if (!mine.includes(state.dept)) {
         let saved = null; try { saved = localStorage.getItem(DEPT_KEY); } catch (e) {}
-        state.dept = mine.length === 1 ? mine[0] : (mine.includes(saved) ? saved : null);
+        state.dept = mine.includes(saved) ? saved : (mine[0] || null);
       }
       state.patients = (state.allPatients || []).filter(p => p.department === state.dept);
       state.alarms = (state.allAlarms || []).filter(a => a.department === state.dept);
@@ -2009,8 +2010,10 @@
         const first = state.patients.find(p => p.status === 'active');
         state.selectedPatientId = first ? first.id : null;
       }
-      const nm = document.getElementById('sbDeptName'); if (nm) nm.textContent = state.dept ? deptName(state.dept) : 'Choose';
-      const sw = document.getElementById('sbDept'); if (sw) { sw.disabled = !canSwitchDept(); sw.classList.toggle('fixed', !canSwitchDept()); }
+      const nm = document.getElementById('sbDeptName'); if (nm) nm.textContent = state.dept ? deptName(state.dept) : '—';
+      const sel = document.getElementById('sbDeptSel');
+      if (sel) { sel.innerHTML = mine.map(id => `<option value="${esc(id)}" ${id === state.dept ? 'selected' : ''}>${esc(deptName(id))}</option>`).join(''); sel.hidden = !canSwitchDept(); }
+      const sw = document.getElementById('sbDept'); if (sw) sw.classList.toggle('fixed', !canSwitchDept());
     }
     function setDept(id) {
       if (!myDepts().includes(id)) return;
@@ -2279,9 +2282,7 @@
         const firstActive = state.patients.find(p => p.status === 'active');
         state.selectedPatientId = firstActive ? firstActive.id : (state.patients[0] ? state.patients[0].id : null);
       }
-      if (!state.dept && DEPT_TABS.includes(state.tab)) switchTab('depts');
-      else if (state.dept && state.tab === 'depts' && !canSwitchDept()) switchTab('home');
-      if (state.tab === 'depts') renderDepts();
+      if (state.tab === 'depts') switchTab('home');
       state.updatedAt = Date.now();
       if (!extrasLoaded) loadExtras();
       lastTpnBudgetKey = '';
@@ -2352,7 +2353,7 @@
           applyAccess();
           applyDept();
           renderAll();
-          if (!canSee(state.tab) || (!state.dept && DEPT_TABS.includes(state.tab))) switchTab(state.tab);
+          if (!canSee(state.tab)) switchTab(state.tab);
           if (state.tab === 'account') renderAccount();
         }
         if (state.tab === 'users') renderUsers();
@@ -2844,10 +2845,10 @@
           <div class="hero-txt"><span class="hero-crumb">${esc(deptName(state.dept))} · ${esc(today)}</span>
             <h1>${hi}, ${esc(myDisplayName())}</h1>
             <p>${pend.length || alarmsOpen.length ? `You have ${pend.length} order${pend.length === 1 ? '' : 's'} to accept and ${alarmsOpen.length} open alarm${alarmsOpen.length === 1 ? '' : 's'}.` : 'Everything is calm in the unit right now.'}</p>
-            <div class="hero-act"><button type="button" class="hero-btn" onclick="openAddBaby()">Add patient</button>${canSwitchDept() ? `<button type="button" class="hero-btn ghost" onclick="switchTab('depts')">Change department</button>` : ''}</div></div>
+            <div class="hero-act"><button type="button" class="hero-btn" onclick="openAddBaby()">Add patient</button></div></div>
           <svg class="hero-art" viewBox="0 0 200 160" aria-hidden="true"><circle cx="150" cy="40" r="70" fill="rgba(255,255,255,.08)"/><circle cx="170" cy="130" r="50" fill="rgba(255,255,255,.06)"/><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"><path d="M70 50v40a25 25 0 0 0 50 0V50"/><path d="M95 115v15a20 20 0 0 0 40 0v-12"/></g><circle cx="135" cy="112" r="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M118 78h28M132 64v28" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/></svg>
         </div>
-        <div class="page-hdr hero-hidden"><h1>${esc(deptName(state.dept))} patients</h1><span class="sub">${esc(today)}${canSwitchDept() ? ` · <button type="button" class="dept-switch" onclick="switchTab('depts')">Change department</button>` : ''}</span></div>
+        <div class="page-hdr hero-hidden"><h1>${esc(deptName(state.dept))} patients</h1><span class="sub">${esc(today)}</span></div>
         <div class="home-sum">
           <button type="button" class="hs-item c-teal" onclick="fbSet('home','all')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="hs-txt"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Patient' : 'Patients'} in the unit</span></span></button>
           <button type="button" class="hs-item c-amber ${pend.length ? 'warn' : ''}" onclick="fbSet('home','needs')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg></span><span class="hs-txt"><span class="hs-num">${pend.length}</span><span class="hs-lbl">Order${pend.length === 1 ? '' : 's'} to accept</span></span></button>
@@ -3312,7 +3313,7 @@
         ${segHtml('usAccess', [['user', 'User'], ['admin', 'Admin']], isAdminP(u) ? 'admin' : 'user', me)}
         ${me ? '<p class="hint">You can’t remove your own admin access.</p>' : ''}
         <div class="sheet-sec">Departments</div>
-        ${deptToggles('usDepts', deptsOfP(u), 'They see these departments’ patients, and alarms ring on their phone only for these. Admins can open every department.')}
+        ${deptToggles('usDepts', deptsOfP(u), 'The first one is their own department. Turn on others only to give extra access. Alarms ring for every department turned on.')}
         <div class="sheet-sec">Pages this person sees</div>
         ${pageToggles(u)}
         ${me ? '' : `<div class="danger-zone">
@@ -3378,7 +3379,7 @@
         <div class="sheet-sec">Access</div>
         ${segHtml('invAccess', [['user', 'User'], ['admin', 'Admin']], 'user')}
         <div class="sheet-sec">Departments</div>
-        ${deptToggles('invDepts', [state.dept || 'nicu'], 'They see these departments, and alarms ring for them.')}
+        <div class="fld"><label for="invDept">Their department</label><select id="invDept">${DEPTS.map(d => `<option value="${esc(d.id)}" ${d.id === state.dept ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select><p class="hint" style="margin:4px 0 0;">They only see this department. You can give access to more later from Users.</p></div>
         <p class="hint" style="margin-top:14px;">They fill in their first and last name, position, gender, username and password. No approval needed.</p>`,
         `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
          <button class="btn btn-primary" type="button" onclick="createInvite()">Create link</button>`);
@@ -3386,8 +3387,7 @@
     function inviteUrlFor(token) { return `${location.origin}${location.pathname}?invite=${token}`; }
     async function createInvite() {
       const role = pickedGender('invRole') || 'pharmacist';
-      const departments = pickedDepts('invDepts');
-      if (!departments.length) return showToastMessage('Choose at least one department.');
+      const departments = [document.getElementById('invDept').value];
       const token = crypto.randomUUID();
       const row = { token, role, departments };
       if (pickedGender('invAccess') === 'admin') row.is_admin = true;
@@ -4320,7 +4320,7 @@
       if (BABY_TABS.includes(tab) && !getActivePatient()) tab = 'home';
       if (BABY_TABS.includes(tab) && !canSee(tab)) tab = ['meds', 'feeding', 'tpn'].find(canSee) || 'info';
       if (!canSee(tab)) tab = 'home';
-      if (DEPT_TABS.includes(tab) && !state.dept && currentProfile) tab = 'depts';
+      if (tab === 'depts') tab = 'home';
       if (state.tab === 'meds' && tab !== 'meds') closeMedForm(true);
       state.tab = tab;
       TABS.forEach(t => {
