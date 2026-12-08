@@ -1341,6 +1341,58 @@
     #alarmBanner .al-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px 6px 16px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
     .al-unmute { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.7); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
     .al-unmute[hidden] { display: none !important; }
+
+    /* ===== Clinic design layer (Pre Clinic style) ===== */
+    :root { --cl-teal: #2e8b7a; --cl-teal-d: #23705f; --cl-teal-l: #e7f3f0; --cl-amber: #f5b301; --cl-rose: #f0457a; --cl-blue: #1e88f2; --cl-bg: #f4f5f7; --cl-r: 18px; }
+    body { background: var(--cl-bg); }
+    .sidebar { background: #fff; }
+    .sb-item { border-radius: 12px; transition: background .2s, color .2s, transform .15s; }
+    .sb-item.active { background: var(--cl-teal) !important; color: #fff !important; box-shadow: 0 6px 16px rgba(46,139,122,.28) !important; }
+    .sb-item.active svg { color: #fff; }
+    .sb-item:not(.active):hover { background: var(--cl-teal-l); transform: translateX(2px); }
+    .sb-section { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.8rem; }
+    .group, .of, .calc-card, .calc-nav, .stat, .card, .med, .act-list, .ho-list, .rep-kpi, .rep-wrap, .dept-card { border-radius: var(--cl-r) !important; border-color: transparent !important; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.04) !important; }
+    .search { border-radius: 999px !important; border-color: transparent !important; background: #fff; }
+    .btn-primary, .btn-cta { background: var(--cl-teal) !important; border-color: var(--cl-teal) !important; border-radius: 12px !important; transition: transform .15s, box-shadow .2s; }
+    .btn-primary:hover, .btn-cta:hover { background: var(--cl-teal-d) !important; box-shadow: 0 8px 18px rgba(46,139,122,.3); transform: translateY(-1px); }
+    .hero { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; background: var(--cl-teal); color: #fff; border-radius: 24px; padding: 28px 32px; margin: 4px 0 18px;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 22px 22px; animation: clRise .5s ease both; }
+    .hero-crumb { font-size: .85rem; opacity: .85; }
+    .hero h1 { font-size: 1.9rem; font-weight: 800; margin: 6px 0 6px; color: #fff; }
+    .hero p { margin: 0 0 16px; opacity: .9; max-width: 460px; }
+    .hero-act { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-btn { background: #fff; color: var(--cl-teal-d); border: 0; border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, box-shadow .2s; }
+    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.15); }
+    .hero-btn.ghost { background: rgba(255,255,255,.14); color: #fff; }
+    .hero-art { width: 200px; height: 160px; flex: none; animation: clFloat 5s ease-in-out infinite; }
+    .hero-hidden { display: none !important; }
+    #homeContent > .cta-bar.cta-add { display: none; }
+    .home-sum { gap: 16px !important; }
+    .hs-item { position: relative; background: #fff !important; border: 0 !important; border-radius: var(--cl-r) !important; padding: 18px 20px 18px 24px !important; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.04) !important; flex-direction: row-reverse !important; justify-content: space-between; transition: transform .2s, box-shadow .2s; animation: clRise .5s ease both; }
+    .hs-item:nth-child(2) { animation-delay: .07s; } .hs-item:nth-child(3) { animation-delay: .14s; }
+    .hs-item::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 22px; width: 4px; border-radius: 0 4px 4px 0; background: var(--acc, var(--cl-teal)); }
+    .hs-item:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(16,24,40,.08) !important; }
+    .hs-item .hs-ic { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--acc, var(--cl-teal)) !important; color: #fff !important; }
+    .hs-item .hs-num { font-size: 34px !important; font-weight: 800; color: var(--acc, var(--cl-teal)); }
+    .hs-item .hs-lbl { font-size: 14px; color: #475569; }
+    .hs-item.c-teal { --acc: var(--cl-teal); } .hs-item.c-amber { --acc: var(--cl-amber); } .hs-item.c-rose { --acc: var(--cl-rose); }
+    .stat { position: relative; border: 0 !important; }
+    .stat .stat-val { color: var(--cl-teal); font-weight: 800; }
+    .stat.warn .stat-val { color: var(--cl-amber); } .stat.crit .stat-val { color: var(--cl-rose); }
+    .group > *, .dept-card, .stat, .med, .calc-card { animation: clRise .45s ease both; }
+    .group > *:nth-child(2) { animation-delay: .04s; } .group > *:nth-child(3) { animation-delay: .08s; } .group > *:nth-child(4) { animation-delay: .12s; } .group > *:nth-child(n+5) { animation-delay: .16s; }
+    .dept-card { transition: transform .2s, box-shadow .2s; }
+    .dept-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(16,24,40,.09) !important; }
+    .dept-card.cur { box-shadow: 0 0 0 2px var(--cl-teal) !important; }
+    .dept-num { color: var(--cl-teal); }
+    .tab-pane.active { animation: clFade .3s ease both; }
+    .modal-backdrop.open .modal, .modal-backdrop.open .sheet, .modal-backdrop.open > div { animation: clPop .25s cubic-bezier(.2,.8,.3,1.2) both; }
+    @keyframes clRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes clFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes clPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes clFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (max-width: 700px) { .hero { padding: 20px; border-radius: 20px; } .hero h1 { font-size: 1.4rem; } .hero-art { display: none; } .home-sum { grid-template-columns: 1fr 1fr 1fr !important; gap: 8px !important; } .hs-item { flex-direction: column !important; align-items: flex-start !important; padding: 12px 12px 12px 16px !important; gap: 8px; } .hs-item .hs-ic { width: 34px; height: 34px; } .hs-item .hs-num { font-size: 24px !important; } .hs-item .hs-lbl { font-size: 12px; } .hs-item::before { top: 14px; bottom: 14px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -2785,12 +2837,21 @@
       const todo = alarmsOpen.length + pend.length;
       document.getElementById('sbTodoCount').textContent = todo || '';
       const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+      const hr = new Date().getHours();
+      const hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
       const head = `
-        <div class="page-hdr"><h1>${esc(deptName(state.dept))} patients</h1><span class="sub">${esc(today)}${canSwitchDept() ? ` · <button type="button" class="dept-switch" onclick="switchTab('depts')">Change department</button>` : ''}</span></div>
+        <div class="hero">
+          <div class="hero-txt"><span class="hero-crumb">${esc(deptName(state.dept))} · ${esc(today)}</span>
+            <h1>${hi}, ${esc(myDisplayName())}</h1>
+            <p>${pend.length || alarmsOpen.length ? `You have ${pend.length} order${pend.length === 1 ? '' : 's'} to accept and ${alarmsOpen.length} open alarm${alarmsOpen.length === 1 ? '' : 's'}.` : 'Everything is calm in the unit right now.'}</p>
+            <div class="hero-act"><button type="button" class="hero-btn" onclick="openAddBaby()">Add patient</button>${canSwitchDept() ? `<button type="button" class="hero-btn ghost" onclick="switchTab('depts')">Change department</button>` : ''}</div></div>
+          <svg class="hero-art" viewBox="0 0 200 160" aria-hidden="true"><circle cx="150" cy="40" r="70" fill="rgba(255,255,255,.08)"/><circle cx="170" cy="130" r="50" fill="rgba(255,255,255,.06)"/><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"><path d="M70 50v40a25 25 0 0 0 50 0V50"/><path d="M95 115v15a20 20 0 0 0 40 0v-12"/></g><circle cx="135" cy="112" r="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M118 78h28M132 64v28" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="page-hdr hero-hidden"><h1>${esc(deptName(state.dept))} patients</h1><span class="sub">${esc(today)}${canSwitchDept() ? ` · <button type="button" class="dept-switch" onclick="switchTab('depts')">Change department</button>` : ''}</span></div>
         <div class="home-sum">
-          <button type="button" class="hs-item" onclick="fbSet('home','all')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="hs-txt"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Patient' : 'Patients'} in the unit</span></span></button>
-          <button type="button" class="hs-item ${pend.length ? 'warn' : ''}" onclick="fbSet('home','needs')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg></span><span class="hs-txt"><span class="hs-num">${pend.length}</span><span class="hs-lbl">Order${pend.length === 1 ? '' : 's'} to accept</span></span></button>
-          <button type="button" class="hs-item ${alarmsOpen.length ? 'crit' : ''}" onclick="switchTab('alerts')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><span class="hs-txt"><span class="hs-num">${alarmsOpen.length}</span><span class="hs-lbl">Open alarm${alarmsOpen.length === 1 ? '' : 's'}</span></span></button>
+          <button type="button" class="hs-item c-teal" onclick="fbSet('home','all')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="hs-txt"><span class="hs-num">${act.length}</span><span class="hs-lbl">${act.length === 1 ? 'Patient' : 'Patients'} in the unit</span></span></button>
+          <button type="button" class="hs-item c-amber ${pend.length ? 'warn' : ''}" onclick="fbSet('home','needs')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg></span><span class="hs-txt"><span class="hs-num">${pend.length}</span><span class="hs-lbl">Order${pend.length === 1 ? '' : 's'} to accept</span></span></button>
+          <button type="button" class="hs-item c-rose ${alarmsOpen.length ? 'crit' : ''}" onclick="switchTab('alerts')"><span class="hs-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><span class="hs-txt"><span class="hs-num">${alarmsOpen.length}</span><span class="hs-lbl">Open alarm${alarmsOpen.length === 1 ? '' : 's'}</span></span></button>
         </div>`;
       if (!fbShell('homeContent', 'home', head, 'Search name, MRN or diagnosis')) return;
       const box = document.getElementById('homeContent');
