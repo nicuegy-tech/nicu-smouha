@@ -1365,7 +1365,11 @@
     .hero-btn { background: #fff; color: var(--cl-teal-d); border: 0; border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, box-shadow .2s; }
     .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.15); }
     .hero-btn.ghost { background: rgba(255,255,255,.14); color: #fff; }
-    .hero-art { width: 200px; height: 160px; flex: none; animation: clFloat 5s ease-in-out infinite; }
+    .hero-art { width: 260px; height: 168px; flex: none; }
+    .ha-pill { animation: clFloat 4s ease-in-out infinite; transform-box: fill-box; }
+    .ha-baby { animation: clFloat 5s ease-in-out .6s infinite; }
+    .ha-plus { animation: haPulse 2.4s ease-in-out infinite; transform-origin: 58px 79px; }
+    @keyframes haPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
     .hero-hidden { display: none !important; }
     #homeContent > .cta-bar.cta-add { display: none; }
     .home-sum { gap: 16px !important; }
@@ -1444,7 +1448,7 @@
     :root .hero { background: #fff !important; background-image: none !important; color: #1f2937; padding: 22px 26px !important; }
     :root .hero h1 { color: #1f2937; font-size: 1.5rem; } :root .hero p, :root .hero-crumb { color: #6b7280; opacity: 1; }
     :root .hero-btn { background: #1f7a6c; color: #fff; }
-    :root .hero-art { opacity: .9; } :root .hero-art g, :root .hero-art circle { stroke: #1f7a6c !important; } :root .hero-art circle[fill^="rgba"] { fill: #e9f4f1 !important; stroke: none !important; }
+    
     :root .hs-item .hs-ic { background: #e9f4f1 !important; color: #1f7a6c !important; } :root .hs-item.warn .hs-ic { background: #fef3c7 !important; color: #b45309 !important; } :root .hs-item.crit .hs-ic { background: #fee2e2 !important; color: #b91c1c !important; }
     :root .hs-item::before { display: none; } :root .hs-item .hs-num { color: #1f2937 !important; } :root .hs-item.warn .hs-num { color: #b45309 !important; } :root .hs-item.crit .hs-num { color: #b91c1c !important; }
     :root .dept-card { border-top: 0 !important; }
@@ -3234,7 +3238,30 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
             <h1>${hi}, ${esc(myDisplayName())}</h1>
             <p>${pend.length || alarmsOpen.length ? `You have ${pend.length} order${pend.length === 1 ? '' : 's'} to accept and ${alarmsOpen.length} open alarm${alarmsOpen.length === 1 ? '' : 's'}.` : 'Everything is calm in the unit right now.'}</p>
             <div class="hero-act"><button type="button" class="hero-btn" onclick="openAddBaby()">Add patient</button></div></div>
-          <svg class="hero-art" viewBox="0 0 200 160" aria-hidden="true"><circle cx="150" cy="40" r="70" fill="rgba(255,255,255,.08)"/><circle cx="170" cy="130" r="50" fill="rgba(255,255,255,.06)"/><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"><path d="M70 50v40a25 25 0 0 0 50 0V50"/><path d="M95 115v15a20 20 0 0 0 40 0v-12"/></g><circle cx="135" cy="112" r="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M118 78h28M132 64v28" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/></svg>
+          <svg class="hero-art" viewBox="0 0 280 180" aria-hidden="true">
+            <circle cx="170" cy="92" r="82" fill="#e8f3f0"/>
+            <circle cx="70" cy="40" r="6" fill="#e8f3f0"/><circle cx="262" cy="150" r="8" fill="#e8f3f0"/>
+            <g class="ha-steth" fill="none" stroke="#1f7a6c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M118 38v34a26 26 0 0 0 52 0V38"/>
+              <path d="M144 98v18a24 24 0 0 0 48 0v-14"/>
+            </g>
+            <circle cx="192" cy="92" r="11" fill="#fff" stroke="#1f7a6c" stroke-width="7"/>
+            <circle cx="192" cy="92" r="3" fill="#1f7a6c"/>
+            <g class="ha-pill"><g transform="rotate(-35 228 52)">
+              <rect x="206" y="42" width="44" height="20" rx="10" fill="#fff" stroke="#1f7a6c" stroke-width="4"/>
+              <path d="M228 42h12a10 10 0 0 1 0 20h-12z" fill="#f5b301"/>
+              <rect x="206" y="42" width="44" height="20" rx="10" fill="none" stroke="#1f7a6c" stroke-width="4"/>
+            </g></g>
+            <circle class="ha-tab" cx="246" cy="96" r="8" fill="#fff" stroke="#1f7a6c" stroke-width="3.5"/><path d="M240.5 96h11" stroke="#1f7a6c" stroke-width="3" stroke-linecap="round"/>
+            <g class="ha-baby">
+              <circle cx="92" cy="128" r="30" fill="#fff" stroke="#1f7a6c" stroke-width="4"/>
+              <path d="M86 99c4-6 12-6 14 0" fill="none" stroke="#1f7a6c" stroke-width="4" stroke-linecap="round"/>
+              <path d="M80 126q4 4 8 0M96 126q4 4 8 0" fill="none" stroke="#1f7a6c" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="78" cy="136" r="4" fill="#fbd5c5"/><circle cx="106" cy="136" r="4" fill="#fbd5c5"/>
+              <path d="M87 141q5 5 10 0" fill="none" stroke="#1f7a6c" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <g class="ha-plus"><path d="M58 70v18M49 79h18" stroke="#f5b301" stroke-width="6" stroke-linecap="round"/></g>
+          </svg>
         </div>
         <div class="page-hdr hero-hidden"><h1>${esc(deptName(state.dept))} patients</h1><span class="sub">${esc(today)}</span></div>
         <div class="home-sum">
