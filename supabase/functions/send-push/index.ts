@@ -39,14 +39,15 @@ async function ensureKeys() {
   return data;
 }
 
-type Alarm = { id: string; message: string; origin_endpoint: string | null; push_count: number };
-type Sub = { id: string; endpoint: string; p256dh: string; auth: string };
+type Alarm = { id: string; message: string; origin_endpoint: string | null; push_count: number; department: string | null };
+type Sub = { id: string; endpoint: string; p256dh: string; auth: string; depts: string[] };
 
 // One notification per phone per run, even if several alarms are open (avoids a flood of pushes).
 async function pushBatch(alarms: Alarm[], subs: Sub[]) {
   let sent = 0, removed = 0, failed = 0;
   await Promise.all(subs.map(async (s) => {
-    const mine = alarms.filter((a) => a.origin_endpoint !== s.endpoint);
+    // only this phone's departments ring
+    const mine = alarms.filter((a) => a.origin_endpoint !== s.endpoint && (!a.department || s.depts.includes(a.department)));
     if (mine.length === 0) return;
     const top = mine[0];
     const n = Math.max(...mine.map((a) => a.push_count));
@@ -96,10 +97,18 @@ Deno.serve(async (req) => {
     if (claimErr) throw claimErr;
     if (!alarms || alarms.length === 0) return json({ ok: true, skipped: true });
 
-    const { data: subs, error } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth");
+    const { data: rows, error } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth, user_id");
     if (error) throw error;
+    const ids = [...new Set((rows ?? []).map((r) => r.user_id).filter(Boolean))];
+    const { data: profs, error: pErr } = ids.length
+      ? await db.from("profiles").select("id, departments, approved, removed_at").in("id", ids)
+      : { data: [], error: null };
+    if (pErr) throw pErr;
+    const deptsOf = new Map((profs ?? []).filter((p) => p.approved && !p.removed_at).map((p) => [p.id, p.departments ?? []]));
+    const subs: Sub[] = (rows ?? []).filter((r) => deptsOf.has(r.user_id))
+      .map((r) => ({ id: r.id, endpoint: r.endpoint, p256dh: r.p256dh, auth: r.auth, depts: deptsOf.get(r.user_id) as string[] }));
 
-    return json({ ok: true, ...(await pushBatch(alarms as Alarm[], subs ?? [])) });
+    return json({ ok: true, ...(await pushBatch(alarms as Alarm[], subs)) });
   } catch (e) {
     console.error(e);
     return json({ error: (e as Error).message }, 500);
