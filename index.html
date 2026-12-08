@@ -3439,7 +3439,7 @@
 
     // --- CALCULATORS ---
     let calcMode = 'dose';
-    const calcVals = { baby: '', tf: '', feed: '', medml: '', aa: '', natype: 'Na3%', na: '', k: '', ca: '', ph: '', tgir: '', line: 'Central Line', w: '', dk: '', conc: '', mlkg: '', feeds: '8', dex: '', rate: '', gir: '', imgs: '', iml: '', idose: '', irate: '', iunit: 'min', gaw: '', gad: '', dob: '', fkcal: '', cgir: '', aag: '', lipml: '', nacur: '', natgt: '', nafac: '', hcur: '', htgt: '', bvol: '', hdon: '' };
+    const calcVals = { baby: '', tf: '', feed: '', medml: '', aa: '', natype: 'Na3%', na: '', k: '', ca: '', ph: '', tgir: '', line: 'Central Line', w: '', dk: '', conc: '', mlkg: '', feeds: '8', dex: '', rate: '', gir: '', istock: '', iml: '', ihrs: '24', idose: '', iunit: 'min', gaw: '', gad: '', dob: '', fkcal: '', cgir: '', aag: '', lipml: '', nacur: '', natgt: '', nafac: '', hcur: '', htgt: '', bvol: '', hdon: '' };
     function setCalcMode(m) { calcMode = m; renderCalc(); const on = document.querySelector('.calc-nav .cn-item.on'); if (on && window.innerWidth < 900) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
     function calcInput(id, label, key, extra = '') {
       return `<div class="fld"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(calcVals[key])}" oninput="calcVals['${key}']=this.value;calcUpdate()" ${extra}></div>`;
@@ -3473,9 +3473,9 @@
           <div class="fld-row">${calcInput('cPh', 'Phosphate', 'ph')}<div></div></div>`;
       if (calcMode === 'gir') form = `<div class="fld-row">${calcInput('cDex', 'Dextrose %', 'dex')}${calcInput('cRate', 'Rate (mL/hr)', 'rate')}</div>${calcInput('cGir', 'Target GIR (mg/kg/min), to find the dextrose %', 'gir', 'placeholder="optional"')}`;
       if (calcMode === 'inf') form = `
-          <div class="fld-row">${calcInput('cImg', 'Drug in syringe (mg)', 'imgs')}${calcInput('cIml', 'Made up to (mL)', 'iml')}</div>
-          <div class="fld"><label for="cIunit">Dose unit</label><select id="cIunit" onchange="calcVals.iunit=this.value;renderCalc()">${[['min', 'mcg/kg/min'], ['hr', 'mcg/kg/hr']].map(([v, t]) => `<option value="${v}" ${calcVals.iunit === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-          <div class="fld-row">${calcInput('cIdose', 'Dose (' + (calcVals.iunit === 'hr' ? 'mcg/kg/hr' : 'mcg/kg/min') + ')', 'idose')}${calcInput('cIrate', 'or rate (mL/hr)', 'irate', 'placeholder="optional"')}</div>`;
+          <div class="fld-row">${calcInput('cIdose', 'Dose (' + (calcVals.iunit === 'hr' ? 'mcg/kg/hr' : 'mcg/kg/min') + ')', 'idose')}<div class="fld"><label for="cIunit">Dose unit</label><select id="cIunit" onchange="calcVals.iunit=this.value;renderCalc()">${[['min', 'mcg/kg/min'], ['hr', 'mcg/kg/hr']].map(([v, t]) => `<option value="${v}" ${calcVals.iunit === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+          ${calcInput('cIstock', 'Stock concentration (mg/mL)', 'istock', 'placeholder="from the ampoule"')}
+          <div class="fld-row">${calcInput('cIml', 'Final volume (mL)', 'iml', 'placeholder="you choose"')}<div class="fld"><label for="cIhrs">Syringe runs for</label><select id="cIhrs" onchange="calcVals.ihrs=this.value;calcUpdate()">${['24', '12', '6'].map(v => `<option value="${v}" ${calcVals.ihrs === v ? 'selected' : ''}>${v} hours</option>`).join('')}</select></div></div>`;
       if (calcMode === 'age') form = `
           <div class="fld-row">${calcInput('cGaw', 'GA at birth: weeks', 'gaw')}${calcInput('cGad', 'and days', 'gad', 'placeholder="0"')}</div>
           <div class="fld"><label for="cDob">Date of birth</label><input id="cDob" type="date" value="${esc(calcVals.dob)}" max="${todayISO()}" oninput="calcVals.dob=this.value;calcUpdate()"></div>`;
@@ -3496,7 +3496,7 @@
         gir: 'GIR = dextrose % × rate (mL/hr) ÷ (6 × weight).',
         fluids: 'mL/day = mL/kg/day × weight. mL/hr = mL/day ÷ 24.',
         dose: 'Dose = dose per kg × weight. Volume = dose ÷ concentration.',
-        inf: 'Concentration = mg × 1000 ÷ mL. Rate (mL/hr) = dose × weight × 60 ÷ concentration (÷ 1 for mcg/kg/hr).',
+        inf: 'Drug needed = dose × weight × 60 × hours (no × 60 for mcg/kg/hr). Volume from the stock = drug ÷ stock concentration. Diluent = final volume − drug volume. Rate (mL/hr) = final volume ÷ hours.',
         age: 'Day of life counts the birth day as day 0, like the patient page. PMA = GA at birth + age. Corrected age = PMA − 40 weeks.',
         kcal: 'Feeds: mL × kcal/100 mL. Glucose: GIR × 1.44 × 3.4. Amino acids: g × 4. Lipid 20%: 2 kcal per mL.',
         na: 'Na deficit (mmol) = (target − current) × factor × weight. NaCl 3% = 0.513 mmol/mL, NS = 0.154 mmol/mL. Rate of correction follows your unit protocol.',
@@ -3565,13 +3565,31 @@
       if (calcMode === 'na' && !(n('nacur') > 0 && n('natgt') > 0)) return empty('Enter current and target Na.');
       if (calcMode === 'blood' && !(n('hcur') > 0 && n('htgt') > 0)) return empty('Enter current and target Hct.');
       if (calcMode === 'inf') {
-        const conc = n('imgs') * 1000 / n('iml');
         const per = calcVals.iunit === 'hr' ? 1 : 60;
         const unit = calcVals.iunit === 'hr' ? 'mcg/kg/hr' : 'mcg/kg/min';
-        if (!(conc > 0)) { out.innerHTML = '<p class="calc-empty">Enter the drug amount and the volume.</p>'; return; }
-        html = res(f(conc, 1), 'mcg per mL');
-        if (n('idose') > 0) html += res(f(n('idose') * w * per / conc, 2) + ' mL/hr', 'rate for ' + f(n('idose'), 3) + ' ' + unit);
-        if (n('irate') > 0) html += res(f(n('irate') * conc / (w * per), 3), unit + ' at ' + f(n('irate'), 2) + ' mL/hr');
+        const hrs = parseFloat(calcVals.ihrs) || 24;
+        if (!(n('idose') > 0)) { out.innerHTML = `<p class="calc-empty">Enter the dose in ${unit}.</p>`; return; }
+        const perHr = n('idose') * w * per;               // mcg per hour
+        const amount = perHr * hrs;                        // mcg for the whole syringe
+        const mg = x => x >= 1000 ? f(x / 1000, 2) + ' mg' : f(x, 1) + ' mcg';
+        html = (per === 60 ? res(f(n('idose') * w, 2) + ' mcg/min', 'per minute') : '') + res(f(perHr, 1) + ' mcg/hr', 'per hour') + res(mg(amount), 'drug for ' + hrs + ' h');
+        if (!(n('istock') > 0)) { html += `<p class="hint" style="grid-column:1/-1;margin:0;">Add the stock concentration to see how many mL to draw.</p>`; }
+        else {
+          const drugMl = amount / (n('istock') * 1000);
+          html += res(f(drugMl, 2) + ' mL', 'draw from the stock');
+          if (!(n('iml') > 0)) html += `<p class="hint" style="grid-column:1/-1;margin:0;">Choose the final volume after dilution to get the diluent and the rate.</p>`;
+          else {
+            const dil = n('iml') - drugMl, rate = n('iml') / hrs, fin = amount / n('iml');
+            if (dil < 0) html += res('Too small', 'final volume must be at least ' + f(drugMl, 2) + ' mL', true);
+            else {
+              html += res(f(dil, 2) + ' mL', 'diluent to add') + res(fin >= 1000 ? f(fin / 1000, 3) + ' mg/mL' : f(fin, 1) + ' mcg/mL', 'final concentration')
+                + res(f(rate, 2) + ' mL/hr', 'pump rate', rate < 0.3);
+              if (drugMl < 0.1) html += `<p class="hint" style="grid-column:1/-1;margin:0;color:#92400e;">Under 0.1 mL from the stock is hard to measure. Pre-dilute the stock first.</p>`;
+              if (rate < 0.3) html += `<p class="hint" style="grid-column:1/-1;margin:0;color:#92400e;">Rate under 0.3 mL/hr: pumps are less accurate this slow. Use a bigger final volume.</p>`;
+              html += `<p class="hint" style="grid-column:1/-1;margin:0;">Adds ${f(rate * 24, 1)} mL/day to the fluids.</p>`;
+            }
+          }
+        }
       }
       if (calcMode === 'kcal') {
         const v0 = k => (isFinite(n(k)) ? n(k) : 0);
