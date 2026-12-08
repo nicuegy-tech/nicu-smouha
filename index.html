@@ -1528,7 +1528,10 @@
     .pf-dlist { padding: 2px 0 2px 28px; }
     .pf-item.sm { min-height: 36px; padding: 7px 10px; font-size: 13px; }
     .pf-item.sm.on { font-weight: 600; color: var(--cl-teal-d); }
-    .pf-item.muted { color: #6b7280; font-size: 12.5px; }
+    .pf-item.muted { white-space: nowrap; color: var(--cl-teal-d); font-size: 12px; font-weight: 600; min-height: 32px !important; padding: 4px 10px !important; margin-top: 4px; background: none !important; }
+    .pf-item.muted:hover { text-decoration: underline; }
+    #pfDept { display: flex; flex-direction: column; gap: 2px; padding: 2px 0 4px; }
+    .pf-cur { margin-top: 2px; }
     .pf-tick { margin-left: auto; }
     .pf-foot { display: contents; }
   </style>
@@ -2175,7 +2178,7 @@
         const ico = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M12 8v4M10 10h4"/></svg>';
         box.innerHTML = `<button type="button" class="pf-item pf-cur" ${multi ? 'onclick="pfDeptOpen=!pfDeptOpen;drawPfExtras()"' : 'disabled'} aria-expanded="${pfDeptOpen}">${ico}<span style="flex:1">${esc(deptName(state.dept) || '—')}</span>${multi ? `<span class="pf-chg">${pfDeptOpen ? 'Close' : 'Change'}</span>` : ''}</button>`
           + (multi && pfDeptOpen ? `<div class="pf-dlist">${mine.map(id => `<button type="button" role="menuitemradio" aria-checked="${id === state.dept}" class="pf-item sm ${id === state.dept ? 'on' : ''}" onclick="pfDeptOpen=false;togglePf(false);setDept('${esc(id)}')">${esc(deptName(id))}${id === state.dept ? '<span class="pf-tick">✓</span>' : ''}</button>`).join('')}</div>` : '')
-          + `<button type="button" class="pf-item sm muted" onclick="togglePf(false);openAccessRequest()">Request access to another department</button>`;
+          + `<button type="button" class="pf-item sm muted" onclick="togglePf(false);openAccessRequest()">+ Request access to another department</button>`;
       }
       const pp = document.getElementById('pfPush');
       if (pp) (async () => {
