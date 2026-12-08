@@ -1336,7 +1336,7 @@
     header#appHeader { padding-top: var(--sat); box-sizing: border-box; }
     .sidebar { padding-top: calc(18px + var(--sat)); }
     #ringScreen { padding-top: calc(28px + var(--sat)); }
-    #authScreen { padding-top: calc(16px + var(--sat)) !important; }
+    #authScreen { padding-top: var(--sat) !important; }
     .modal-backdrop { padding-top: calc(24px + var(--sat)); }
 
     #alarmBanner { cursor: default; padding: 0 8px 0 0; }
@@ -1543,17 +1543,72 @@
     .sb-logo { width: 36px; height: 36px; flex: none; display: block; }
     .hdr-logo { display: none; width: 24px; height: 24px; margin-right: 2px; }
     @media (max-width: 1099px) { .hdr-logo { display: inline-block; } body[data-tab="meds"] .hdr-logo, body[data-tab="feeding"] .hdr-logo, body[data-tab="tpn"] .hdr-logo, body[data-tab="info"] .hdr-logo, body[data-tab="patients"] .hdr-logo { display: none; } }
+    .auth { background: #f4f5f7; }
+    .auth-side { flex: 1 1 50%; background: #0f2a2e; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 48px; position: relative; overflow: hidden; min-height: 100%; }
+    .auth-side::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px; }
+    .auth-brand { position: relative; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; animation: clRise .5s ease both; }
+    .auth-art { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .auth-art svg { width: min(100%, 460px); height: auto; animation: clRise .7s .1s ease both; }
+    .au-ecg { stroke-dasharray: 520; stroke-dashoffset: 520; animation: auDraw 2.6s .4s ease-out forwards, auGlow 3s 3s ease-in-out infinite; }
+    .au-pill { animation: clFloat 4s ease-in-out infinite; } .au-baby { animation: clFloat 5s .5s ease-in-out infinite; }
+    .au-plus { animation: haPulse 2.4s ease-in-out infinite; transform-origin: 318px 160px; } .au-tab { animation: clFloat 3.5s 1s ease-in-out infinite; }
+    @keyframes auDraw { to { stroke-dashoffset: 0; } } @keyframes auGlow { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+    .auth-copy { position: relative; max-width: 440px; animation: clRise .6s .2s ease both; }
+    .auth-copy h1 { font-size: 1.9rem; line-height: 1.2; font-weight: 800; margin: 0 0 10px; color: #fff; }
+    .auth-copy p { margin: 0; color: #a9c0c2; font-size: 15px; line-height: 1.6; }
+    .auth-card { flex: 0 1 460px; align-self: center; margin: 32px auto !important; max-width: 420px; width: calc(100% - 32px); padding: 32px 32px 28px !important; border-radius: 20px !important; animation: clRise .5s .15s ease both; }
+    @media (min-width: 900px) { .auth-card { margin: auto 6vw !important; } }
+    .auth-head { text-align: center; margin-bottom: 22px; }
+    .auth-logo { display: none; margin: 0 auto 10px; }
+    .auth-head h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 4px; }
+    .auth-sub { font-size: .9rem; color: #6b7280; }
+    .auth-card label { font-size: 13px; font-weight: 600; color: #374151; display: block; margin: 14px 0 6px !important; }
+    .auth-card input, .auth-card select { min-height: 48px; border-radius: 12px !important; transition: border-color .15s, box-shadow .15s; }
+    .auth-card input:focus, .auth-card select:focus { border-color: var(--cl-teal) !important; box-shadow: 0 0 0 4px rgba(31,122,108,.14) !important; outline: none; }
+    .pw-wrap { position: relative; } .pw-wrap input { padding-right: 48px !important; width: 100%; }
+    .pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: none; color: #6b7280; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pw-eye:hover { background: #f4f5f7; } .pw-eye.on { color: var(--cl-teal); }
+    #authSubmitBtn { min-height: 50px; border-radius: 12px !important; font-size: 15px; font-weight: 700; margin-top: 22px !important; transition: transform .15s, box-shadow .2s, background .2s; }
+    #authSubmitBtn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(31,122,108,.28); }
+    #authSubmitBtn:active { transform: translateY(0) scale(.99); }
+    #authToggleLink { color: var(--cl-teal-d); font-weight: 600; text-decoration: none; }
+    #authToggleLink:hover { text-decoration: underline; }
+    #authForms > div:last-child { margin-top: 16px !important; }
+    @media (max-width: 899px) {
+      .auth-side { display: none; } .auth { align-items: center; justify-content: center; }
+      .auth-logo { display: block; } .auth-card { margin: 24px 16px !important; width: auto; flex: 1 1 auto; max-width: 420px; padding: 28px 22px 24px !important; }
+      .auth { padding: 0 0 env(safe-area-inset-bottom); }
+    }
   </style>
 </head>
 <body>
 
   <!-- LOGIN / SIGN-UP SCREEN (shown until a signed-in, approved account) -->
-  <div id="authScreen" style="position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;">
-    <div class="card" style="max-width:420px;width:100%;margin:0;">
-      <div style="text-align:center;margin-bottom:12px;">
-        <img src="/logo.svg?v=2" alt="" width="52" height="52" style="display:block;margin:0 auto;">
-        <h2 style="font-size:1.15rem;">Smouha University Hospital</h2>
-        <div style="font-size:0.82rem;color:var(--muted);" id="authSubtitle">Sign in with your staff account</div>
+  <div id="authScreen" class="auth" style="position:fixed;inset:0;z-index:2000;display:flex;overflow-y:auto;">
+    <aside class="auth-side" aria-hidden="true">
+      <div class="auth-brand"><img src="/logo.svg?v=2" alt="" width="40" height="40"><span>Smouha University Hospital</span></div>
+      <div class="auth-art">
+        <svg viewBox="0 0 360 260">
+          <circle cx="200" cy="130" r="112" fill="rgba(255,255,255,.05)"/>
+          <circle cx="200" cy="130" r="78" fill="rgba(255,255,255,.06)"/>
+          <path class="au-ecg" d="M20 200h70l14-30 18 56 20-80 16 54h50l12-18 10 18h110" fill="none" stroke="#5fd3bd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="#e8f3f0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M168 52v38a32 32 0 0 0 64 0V52"/><path d="M200 122v22a28 28 0 0 0 56 0v-16"/>
+          </g>
+          <circle cx="256" cy="116" r="13" fill="#0f2a2e" stroke="#e8f3f0" stroke-width="8"/>
+          <g class="au-pill"><g transform="rotate(-35 300 60)"><rect x="276" y="49" width="50" height="22" rx="11" fill="#fff"/><path d="M301 49h14a11 11 0 0 1 0 22h-14z" fill="#f5b301"/></g></g>
+          <g class="au-baby"><circle cx="112" cy="110" r="32" fill="#fff"/><path d="M104 80c5-7 14-7 16 0" fill="none" stroke="#0f2a2e" stroke-width="4" stroke-linecap="round"/><path d="M99 108q4 4 8 0M117 108q4 4 8 0M107 122q5 5 10 0" fill="none" stroke="#0f2a2e" stroke-width="3.5" stroke-linecap="round"/><circle cx="96" cy="117" r="4" fill="#fbd5c5"/><circle cx="128" cy="117" r="4" fill="#fbd5c5"/></g>
+          <g class="au-plus"><path d="M318 150v20M308 160h20" stroke="#f5b301" stroke-width="6" stroke-linecap="round"/></g>
+          <circle class="au-tab" cx="70" cy="60" r="9" fill="none" stroke="#5fd3bd" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="auth-copy"><h1>Care, orders and alarms in one place.</h1><p>Medication orders, feeding, TPN and handover for every department, shared live with your team.</p></div>
+    </aside>
+    <div class="card auth-card">
+      <div class="auth-head">
+        <img class="auth-logo" src="/logo.svg?v=2" alt="" width="52" height="52">
+        <h2>Welcome back</h2>
+        <div class="auth-sub" id="authSubtitle">Sign in with your staff account</div>
       </div>
       <div id="authConfigWarning" class="alert-box alert-danger" style="display:none;margin-bottom:10px;">
         Supabase is not configured yet. Open this file and set <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> at the top of the script.
@@ -1569,15 +1624,15 @@
           <input type="text" id="authFullName" placeholder="e.g. Nora Radwan" autocomplete="name" />
           <label style="margin-top:8px;">Requested role</label>
           <select id="authRole">
-            <option value="doctor">🩺 Doctor</option>
-            <option value="pharmacist" selected>💊 Clinical Pharmacist</option>
+            <option value="doctor">Doctor</option>
+            <option value="pharmacist" selected>Clinical pharmacist</option>
           </select>
         </div>
         <label style="margin-top:8px;">Email or username *</label>
         <input type="text" id="authEmail" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" />
         <label style="margin-top:8px;">Password *</label>
-        <input type="password" id="authPassword" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuth()" />
-        <button class="btn btn-primary" type="button" id="authSubmitBtn" style="width:100%;margin-top:12px;" onclick="submitAuth()">🔐 Sign in</button>
+        <div class="pw-wrap"><input type="password" id="authPassword" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuth()" /><button type="button" class="pw-eye" aria-label="Show password" onclick="const i=document.getElementById('authPassword');const sh=i.type==='password';i.type=sh?'text':'password';this.setAttribute('aria-label',sh?'Hide password':'Show password');this.classList.toggle('on',sh)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <button class="btn btn-primary" type="button" id="authSubmitBtn" style="width:100%;margin-top:12px;" onclick="submitAuth()">Sign in</button>
         <div style="text-align:center;margin-top:10px;font-size:0.84rem;">
           <a href="#" id="authToggleLink" onclick="toggleAuthMode();return false;">New staff member? Create an account</a>
         </div>
@@ -2795,7 +2850,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
     function toggleAuthMode() {
       authMode = authMode === 'signin' ? 'signup' : 'signin';
       document.getElementById('signupExtra').style.display = authMode === 'signup' ? 'block' : 'none';
-      document.getElementById('authSubmitBtn').textContent = authMode === 'signup' ? '📝 Create account' : '🔐 Sign in';
+      document.getElementById('authSubmitBtn').textContent = authMode === 'signup' ? 'Create account' : 'Sign in';
       document.getElementById('authToggleLink').textContent = authMode === 'signup'
         ? 'Already have an account? Sign in' : 'New staff member? Create an account';
       document.getElementById('authPassword').autocomplete = authMode === 'signup' ? 'new-password' : 'current-password';
