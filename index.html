@@ -1483,6 +1483,36 @@
     .pf-item { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; font: inherit; font-size: 14px; color: #1f2937; padding: 10px; border-radius: 10px; cursor: pointer; text-align: left; min-height: 44px; }
     .pf-item:hover { background: #f4f5f7; } .pf-item.danger { color: #b91c1c; }
     @media (max-width: 700px) { .pf-name, .pf-chev { display: none; } .pf-btn { padding: 4px; } }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 40px; border-radius: 10px; border: 1px solid #e3e6ea; background: #fff; color: #374151; cursor: pointer; transition: background .15s, border-color .15s, color .15s; padding: 0; vertical-align: middle; }
+    .icon-btn:hover { background: #f4f5f7; border-color: #cfd4da; }
+    .icon-btn:focus-visible { outline: 2px solid var(--cl-teal); outline-offset: 2px; }
+    .icon-btn.danger { color: #b91c1c; border-color: #f3d0d0; } .icon-btn.danger:hover { background: #fef2f2; border-color: #f0b4b4; }
+    .pf-head .icon-btn { margin-left: auto; }
+    .danger-zone .icon-btn { align-self: flex-start; }
+    .sec-row .icon-btn { width: 34px; height: 34px; min-width: 34px; }
+    @media (pointer: coarse) { .icon-btn { width: 44px; height: 44px; min-width: 44px; } }
+    .nt { position: relative; }
+    .nt-menu { position: absolute; right: -8px; top: calc(100% + 8px); width: 360px; max-width: calc(100vw - 24px); background: #fff; border: 1px solid #e6e8ec; border-radius: 14px; box-shadow: 0 16px 40px rgba(15,23,42,.14); z-index: 2000; animation: clPop .18s ease both; display: flex; flex-direction: column; max-height: min(70vh, 520px); }
+    .nt-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; border-bottom: 1px solid #eef0f2; }
+    .nt-head strong { font-size: 15px; }
+    .nt-list { overflow-y: auto; padding: 6px; flex: 1; min-height: 0; }
+    .nt-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 10px; }
+    .nt-item:hover { background: #f7f8fa; }
+    .nt-item.open { background: #fef6f6; } .nt-item.open:hover { background: #fdeeee; }
+    .nt-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd2d9; margin-top: 6px; flex: none; }
+    .nt-item.open .nt-dot { background: #dc2626; }
+    .nt-body { flex: 1; min-width: 0; }
+    .nt-msg { font-size: 13.5px; color: #1f2937; line-height: 1.4; }
+    .nt-meta { font-size: 12px; color: #6b7280; margin-top: 3px; }
+    .nt-link { border: 0; background: none; padding: 0; font: inherit; color: var(--cl-teal-d); font-weight: 600; cursor: pointer; }
+    .nt-ack { flex: none; border: 1px solid #f0b4b4; background: #fff; color: #b91c1c; font: inherit; font-size: 12px; font-weight: 600; border-radius: 8px; padding: 6px 10px; cursor: pointer; min-height: 32px; }
+    .nt-ack:hover { background: #fef2f2; }
+    .nt-sec { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #9aa3ad; padding: 10px 10px 4px; }
+    .nt-empty { margin: 0; padding: 18px 10px; text-align: center; color: #6b7280; font-size: 13px; }
+    .nt-foot { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-top: 1px solid #eef0f2; }
+    .nt-btn { border: 1px solid #e3e6ea; background: #fff; font: inherit; font-size: 13px; font-weight: 600; border-radius: 9px; padding: 8px 12px; cursor: pointer; color: #374151; min-height: 36px; }
+    .nt-btn.primary { background: var(--cl-teal); border-color: var(--cl-teal); color: #fff; }
+    @media (max-width: 700px) { .nt-menu { position: fixed; left: 12px; right: 12px; width: auto; top: calc(var(--hdr-h, 56px) + var(--sat, 0px) + 6px); } }
   </style>
 </head>
 <body>
@@ -1500,7 +1530,7 @@
       </div>
       <div id="authPendingBox" class="alert-box" style="display:none;margin-bottom:10px;background:var(--warning-light);border:1px solid #fcd34d;">
         ⏳ Your account is waiting for admin approval. You will be able to open patient files once an admin approves it.
-        <div style="margin-top:8px;"><button class="btn btn-sm btn-secondary" type="button" onclick="signOut()">Sign out</button>
+        <div style="margin-top:8px;"><button class="icon-btn" type="button" onclick="signOut()" aria-label="Sign out" title="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg></button>
         <button class="btn btn-sm btn-primary" type="button" onclick="bootAfterLogin()">↻ Check again</button></div>
       </div>
       <div id="authForms">
@@ -1551,17 +1581,17 @@
     <button class="hdr-icon" id="hdrMenuBtn" type="button" onclick="toggleSidebar()" aria-label="Open menu" aria-controls="sidebar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="hdr-back" id="hdrBackBtn" type="button" onclick="switchTab('home')" style="display:none;">‹ Patients</button>
     <span class="hdr-title" id="hdrTitle">Patients</span>
-    <button class="hdr-icon" id="bellBtn" type="button" onclick="switchTab('alerts')" aria-label="Activity"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="bell-count" id="alarmCountBadge" style="display:none;">0</span></button>
+    <div class="nt" id="ntWrap"><button class="hdr-icon" id="bellBtn" type="button" onclick="toggleNt()" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="ntMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="bell-count" id="alarmCountBadge" style="display:none;">0</span></button>
+      <div class="nt-menu" id="ntMenu" hidden></div></div>
     <div class="pf" id="pfWrap">
       <button class="pf-btn" id="pfBtn" type="button" onclick="togglePf()" aria-haspopup="menu" aria-expanded="false" aria-controls="pfMenu">
         <span class="dr-av pf-av" id="avatarInitials">—</span><span class="pf-name" id="umName">—</span>
         <svg class="pf-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="pf-menu" id="pfMenu" role="menu" hidden>
-        <div class="pf-head"><span class="dr-av pf-av lg" id="pfAv2">—</span><span class="pf-who"><strong id="pfName2">—</strong><span id="umRole"></span></span></div>
+        <div class="pf-head"><span class="dr-av pf-av lg" id="pfAv2">—</span><span class="pf-who"><strong id="pfName2">—</strong><span id="umRole"></span></span><button class="icon-btn danger" type="button" onclick="togglePf(false);signOut()" aria-label="Sign out" title="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg></button></div>
         <div class="pf-tags"><span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></div>
         <button type="button" role="menuitem" class="pf-item" onclick="togglePf(false);switchTab('account')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account settings</button>
-        <button type="button" role="menuitem" class="pf-item danger" onclick="togglePf(false);signOut()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>Sign out</button>
       </div>
     </div>
   </header>
@@ -1671,7 +1701,7 @@
         This phone has <strong id="importOldCount">0</strong> patient file(s) from the old version of the app (saved only on this phone).
         <div style="margin-top:8px;"><button class="btn btn-sm btn-primary" type="button" onclick="importOldLocalData()">Upload them to the server</button></div>
       </div>
-      <div class="two-btn" style="margin-top:18px;"><button class="btn btn-outline-danger btn-lg" type="button" onclick="signOut()">Sign out</button></div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;"><button class="icon-btn danger" type="button" onclick="signOut()" aria-label="Sign out" title="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg></button></div>
       <div hidden><span id="acctInfo"></span><span id="syncDiagnosticBox"></span><div id="adminPanel"></div></div>
     </div>
 
@@ -2079,15 +2109,50 @@
     // Admin (access) is separate from the title (doctor / clinical pharmacist)
     function isAdminP(p) { return !!p && (p.is_admin === true || p.role === 'admin'); }
     function isAdmin() { return isAdminP(currentProfile); }
+    function toggleNt(open) {
+      const m = document.getElementById('ntMenu'), b = document.getElementById('bellBtn');
+      if (!m) return;
+      const show = open === undefined ? m.hidden : open;
+      if (show) { togglePf(false); drawNt(); }
+      m.hidden = !show; b.setAttribute('aria-expanded', String(show));
+    }
+    function drawNt() {
+      const m = document.getElementById('ntMenu');
+      if (!m || !currentProfile) return;
+      const open = openAlarms().slice().sort((a, b) => b.createdAt - a.createdAt);
+      const openIds = new Set(open.map(a => a.id));
+      const recent = (state.alarms || []).filter(a => !openIds.has(a.id)).sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
+      const pt = id => id && state.patients.find(p => p.id === id);
+      const item = (a, isOpen) => { const p = pt(a.patientId); return `
+        <div class="nt-item ${isOpen ? 'open' : ''}">
+          <span class="nt-dot" aria-hidden="true"></span>
+          <div class="nt-body">
+            <div class="nt-msg">${esc(a.message || '')}</div>
+            <div class="nt-meta">${esc(minsAgo(a.createdAt))} ago${a.by && a.by !== '—' ? ' · ' + esc(a.by) : ''}${p ? ` · <button type="button" class="nt-link" onclick="toggleNt(false);goPatient('${esc(p.id)}','meds')"><bdi>${esc(p.name)}</bdi> ›</button>` : ''}${!isOpen && a.acknowledgedName ? ' · ✓ ' + esc(nameOnly(a.acknowledgedName)) : ''}</div>
+          </div>
+          ${isOpen && canSee('alerts') ? `<button type="button" class="nt-ack" onclick="ackOne('${esc(a.id)}')">Acknowledge</button>` : ''}
+        </div>`; };
+      m.innerHTML = `
+        <div class="nt-head"><strong>Notifications</strong>${open.length ? `<span class="tag crit">${open.length} open</span>` : ''}</div>
+        <div class="nt-list">
+          ${open.length ? open.map(a => item(a, true)).join('') : '<p class="nt-empty">No open alarms. All clear.</p>'}
+          ${recent.length ? `<div class="nt-sec">Earlier</div>${recent.map(a => item(a, false)).join('')}` : ''}
+        </div>
+        <div class="nt-foot">
+          ${open.length > 1 ? `<button type="button" class="nt-btn" onclick="ackFromHome()">Acknowledge all</button>` : '<span></span>'}
+          <button type="button" class="nt-btn primary" onclick="toggleNt(false);switchTab('alerts')">View all activity</button>
+        </div>`;
+    }
     function togglePf(open) {
       const m = document.getElementById('pfMenu'), b = document.getElementById('pfBtn');
       if (!m) return;
       const show = open === undefined ? m.hidden : open;
+      if (show) toggleNt(false);
       if (show) { const a = document.getElementById('avatarInitials'), n = document.getElementById('umName'); document.getElementById('pfAv2').textContent = a ? a.textContent : ''; document.getElementById('pfName2').textContent = n ? n.dataset.full || n.textContent : ''; }
       m.hidden = !show; b.setAttribute('aria-expanded', String(show));
     }
-    document.addEventListener('click', e => { const w = document.getElementById('pfWrap'); if (w && !w.contains(e.target)) togglePf(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') togglePf(false); });
+    document.addEventListener('click', e => { const w = document.getElementById('pfWrap'); if (w && !w.contains(e.target)) togglePf(false); const n = document.getElementById('ntWrap'); if (n && !n.contains(e.target) && !(e.target.closest && e.target.closest('.nt-ack'))) toggleNt(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { togglePf(false); toggleNt(false); } });
     // --- DEPARTMENTS ---
     let DEPTS = [['nicu', 'NICU'], ['picu', 'PICU'], ['leukemia', 'Leukemia'], ['surgery', 'Surgery'], ['nephrology', 'Nephrology'], ['palliative', 'Palliative care']]
       .map(([id, name], i) => ({ id, name, sort: i + 1, color: ['#1f7a6c', '#1e88f2', '#a855f7', '#f0457a', '#f59e0b', '#64748b'][i] }));
@@ -3191,7 +3256,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
       if (!p || !box) return;
       const active = p.status === 'active';
       box.innerHTML = `
-        <div class="sec-row"><h2 class="sec">Patient details</h2><span>${active && canWrite() ? `<button class="link-btn" type="button" onclick="openTransfer('${esc(p.id)}')">Transfer</button> · ` : ''}<button class="link-btn" type="button" onclick="openEditPatientModal('${esc(p.id)}')">Edit</button></span></div>
+        <div class="sec-row"><h2 class="sec">Patient details</h2><span>${active && canWrite() ? `<button class="link-btn" type="button" onclick="openTransfer('${esc(p.id)}')">Transfer</button> · ` : ''}<button class="icon-btn" type="button" onclick="openEditPatientModal('${esc(p.id)}')" aria-label="Edit patient details" title="Edit patient details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></span></div>
         <div class="group">
           ${infoRow('MRN', p.fileNumber)}
           ${infoRow('Date of birth', p.dob)}
@@ -3281,9 +3346,9 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
       const who = [m.by ? `Ordered by ${esc(m.by)}${m.time ? ' · ' + esc(m.time) : ''}` : '', !stopped && m.acceptedByDoctor && m.acceptedByDoctorName && m.acceptedByDoctorName !== 'Doctor' ? `Accepted by Dr. ${esc(m.acceptedByDoctorName)}` : ''].filter(Boolean).join(' · ');
       const pill = stopped ? '<span class="spill off">Stopped</span>' : pending ? '<span class="spill warn">Waiting for doctor</span>' : '<span class="spill ok">Accepted</span>';
       const actions = canAct ? `<div class="med-actions">
-          <button class="btn btn-secondary" type="button" onclick="startEditMed('${m.id}')">Edit</button>
+          <button class="icon-btn" type="button" onclick="startEditMed('${m.id}')" aria-label="Edit order" title="Edit order"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
           <button class="btn btn-secondary" type="button" onclick="openMedLabelModal('${m.id}')">Labels (${lbl})</button>
-          <button class="btn btn-outline-danger" type="button" onclick="stopMed('${m.id}')">Stop</button>
+          <button class="icon-btn danger" type="button" onclick="stopMed('${m.id}')" aria-label="Stop medication" title="Stop medication"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></button>
           ${isDoctor() ? (pending
             ? `<button class="btn btn-primary grow" type="button" onclick="toggleVerifyMed('${m.id}')">Accept order</button>`
             : `<button class="btn btn-secondary" type="button" onclick="toggleVerifyMed('${m.id}')">Unaccept</button>`) : ''}
@@ -3421,7 +3486,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
             <span class="row-sub">${esc(roleLine(p))}</span>
             <span class="row-sub">${esc(loginName(p) || (currentUser && currentUser.email) || '')}</span>
           </div>
-          <button class="btn btn-secondary" type="button" onclick="openProfileEdit()">Edit</button>
+          <button class="icon-btn" type="button" onclick="openProfileEdit()" aria-label="Edit your details" title="Edit your details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
         </div>
         ${missing ? '<button class="notice warn" type="button" onclick="openProfileEdit()"><strong>Add your first and last name</strong> so the team sees your name instead of your email · Edit ›</button>' : ''}`;
     }
@@ -3476,7 +3541,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
           <span class="av">${esc(initialsOf(personName(u)))}</span>
           <span class="u-main"><span class="u-name">${esc(personName(u))}</span><span class="u-sub">${esc(userSub(u))}</span></span>
           <span class="u-pend">
-            <button class="btn btn-secondary" type="button" onclick="openUserSheet('${esc(u.id)}')">Edit</button>
+            <button class="icon-btn" type="button" onclick="openUserSheet('${esc(u.id)}')" aria-label="Edit user" title="Edit user"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
             <button class="btn btn-primary" type="button" onclick="updateStaff('${esc(u.id)}', { approved: true })">Approve</button>
           </span></div>`;
       }
@@ -3523,7 +3588,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
       if (openInv.length && !st.q && st.f === 'all') html += `<h2 class="sec">Invite links not used yet · ${openInv.length}</h2><div class="group">${openInv.map(i => `
           <div class="row static"><span class="row-txt"><span class="row-main">${esc(ROLE_LABEL[i.role] || i.role)}${i.is_admin ? ' · Admin' : ''}</span><span class="row-sub">Expires ${esc(new Date(i.expires_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))}</span></span>
             <button class="link-btn" type="button" onclick="copyInvite('${esc(i.token)}')">Copy</button>
-            <button class="link-btn danger" type="button" onclick="revokeInvite('${esc(i.id)}')">Cancel</button></div>`).join('')}</div>`;
+            <button class="icon-btn danger" type="button" onclick="revokeInvite('${esc(i.id)}')" aria-label="Cancel invite link" title="Cancel invite link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')}</div>`;
       list.innerHTML = html;
     }
     async function updateStaff(id, patch) {
@@ -3592,7 +3657,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
           ${u.approved
             ? `<button class="btn btn-ghost-danger" type="button" onclick="blockUser('${esc(u.id)}')">Block (can’t sign in)</button>`
             : `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal');updateStaff('${esc(u.id)}', { approved: true })">Approve</button>`}
-          <button class="btn btn-ghost-danger" type="button" onclick="removeUser('${esc(u.id)}')">Remove user</button>
+          <button class="icon-btn danger" type="button" onclick="removeUser('${esc(u.id)}')" aria-label="Remove user" title="Remove user"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
         </div>`}`;
       openSheet('Edit user', body, `
         <button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
@@ -3890,7 +3955,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
         ${deptToggles('dgDepts', Array.isArray(d.departments) && d.departments.length ? d.departments : DEPTS.map(x => x.id), 'Turn off departments that don’t use this drug.')}
         ${d.updated_by_name ? `<p class="hint">Last change by ${esc(nameOnly(d.updated_by_name))} · ${esc(new Date(d.updated_at).toLocaleDateString())}</p>` : ''}
         ${calc}
-        ${id ? `<div class="danger-zone"><button class="btn btn-ghost-danger" type="button" onclick="hideDrug('${esc(id)}')">Remove from the list</button></div>` : ''}`,
+        ${id ? `<div class="danger-zone"><button class="icon-btn danger" type="button" onclick="hideDrug('${esc(id)}')" aria-label="Remove drug from the list" title="Remove drug from the list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>` : ''}`,
         `<button class="btn btn-secondary" type="button" onclick="closeModal('sheetModal')">Cancel</button>
          <button class="btn btn-primary" type="button" onclick="saveDrug(${id ? `'${esc(id)}'` : ''})">Save</button>`);
       if (document.getElementById('dgW')) drugWeightCalc();
@@ -5828,6 +5893,7 @@ Plan for next shift:">${esc(d.handover_template || '')}</textarea><p class="hint
       const openCount = openAlarms().length;
       const ab = document.getElementById('alarmCountBadge');
       ab.textContent = openCount; ab.style.display = openCount ? '' : 'none';
+      const ntm = document.getElementById('ntMenu'); if (ntm && !ntm.hidden) drawNt();
       document.getElementById('sbAlarmCount').textContent = openCount || '';
       renderActivePatientHeader();
       renderPatients();
