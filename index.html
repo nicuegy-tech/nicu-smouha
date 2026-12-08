@@ -1418,6 +1418,80 @@
     .dept-card { border-top: 4px solid var(--dc, var(--cl-teal)) !important; }
     @keyframes dnIn { from { stroke-dasharray: 0 400; } }
     @media (max-width: 760px) { .dov { grid-template-columns: 1fr; } }
+
+    /* ===== Shared clean-up for all styles ===== */
+    .dept-dot, .sb-dept { border-left-color: var(--line) !important; }
+    .dept-dot { background: currentColor !important; opacity: .45; }
+    .dept-card, .dov-row { --dc: var(--acc) !important; }
+    .dept-badge { --dc: var(--ink2) !important; }
+    .donut .dn-seg { stroke: var(--acc) !important; }
+    .donut .dn-seg:nth-child(2n) { stroke: color-mix(in srgb, var(--acc) 55%, #fff) !important; }
+    .dov-legend i { background: var(--acc) !important; }
+    .hs-item.c-teal, .hs-item.c-amber, .hs-item.c-rose { --acc: var(--acc0) !important; }
+    .hs-item.warn { --acc: #d97706 !important; } .hs-item.crit { --acc: #dc2626 !important; }
+    @media (min-width: 1100px) { #hdrTitle { visibility: hidden; } }
+    @media (max-width: 1099px) { .page-hdr h1, .page-hdr h2 { display: none; } .page-hdr .sub { font-size: 13px; } }
+    .page-hdr { margin-bottom: 20px !important; }
+    #pane-home .page-hdr, #pane-home .hero { margin-bottom: 20px; }
+    .home-sum { margin-bottom: 20px !important; }
+    .sec { margin: 24px 0 10px !important; }
+    .fb-chips, .chips { margin: 12px 0 16px !important; }
+
+    /* 1 — Minimal white */
+    [data-theme="1"] { --acc: #0f766e; --acc0: #111827; --ink2: #4b5563; --line: #e5e7eb; --cl-teal: #0f766e; --cl-teal-d: #115e59; --cl-teal-l: #f0fdfa; --cl-bg: #ffffff; --cl-r: 10px; }
+    [data-theme="1"] body { background: #fff; }
+    [data-theme="1"] .hero { background: none !important; color: #111827; padding: 0 !important; border-radius: 0 !important; animation: none; }
+    [data-theme="1"] .hero h1 { color: #111827; font-size: 1.6rem; font-weight: 700; } [data-theme="1"] .hero p, [data-theme="1"] .hero-crumb { color: #6b7280; opacity: 1; }
+    [data-theme="1"] .hero-art { display: none; }
+    [data-theme="1"] .hero-btn { background: #0f766e; color: #fff; }
+    [data-theme="1"] .group, [data-theme="1"] .stat, [data-theme="1"] .hs-item, [data-theme="1"] .med, [data-theme="1"] .calc-card, [data-theme="1"] .of, [data-theme="1"] .dept-card, [data-theme="1"] .dov-chart, [data-theme="1"] .dov-list { box-shadow: none !important; border: 1px solid #e5e7eb !important; }
+    [data-theme="1"] .hs-item::before, [data-theme="1"] .dept-card { border-top-width: 1px !important; }
+    [data-theme="1"] .hs-item::before { display: none; }
+    [data-theme="1"] .hs-item .hs-ic { background: #f3f4f6 !important; color: #374151 !important; }
+    [data-theme="1"] .sb-item.active { background: #f0fdfa !important; color: #0f766e !important; box-shadow: none !important; }
+    [data-theme="1"] .sb-item.active svg { color: #0f766e; }
+    [data-theme="1"] .sidebar { border-right: 1px solid #e5e7eb; }
+    [data-theme="1"] .search { border: 1px solid #e5e7eb !important; }
+
+    /* 2 — Clinical compact */
+    [data-theme="2"] { --acc: #1d4ed8; --acc0: #0f172a; --ink2: #475569; --line: #e2e8f0; --cl-teal: #1d4ed8; --cl-teal-d: #1e40af; --cl-teal-l: #eff6ff; --cl-bg: #f8fafc; --cl-r: 8px; }
+    [data-theme="2"] body { font-size: 14px; }
+    [data-theme="2"] .hero { background: #fff !important; color: #0f172a; border: 1px solid #e2e8f0; padding: 16px 20px !important; border-radius: 8px !important; }
+    [data-theme="2"] .hero h1 { color: #0f172a; font-size: 1.25rem; font-weight: 600; margin: 2px 0; } [data-theme="2"] .hero p, [data-theme="2"] .hero-crumb { color: #64748b; opacity: 1; margin-bottom: 10px; }
+    [data-theme="2"] .hero-art { display: none; } [data-theme="2"] .hero-btn { background: #1d4ed8; color: #fff; padding: 7px 14px; }
+    [data-theme="2"] .group, [data-theme="2"] .stat, [data-theme="2"] .hs-item, [data-theme="2"] .med, [data-theme="2"] .calc-card, [data-theme="2"] .of, [data-theme="2"] .dept-card, [data-theme="2"] .dov-chart, [data-theme="2"] .dov-list { box-shadow: none !important; border: 1px solid #e2e8f0 !important; border-radius: 8px !important; }
+    [data-theme="2"] .hs-item { padding: 12px 14px !important; } [data-theme="2"] .hs-item::before { display: none; }
+    [data-theme="2"] .hs-item .hs-num { font-size: 24px !important; } [data-theme="2"] .hs-item .hs-ic { width: 34px; height: 34px; background: #eff6ff !important; color: #1d4ed8 !important; }
+    [data-theme="2"] .group > * { padding-top: 8px; padding-bottom: 8px; }
+    [data-theme="2"] .sb-item { min-height: 40px; font-size: 14px; }
+    [data-theme="2"] .sb-item.active { background: #eff6ff !important; color: #1d4ed8 !important; box-shadow: inset 3px 0 0 #1d4ed8 !important; border-radius: 6px; }
+    [data-theme="2"] .sb-item.active svg { color: #1d4ed8; }
+    [data-theme="2"] .group, [data-theme="2"] .hs-item, [data-theme="2"] .dept-card, [data-theme="2"] .stat, [data-theme="2"] .tab-pane.active { animation: none !important; }
+
+    /* 3 — Soft cards (calm version of the reference) */
+    [data-theme="3"] { --acc: #2e8b7a; --acc0: #1f2937; --ink2: #4b5563; --line: #eceef1; --cl-teal: #2e8b7a; --cl-teal-d: #23705f; --cl-teal-l: #e9f4f1; --cl-bg: #f4f5f7; }
+    [data-theme="3"] .hero { background: #fff !important; background-image: none !important; color: #1f2937; padding: 22px 26px !important; }
+    [data-theme="3"] .hero h1 { color: #1f2937; font-size: 1.5rem; } [data-theme="3"] .hero p, [data-theme="3"] .hero-crumb { color: #6b7280; opacity: 1; }
+    [data-theme="3"] .hero-btn { background: #2e8b7a; color: #fff; }
+    [data-theme="3"] .hero-art { opacity: .9; } [data-theme="3"] .hero-art g, [data-theme="3"] .hero-art circle { stroke: #2e8b7a !important; } [data-theme="3"] .hero-art circle[fill^="rgba"] { fill: #e9f4f1 !important; stroke: none !important; }
+    [data-theme="3"] .hs-item .hs-ic { background: #e9f4f1 !important; color: #2e8b7a !important; } [data-theme="3"] .hs-item.warn .hs-ic { background: #fef3c7 !important; color: #b45309 !important; } [data-theme="3"] .hs-item.crit .hs-ic { background: #fee2e2 !important; color: #b91c1c !important; }
+    [data-theme="3"] .hs-item::before { display: none; } [data-theme="3"] .hs-item .hs-num { color: #1f2937 !important; } [data-theme="3"] .hs-item.warn .hs-num { color: #b45309 !important; } [data-theme="3"] .hs-item.crit .hs-num { color: #b91c1c !important; }
+    [data-theme="3"] .dept-card { border-top: 0 !important; }
+
+    /* 4 — Dark sidebar */
+    [data-theme="4"] { --acc: #0f3d40; --acc0: #0f172a; --ink2: #475569; --line: #e2e8f0; --cl-teal: #0f3d40; --cl-teal-d: #0a2c2e; --cl-teal-l: #e7efef; --cl-bg: #f6f7f9; }
+    [data-theme="4"] .sidebar { background: #0f2a2e !important; color: #c9d6d7; border-right: 0; }
+    [data-theme="4"] .sidebar .sb-item { color: #b6c6c8; } [data-theme="4"] .sidebar .sb-section { color: #6f8a8d; }
+    [data-theme="4"] .sidebar .sb-item:not(.active):hover { background: rgba(255,255,255,.06) !important; }
+    [data-theme="4"] .sidebar .sb-item.active { background: rgba(255,255,255,.12) !important; color: #fff !important; box-shadow: none !important; }
+    [data-theme="4"] .sidebar .dr-who strong, [data-theme="4"] .sidebar .sb-dept-name { color: #fff; } [data-theme="4"] .sidebar #umRole, [data-theme="4"] .sidebar .dr-date { color: #9fb3b5; }
+    [data-theme="4"] .sidebar .sb-dept { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; color: #fff; }
+    [data-theme="4"] .sidebar .sb-dept-lbl, [data-theme="4"] .sidebar .sb-dept-foot { color: #8aa3a6; } [data-theme="4"] .sidebar .sb-req { color: #9fe0d2; }
+    [data-theme="4"] .sidebar .dr-head { border-color: rgba(255,255,255,.08); }
+    [data-theme="4"] .hero { background: #0f2a2e !important; }
+    [data-theme="4"] .hs-item::before { display: none; } [data-theme="4"] .hs-item .hs-ic { background: #e7efef !important; color: #0f3d40 !important; } [data-theme="4"] .hs-item .hs-num { color: #0f172a !important; }
+    [data-theme="4"] .hs-item.warn .hs-num { color: #b45309 !important; } [data-theme="4"] .hs-item.crit .hs-num { color: #b91c1c !important; }
+    [data-theme="4"] .group, [data-theme="4"] .stat, [data-theme="4"] .hs-item, [data-theme="4"] .med, [data-theme="4"] .dept-card, [data-theme="4"] .dov-chart, [data-theme="4"] .dov-list { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
   </style>
 </head>
 <body>
@@ -2017,6 +2091,11 @@
     let DEPTS = [['nicu', 'NICU'], ['picu', 'PICU'], ['leukemia', 'Leukemia'], ['surgery', 'Surgery'], ['nephrology', 'Nephrology'], ['palliative', 'Palliative care']]
       .map(([id, name], i) => ({ id, name, sort: i + 1, color: ['#2e8b7a', '#1e88f2', '#a855f7', '#f0457a', '#f59e0b', '#64748b'][i] }));
     const DEPT_KEY = 'nicuDept';
+    (function () {
+      let t = null;
+      try { const q = new URLSearchParams(location.search).get('theme'); if (q) { localStorage.setItem('nicuTheme', q); } t = localStorage.getItem('nicuTheme'); } catch (e) {}
+      document.documentElement.dataset.theme = ['1', '2', '3', '4'].includes(t) ? t : '3';
+    })();
     function deptName(id) { const d = DEPTS.find(x => x.id === id); return d ? d.name : (id || ''); }
     function deptOf(id) { return DEPTS.find(x => x.id === id) || null; }
     function deptColor(id) { const d = deptOf(id); return (d && d.color) || '#2e8b7a'; }
@@ -2047,7 +2126,7 @@
       const sel = document.getElementById('sbDeptSel');
       if (sel) { sel.innerHTML = mine.map(id => `<option value="${esc(id)}" ${id === state.dept ? 'selected' : ''}>${esc(deptName(id))}</option>`).join(''); sel.hidden = !canSwitchDept(); }
       const sw = document.getElementById('sbDept'); if (sw) sw.classList.toggle('fixed', !canSwitchDept());
-      if (state.dept) { const c = deptColor(state.dept); document.documentElement.style.setProperty('--cl-teal', c); document.documentElement.style.setProperty('--cl-teal-d', shade(c, -0.2)); document.documentElement.style.setProperty('--cl-teal-l', shade(c, 0.88)); }
+      
       const tmp = (state.grants || []).find(g => g.department === state.dept && !deptsOfP(currentProfile).includes(state.dept));
       const ex = document.getElementById('sbDeptExp'); if (ex) ex.textContent = tmp ? 'Access until ' + new Date(tmp.expires_at).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '';
     }
