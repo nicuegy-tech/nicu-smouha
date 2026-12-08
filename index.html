@@ -1469,6 +1469,20 @@
       .page-hdr:not(:has(.sub)) { display: none; }
     }
     .hero-crumb:empty { display: none; }
+    .pf { position: relative; margin-left: 4px; }
+    .pf-btn { display: flex; align-items: center; gap: 8px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 4px 8px 4px 4px; border-radius: 999px; min-height: 44px; }
+    .pf-btn:hover { background: #f1f3f5; }
+    .pf-av { width: 34px !important; height: 34px !important; font-size: 13px !important; border-radius: 50% !important; }
+    .pf-av.lg { width: 44px !important; height: 44px !important; font-size: 15px !important; }
+    .pf-name { font-weight: 600; font-size: 14px; max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pf-chev { color: #6b7280; }
+    .pf-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 260px; background: #fff; border: 1px solid #e6e8ec; border-radius: 14px; box-shadow: 0 16px 40px rgba(15,23,42,.14); padding: 8px; z-index: 2000; animation: clPop .18s ease both; }
+    .pf-head { display: flex; align-items: center; gap: 10px; padding: 8px; }
+    .pf-who { display: flex; flex-direction: column; min-width: 0; } .pf-who strong { font-size: 15px; } .pf-who span { font-size: 13px; color: #6b7280; }
+    .pf-tags { display: flex; gap: 6px; align-items: center; padding: 0 8px 10px; border-bottom: 1px solid #eef0f2; margin-bottom: 6px; }
+    .pf-item { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; font: inherit; font-size: 14px; color: #1f2937; padding: 10px; border-radius: 10px; cursor: pointer; text-align: left; min-height: 44px; }
+    .pf-item:hover { background: #f4f5f7; } .pf-item.danger { color: #b91c1c; }
+    @media (max-width: 700px) { .pf-name, .pf-chev { display: none; } .pf-btn { padding: 4px; } }
   </style>
 </head>
 <body>
@@ -1538,6 +1552,18 @@
     <button class="hdr-back" id="hdrBackBtn" type="button" onclick="switchTab('home')" style="display:none;">‹ Patients</button>
     <span class="hdr-title" id="hdrTitle">Patients</span>
     <button class="hdr-icon" id="bellBtn" type="button" onclick="switchTab('alerts')" aria-label="Activity"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="bell-count" id="alarmCountBadge" style="display:none;">0</span></button>
+    <div class="pf" id="pfWrap">
+      <button class="pf-btn" id="pfBtn" type="button" onclick="togglePf()" aria-haspopup="menu" aria-expanded="false" aria-controls="pfMenu">
+        <span class="dr-av pf-av" id="avatarInitials">—</span><span class="pf-name" id="umName">—</span>
+        <svg class="pf-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="pf-menu" id="pfMenu" role="menu" hidden>
+        <div class="pf-head"><span class="dr-av pf-av lg" id="pfAv2">—</span><span class="pf-who"><strong id="pfName2">—</strong><span id="umRole"></span></span></div>
+        <div class="pf-tags"><span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></div>
+        <button type="button" role="menuitem" class="pf-item" onclick="togglePf(false);switchTab('account')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account settings</button>
+        <button type="button" role="menuitem" class="pf-item danger" onclick="togglePf(false);signOut()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>Sign out</button>
+      </div>
+    </div>
   </header>
 
   <!-- Open alarms: one red line under the header -->
@@ -1571,14 +1597,6 @@
   <!-- MENU (drawer on phones, fixed on wide screens) -->
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar(false)"></div>
   <nav class="sidebar" id="sidebar" aria-label="Main menu">
-    <div class="dr-head">
-      <span class="dr-av" id="avatarInitials">—</span>
-      <button class="dr-who" type="button" onclick="switchTab('account')" aria-label="Open account">
-        <strong id="umName">—</strong>
-        <span id="umRole"></span>
-        <span class="dr-tags"><span class="dr-sync" id="syncStatusBadge">Connecting…</span><span class="tag adm" id="umAdmin" hidden>Admin</span></span>
-      </button>
-    </div>
     <label class="sb-dept" id="sbDept"><span class="sb-dept-txt"><span class="sb-dept-lbl">Department</span><span class="sb-dept-name"><i class="dept-dot" aria-hidden="true"></i><span id="sbDeptName">—</span></span></span><svg class="sb-dept-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg><select id="sbDeptSel" class="sb-dept-sel" aria-label="Change department" onchange="setDept(this.value)" hidden></select></label>
     <div class="sb-dept-foot"><span id="sbDeptExp"></span><button type="button" class="sb-req" onclick="openAccessRequest()">Request access</button></div>
     <div class="sb-section">Ward</div>
@@ -1594,11 +1612,8 @@
     <button class="sb-item" type="button" id="nav-reports" hidden onclick="switchTab('reports')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Reports</span></button>
     <button class="sb-item" type="button" id="nav-deptadmin" hidden onclick="switchTab('deptadmin')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M12 8v4M10 10h4"/></svg><span>Departments</span><span class="sb-count" id="sbReqCount"></span></button>
     <button class="sb-item" type="button" id="nav-users" hidden onclick="switchTab('users')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 15c1.6.6 2.6 2.2 3 5"/></svg><span>Users</span><span class="sb-count" id="sbUsersCount"></span></button>
-    <div class="sb-section">You</div>
-    <button class="sb-item" type="button" id="nav-account" onclick="switchTab('account')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></button>
     <span style="flex:1;"></span>
-    <div class="dr-date"><span id="todayDateBadge">--</span> · <span id="currentUserBadge">—</span></div>
-    <button class="sb-item danger" type="button" onclick="toggleSidebar(false);signOut()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><span>Sign out</span></button>
+    <div class="dr-date" hidden><span id="todayDateBadge">--</span> · <span id="currentUserBadge">—</span></div>
   </nav>
   <!-- counters kept for the old renderers -->
   <div hidden><span id="navSubHome"></span><span id="navSubPatients"></span><span id="navSubMeds"></span><span id="navSubFeed"></span><span id="navSubTpn"></span><span id="avatarInitialsLg"></span><span id="umEmail"></span></div>
@@ -2064,6 +2079,15 @@
     // Admin (access) is separate from the title (doctor / clinical pharmacist)
     function isAdminP(p) { return !!p && (p.is_admin === true || p.role === 'admin'); }
     function isAdmin() { return isAdminP(currentProfile); }
+    function togglePf(open) {
+      const m = document.getElementById('pfMenu'), b = document.getElementById('pfBtn');
+      if (!m) return;
+      const show = open === undefined ? m.hidden : open;
+      if (show) { const a = document.getElementById('avatarInitials'), n = document.getElementById('umName'); document.getElementById('pfAv2').textContent = a ? a.textContent : ''; document.getElementById('pfName2').textContent = n ? n.dataset.full || n.textContent : ''; }
+      m.hidden = !show; b.setAttribute('aria-expanded', String(show));
+    }
+    document.addEventListener('click', e => { const w = document.getElementById('pfWrap'); if (w && !w.contains(e.target)) togglePf(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') togglePf(false); });
     // --- DEPARTMENTS ---
     let DEPTS = [['nicu', 'NICU'], ['picu', 'PICU'], ['leukemia', 'Leukemia'], ['surgery', 'Surgery'], ['nephrology', 'Nephrology'], ['palliative', 'Palliative care']]
       .map(([id, name], i) => ({ id, name, sort: i + 1, color: ['#1f7a6c', '#1e88f2', '#a855f7', '#f0457a', '#f59e0b', '#64748b'][i] }));
